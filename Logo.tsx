@@ -7,7 +7,7 @@ function Mark({ className }: { className?: string }) {
       <path d="M9 27V13.5L19.5 23.2L30 13.5V27" stroke="#EFF6FF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M19.5 23.2V29" stroke="#78D9F3" strokeWidth="2.6" strokeLinecap="round" />
       <circle cx="9" cy="12" r="2.1" fill="#63A0FF" />
-      <circle cx="30" cy="12" r="2.1" fill="#A9D96D" />
+      <circle cx="30" cy="12" r="2.1" fill="#78D9F3" />
     </svg>
   );
 }
