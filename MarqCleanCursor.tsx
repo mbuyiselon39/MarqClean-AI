@@ -68,7 +68,6 @@ export default function MarqCleanCursor() {
     const drawBird = (time: number, delta: number) => {
       const dx = pointer.x - bird.x;
       const dy = pointer.y - bird.y;
-      const distance = Math.hypot(dx, dy);
       const desiredAngle = Math.atan2(dy, dx);
       let turn = desiredAngle - bird.angle;
       turn = Math.atan2(Math.sin(turn), Math.cos(turn));
