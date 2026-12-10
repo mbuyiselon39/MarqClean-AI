@@ -38,7 +38,7 @@ const LANDING_FAQ = [
   },
   {
     q: "What Excel version do I need?",
-    a: "Everything in Lessons 1 to 4, 6, 7 and 10 works in any modern version. Where a function or feature needs a specific release — XLOOKUP, IFS, the built-in Histogram chart, Power Query — the lesson says so explicitly.",
+    a: "Everything in Lessons 1 to 4, 6, 7 and 10 works in any modern version. Where a function or feature needs a specific release - XLOOKUP, IFS, the built-in Histogram chart, Power Query - the lesson says so explicitly.",
   },
   {
     q: "How long does the course take?",
@@ -59,7 +59,7 @@ const LANDING_FAQ = [
 ];
 
 /* ------------------------------------------------------------------ *
- * .xlsx generation — built in the browser, no upload, no dependency
+ * .xlsx generation - built in the browser, no upload, no dependency
  * ------------------------------------------------------------------ */
 
 function downloadWorkbook(lesson: XlLesson) {
@@ -517,7 +517,7 @@ function Diagram({ kind, caption }: { kind: XlDiagram; caption: string }) {
   if (kind === "lookup") {
     const steps = [
       "1. Know the value you have",
-      "2. Clean it — TRIM spaces, fix types",
+      "2. Clean it - TRIM spaces, fix types",
       "3. Find the table that holds the answer",
       "4. Choose the direction and the function",
       "5. Decide what happens when nothing matches",
@@ -553,7 +553,7 @@ function Diagram({ kind, caption }: { kind: XlDiagram; caption: string }) {
       <figure className="xl-diagram">
         <svg viewBox="0 0 720 250" role="img" aria-label="Append stacks two tables vertically and adds rows. Merge joins two tables horizontally on a key and adds columns.">
           <text x="180" y="24" textAnchor="middle" fontSize="16" fontWeight="700" fill="rgb(var(--ink))">
-            Append — adds rows
+            Append - adds rows
           </text>
           <rect x="60" y="40" width="110" height="60" rx="6" fill="rgb(var(--surface))" stroke={line} />
           <rect x="60" y="106" width="110" height="60" rx="6" fill="rgb(var(--surface))" stroke={line} />
@@ -565,7 +565,7 @@ function Diagram({ kind, caption }: { kind: XlDiagram; caption: string }) {
           <path d="M176 100 h10" stroke={line} strokeWidth="2" />
 
           <text x="540" y="24" textAnchor="middle" fontSize="16" fontWeight="700" fill="rgb(var(--ink))">
-            Merge — adds columns
+            Merge - adds columns
           </text>
           <rect x="420" y="40" width="110" height="126" rx="6" fill="rgb(var(--surface))" stroke={line} />
           <rect x="550" y="40" width="80" height="60" rx="6" fill="rgb(var(--surface))" stroke={line} />
@@ -798,7 +798,7 @@ function Quiz({ lesson, onPass }: { lesson: XlLesson; onPass: () => void }) {
   return (
     <section className="xl-section xl-quiz" id="quiz" aria-labelledby="quiz-h">
       <h2 id="quiz-h">Knowledge check</h2>
-      <p>{lesson.quiz.length} questions. Answer all of them, then check — the explanations are where the detail is.</p>
+      <p>{lesson.quiz.length} questions. Answer all of them, then check - the explanations are where the detail is.</p>
       {lesson.quiz.map((question, index) => (
         <fieldset key={question.q} className="xl-question" disabled={checked}>
           <legend>
@@ -828,7 +828,7 @@ function Quiz({ lesson, onPass }: { lesson: XlLesson; onPass: () => void }) {
           <>
             <p className="xl-score" role="status">
               You scored {score} out of {lesson.quiz.length}.
-              {passed ? " All correct — this lesson is marked complete." : " Read the explanations and try again."}
+              {passed ? " All correct - this lesson is marked complete." : " Read the explanations and try again."}
             </p>
             <button
               type="button"
@@ -1072,28 +1072,28 @@ function Landing({ completed, onOpen, separator, onSeparator }: {
         </p>
         <ul className="xl-tool-links">
           <li>
-            <a href="/">Clean a messy CSV or Excel file</a> — the cleaning sequence from Lesson 6, applied to a whole file.
+            <a href="/">Clean a messy CSV or Excel file</a> - the cleaning sequence from Lesson 6, applied to a whole file.
           </li>
           <li>
-            <a href="/remove-duplicates-excel">Remove duplicates</a> — with the trimming that has to happen first.
+            <a href="/remove-duplicates-excel">Remove duplicates</a> - with the trimming that has to happen first.
           </li>
           <li>
-            <a href="/fuzzy-name-matching">Fuzzy match records</a> — for the near-matches that no lookup function can resolve.
+            <a href="/fuzzy-name-matching">Fuzzy match records</a> - for the near-matches that no lookup function can resolve.
           </li>
           <li>
-            <a href="/sumifs-countifs-tool">SUMIFS and COUNTIFS</a> — the conditional totals from Lesson 4, generated for you.
+            <a href="/sumifs-countifs-tool">SUMIFS and COUNTIFS</a> - the conditional totals from Lesson 4, generated for you.
           </li>
           <li>
-            <a href="/xlookup-online">XLOOKUP and INDEX/MATCH</a> — the lookups from Lesson 5.
+            <a href="/xlookup-online">XLOOKUP and INDEX/MATCH</a> - the lookups from Lesson 5.
           </li>
           <li>
-            <a href="/excel-file-comparison">Compare two Excel files</a> — what changed between this month and last.
+            <a href="/excel-file-comparison">Compare two Excel files</a> - what changed between this month and last.
           </li>
           <li>
-            <a href="/bank-statement-converter">Convert a PDF bank statement</a> — into Excel or CSV you can actually total.
+            <a href="/bank-statement-converter">Convert a PDF bank statement</a> - into Excel or CSV you can actually total.
           </li>
           <li>
-            <a href="/excel-academy">Excel Academy</a> — the broader A-Z curriculum and full function reference.
+            <a href="/excel-academy">Excel Academy</a> - the broader A-Z curriculum and full function reference.
           </li>
         </ul>
       </section>
@@ -1237,7 +1237,7 @@ function LessonPage({ lesson, completed, onToggle, onOpen, separator, onSeparato
           <section className="xl-section xl-workbook" id="workbook" aria-labelledby="workbook-h">
             <h2 id="workbook-h">Download the practice workbook</h2>
             <p>
-              The workbook is generated in your browser when you click download — it is not fetched from a server and no upload is involved. It contains the{" "}
+              The workbook is generated in your browser when you click download - it is not fetched from a server and no upload is involved. It contains the{" "}
               {lesson.workbookSheets.map((sheet) => sheet.name).join(", ")} sheet{lesson.workbookSheets.length === 1 ? "" : "s"} used in this lesson.
             </p>
             <button type="button" className="ws-btn-primary" onClick={download}>
@@ -1246,7 +1246,7 @@ function LessonPage({ lesson, completed, onToggle, onOpen, separator, onSeparato
             <span className="sr-only" role="status" aria-live="polite">
               {workbookState === "done" ? `Lesson ${lesson.n} practice workbook downloaded` : ""}
             </span>
-            {workbookState === "done" ? <p className="xl-note">Downloaded — check your downloads folder.</p> : null}
+            {workbookState === "done" ? <p className="xl-note">Downloaded - check your downloads folder.</p> : null}
           </section>
 
           <div className="xl-tool-cta">
@@ -1371,7 +1371,7 @@ function CheatSheet({ separator, onSeparator, onOpenLesson }: {
             id="xl-cheat-search"
             type="search"
             value={query}
-            placeholder="Search by function, category or problem — try 'duplicate' or 'not found'"
+            placeholder="Search by function, category or problem - try 'duplicate' or 'not found'"
             onChange={(event) => setQuery(event.target.value)}
           />
           {query ? (

@@ -4312,18 +4312,33 @@ export default function App() {
 
       <footer className="mc-site-footer" aria-labelledby="footer-heading">
         <div className="mc-site-footer__inner">
+          <div className="mc-site-footer__intro">
+            <div className="mc-site-footer__intro-copy">
+              <p className="mc-site-footer__eyebrow">THE MARQCLEAN AI WORKSPACE</p>
+              <h2 id="footer-heading">Make every spreadsheet easier to trust.</h2>
+              <p>Clean, validate, transform and reconcile your data with practical browser-first tools. Start with the files you already have and review every result before export.</p>
+            </div>
+            <button type="button" className="mc-site-footer__cta" onClick={() => navigateToHomeSection("cleaner")}>
+              Start cleaning for free
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+            </button>
+          </div>
+
           <div className="mc-site-footer__top">
             <div className="mc-site-footer__brand">
               <a href="/" aria-label="MarqClean AI home" onClick={(event)=>{event.preventDefault();navigateToPage("home");}}>
                 <Logo className="shrink-0" />
               </a>
               <p>MarqClean AI by Vertex Stream Technologies. Browser-local tools for cleaning, validating, transforming and reconciling Excel, CSV and PDF data.</p>
-              <div className="mc-site-footer__trust"><span className="mc-status-dot" aria-hidden="true"></span> Files stay in your browser during processing<br />Designed in South Africa - aligned with POPIA and GDPR</div>
+              <div className="mc-site-footer__trust">
+                <span className="mc-site-footer__trust-status"><span className="mc-status-dot" aria-hidden="true"></span> Browser-local processing</span>
+                <span>Designed in South Africa - aligned with POPIA and GDPR</span>
+              </div>
             </div>
 
             <div className="mc-site-footer__column">
               <h3>Platform</h3>
-              <PageLink page="about">About MarqClean AI</PageLink>
+              <a href="/about" onClick={(event)=>{event.preventDefault();navigateToPage("about");}}>About MarqClean AI</a>
               <a href="/data-cleaner" onClick={(event)=>{event.preventDefault();openWorkspaceTab("leads");}}>Quick Data &amp; CSV Cleaner</a>
               <a href="/excel-automation" onClick={(event)=>{event.preventDefault();navigateToPage("excel-automation");}}>Excel Automation</a>
               <a href="/reconciliation-hub" onClick={(event)=>{event.preventDefault();navigateToPage("reconciliation-hub");}}>Reconciliation Hub</a>
@@ -4353,12 +4368,9 @@ export default function App() {
             </div>
 
             <div className="mc-site-footer__column">
-              <h3>Resources</h3>
+              <h3>Company &amp; legal</h3>
               <PageLink page="contact">Contact &amp; Support</PageLink>
               <PageLink page="accessibility">Accessibility</PageLink>
-            </div>
-            <div className="mc-site-footer__column">
-              <h3>Legal</h3>
               <PageLink page="privacy">Privacy Policy</PageLink>
               <PageLink page="terms">Terms of Service</PageLink>
               <PageLink page="cookies">Cookie Policy</PageLink>
@@ -4367,7 +4379,7 @@ export default function App() {
 
           <div className="mc-site-footer__bottom">
             <p>© {new Date().getFullYear()} MarqClean AI. All rights reserved.</p>
-            <p>A product of <a href="https://www.vertexsg.co.za" target="_blank" rel="noopener noreferrer">Vertex Stream Technologies</a> · Vertex Stream Technologies · Johannesburg, South Africa</p>
+            <p>A product of <a href="https://www.vertexsg.co.za" target="_blank" rel="noopener noreferrer">Vertex Stream Technologies</a> · Johannesburg, South Africa</p>
           </div>
         </div>
       </footer>
