@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360" fill="none">
+  <defs>
+    <linearGradient id="sheet" x1="70" y1="42" x2="342" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FCFF"/><stop offset="1" stop-color="#DDEBFA"/></linearGradient>
+    <linearGradient id="green" x1="82" y1="103" x2="181" y2="264" gradientUnits="userSpaceOnUse"><stop stop-color="#25C982"/><stop offset="1" stop-color="#087D57"/></linearGradient>
+    <linearGradient id="blue" x1="202" y1="82" x2="322" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#6CB8FF"/><stop offset="1" stop-color="#2B6DCE"/></linearGradient>
+    <filter id="shadow" x="18" y="8" width="384" height="344" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <ellipse cx="210" cy="294" rx="144" ry="26" fill="#03152D" opacity=".2" filter="url(#shadow)"/>
+  <g transform="rotate(-7 210 180)">
+    <rect x="75" y="34" width="268" height="286" rx="24" fill="url(#sheet)" stroke="#A9C4E5" stroke-width="2"/>
+    <rect x="75" y="34" width="268" height="48" rx="24" fill="#EAF3FD"/>
+    <path d="M75 62c0 11.046 8.954 20 20 20h228c11.046 0 20-8.954 20-20" fill="#EAF3FD"/>
+    <circle cx="103" cy="58" r="5" fill="#7B9FC9"/><circle cx="121" cy="58" r="5" fill="#7B9FC9"/><circle cx="139" cy="58" r="5" fill="#7B9FC9"/>
+    <rect x="95" y="105" width="75" height="153" rx="10" fill="url(#green)"/>
+    <path d="m111 143 42 77m0-77-42 77" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <rect x="184" y="105" width="139" height="153" rx="10" fill="#F7FAFE" stroke="#C8D8EA"/>
+    <path d="M230.5 105v153M277 105v153M184 143.25h139M184 181.5h139M184 219.75h139" stroke="#C5D7EA" stroke-width="2"/>
+    <rect x="190" y="149" width="34" height="27" rx="5" fill="#B9EBD6"/>
+    <rect x="236" y="188" width="34" height="27" rx="5" fill="#D3E6FF"/>
+    <rect x="283" y="226" width="34" height="27" rx="5" fill="#B9EBD6"/>
+    <path d="M195 283h119" stroke="#A8BED8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M195 301h76" stroke="#C2D3E7" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(264 12)">
+    <rect width="106" height="48" rx="15" fill="#0B1F3A" stroke="#8FC7FF" stroke-opacity=".65"/>
+    <path d="M20 14h19v20H20z" fill="#22B977"/><path d="M24 18h11v12H24z" fill="#E9FFF5"/><path d="m26 21 7 6m0-6-7 6" stroke="#11945F" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="48" y="30" fill="#F4F9FF" font-family="Arial,sans-serif" font-size="15" font-weight="700">.XLSX</text>
+  </g>
+  <g transform="translate(16 230)">
+    <rect width="92" height="76" rx="16" fill="#102D52" stroke="#75C7F3" stroke-opacity=".7"/>
+    <path d="M20 55V39m16 16V27m16 28V18m16 37V33" stroke="#69DDB0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M15 60h65" stroke="#7DA6D1" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <circle cx="365" cy="126" r="7" fill="#6FE0B5"/><circle cx="47" cy="100" r="5" fill="#8DCBFF"/>
+  <path d="m368 174 5 11 11 5-11 5-5 11-5-11-11-5 11-5 5-11Z" fill="#7BD9F1" opacity=".9"/>
+</svg>

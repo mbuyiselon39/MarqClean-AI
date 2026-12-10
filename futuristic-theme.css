@@ -1,4 +1,4 @@
-/* MarqClean AI — unified futuristic visual system.
+/* MarqClean AI - unified futuristic visual system.
    This layer intentionally replaces the former Fieldbook override sheet.
    Existing page components and workflows keep their class names and behavior. */
 
@@ -382,4 +382,189 @@ input:focus, select:focus, textarea:focus { border-color: rgb(var(--accent)); ou
   *, *::before, *::after { animation-duration: 1ms; transition-duration: 1ms; }
   .mc-card-interactive:hover, .tool-card:hover, .mc-service-card:hover,
   .academy-card:hover, .academy-function-card:hover, .xl-card:hover { transform: none; }
+}
+
+
+/* Editorial rhythm: justified reading copy and a consistent heading scale. */
+:where(.amzigo-revamp, .ws-root, .academy-page, .xl-page) :is(p, blockquote, dd, li) {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: start;
+  hyphens: auto;
+}
+:where(.amzigo-revamp, .ws-root, .academy-page, .xl-page) :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 760;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+:where(.amzigo-revamp, .ws-root, .academy-page, .xl-page) h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.55rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+:where(.amzigo-revamp, .ws-root, .academy-page, .xl-page) h2 {
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.12;
+}
+:where(.amzigo-revamp, .ws-root, .academy-page, .xl-page) h3 {
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.mc-next-hero__copy h1 {
+  font-size: clamp(3rem, 5.4vw, 4.65rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+.ws-page-header__row h1 { font-size: clamp(2rem, 4vw, 3.35rem); }
+.mc-legal-copy h2 { font-size: clamp(1.45rem, 2.5vw, 1.95rem); }
+
+/* Footer hierarchy: a clear closing message, one primary action and four useful link groups. */
+.mc-site-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgb(var(--line));
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(var(--glow-cyan) / .075), transparent 34rem),
+    radial-gradient(ellipse at 90% 12%, rgb(var(--glow-blue) / .09), transparent 32rem),
+    rgb(var(--surface-2));
+}
+.mc-site-footer__inner { width: min(100% - 56px, 1360px); }
+.mc-site-footer__intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 34px;
+  padding: clamp(38px, 5vw, 66px) 0 42px;
+  border-bottom: 1px solid rgb(var(--line));
+}
+.mc-site-footer__intro-copy { max-width: 780px; }
+.mc-site-footer__eyebrow {
+  margin: 0 0 13px;
+  color: rgb(var(--accent));
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.mc-site-footer__intro h2 {
+  max-width: 19ch;
+  color: rgb(var(--ink));
+  font-size: clamp(1.9rem, 3.5vw, 3.05rem);
+  font-weight: 760;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.mc-site-footer__intro-copy > p:last-child {
+  max-width: 66ch;
+  margin-top: 15px;
+  color: rgb(var(--ink-2));
+  font-size: 15px;
+  line-height: 1.8;
+}
+.mc-site-footer__cta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 19px;
+  border: 1px solid rgb(var(--accent) / .48);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--glow-blue)));
+  color: white;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 12px 30px rgb(var(--glow-blue) / .2);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.mc-site-footer__cta:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgb(var(--glow-blue) / .28); filter: saturate(1.08); }
+.mc-site-footer__cta svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mc-site-footer__top {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.45fr) repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 42px);
+  padding: 46px 0 40px;
+}
+.mc-site-footer__brand p { max-width: 38ch; margin-top: 17px; color: rgb(var(--ink-2)); font-size: 13px; line-height: 1.8; }
+.mc-site-footer__trust { display: grid; gap: 10px; margin-top: 18px; color: rgb(var(--ink-3)); font-size: 11px; line-height: 1.6; }
+.mc-site-footer__trust-status { display: inline-flex; align-items: center; gap: 9px; color: rgb(var(--ink-2)); font-weight: 700; }
+.mc-site-footer__trust .mc-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #35c98a; box-shadow: 0 0 0 4px rgb(53 201 138 / .12); }
+.mc-site-footer__column { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.mc-site-footer__column h3 {
+  margin: 2px 0 8px;
+  color: rgb(var(--ink));
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.mc-site-footer__column a {
+  display: inline-flex;
+  align-items: flex-start;
+  min-height: 28px;
+  color: rgb(var(--ink-2));
+  font-size: 12px;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: color .18s ease, transform .18s ease;
+}
+.mc-site-footer__column a:hover { color: rgb(var(--accent)); transform: translateX(2px); }
+.mc-site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0 24px;
+  border-top: 1px solid rgb(var(--line));
+  color: rgb(var(--ink-3));
+}
+.mc-site-footer__bottom p { color: inherit; font-size: 11px; line-height: 1.6; }
+.mc-site-footer__bottom a { color: rgb(var(--ink-2)); text-decoration: none; }
+.mc-site-footer__bottom a:hover { color: rgb(var(--accent)); }
+
+/* A compact Excel workbook accent, animated only when motion is allowed. */
+.mc-next-hero__visual { position: relative; }
+.mc-next-hero__excel-art {
+  position: absolute;
+  z-index: 3;
+  top: -34px;
+  right: -18px;
+  width: clamp(104px, 12vw, 156px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 24px rgb(0 0 0 / .28));
+  transform-origin: 50% 50%;
+  animation: mc-workbook-float 7.5s ease-in-out infinite;
+}
+@keyframes mc-workbook-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+  50% { transform: translate3d(-5px, -10px, 0) rotate(-2deg); }
+}
+@media (max-width: 1023px) {
+  .mc-site-footer__inner { width: min(100% - 40px, 1360px); }
+  .mc-site-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+  .mc-site-footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .mc-site-footer__intro { align-items: flex-start; flex-direction: column; gap: 22px; padding-block: 38px 30px; }
+  .mc-site-footer__intro h2 { max-width: 17ch; }
+  .mc-site-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-block: 32px; }
+  .mc-site-footer__brand { grid-column: 1 / -1; }
+  .mc-site-footer__bottom { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .mc-next-hero__excel-art { top: -24px; right: -8px; width: 106px; }
+}
+@media (max-width: 479px) {
+  .mc-site-footer__inner { width: calc(100% - 32px); }
+  .mc-site-footer__top { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+  .mc-site-footer__column a { font-size: 11px; }
+  .mc-next-hero__excel-art { top: -18px; right: -4px; width: 82px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-next-hero__excel-art { animation: none; }
+  .mc-site-footer__cta, .mc-site-footer__column a { transition: none; }
 }

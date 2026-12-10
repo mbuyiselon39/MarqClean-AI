@@ -1,5 +1,5 @@
 /**
- * "Excel for Data Analysis" — a 10-lesson learning track.
+ * "Excel for Data Analysis" - a 10-lesson learning track.
  *
  * Every formula, worked example and calculated result in this file is
  * arithmetic that has been computed and checked, not copied from a slide.
@@ -139,7 +139,7 @@ export const PRICES_ROWS: (string | number)[][] = [
 ];
 
 const SALES_TABLE: XlTable = {
-  caption: "Sheet 'Sales' — the practice dataset used across this course. Data occupies A1:F11.",
+  caption: "Sheet 'Sales' - the practice dataset used across this course. Data occupies A1:F11.",
   headers: ["Row", "A · Region", "B · Product", "C · Rep", "D · Units", "E · Unit Price", "F · Sales"],
   rows: SALES_ROWS.map((row, i) => [String(i + 2), ...(row as (string | number)[]).map(String)]),
   resultColumns: [6],
@@ -168,7 +168,7 @@ const LESSON_1: XlLesson = {
       id: "what-excel-is",
       heading: "What Excel actually is",
       body: [
-        "Excel is a spreadsheet application: a grid of cells that can each hold a value, a piece of text, or a formula that calculates from other cells. Its real power is not the grid — it is recalculation. Change one input cell and every formula that depends on it updates immediately.",
+        "Excel is a spreadsheet application: a grid of cells that can each hold a value, a piece of text, or a formula that calculates from other cells. Its real power is not the grid - it is recalculation. Change one input cell and every formula that depends on it updates immediately.",
         "For data analysis that matters. You keep one copy of the source data, write your calculations once, and re-run the whole analysis by replacing the source. That is the difference between a spreadsheet and a calculator.",
         "Excel is also where most business data ends up. Finance packs, CRM exports, bank statements, payroll registers and marketing lists all arrive as .xlsx or .csv files. The skills in this course are aimed squarely at turning those files into something you can report on.",
       ],
@@ -183,7 +183,7 @@ const LESSON_1: XlLesson = {
         rows: [
           [
             "Workbook",
-            "The file itself — one .xlsx (or .xlsb, .xlsm, .csv) document.",
+            "The file itself - one .xlsx (or .xlsb, .xlsm, .csv) document.",
             "The file name in the title bar, e.g. Q1-Sales.xlsx",
             "The ring binder",
           ],
@@ -216,7 +216,7 @@ const LESSON_1: XlLesson = {
       body: [
         "Columns are lettered A, B, C … across the top. Rows are numbered 1, 2, 3 … down the left side. A cell address is the column letter followed by the row number, so the cell in column F on row 2 is F2.",
         "In the practice dataset for this course, row 1 holds the column headings and the data starts on row 2. That is the convention every function in this course assumes: F2:F11 means 'the Sales column, ten rows of data, headings excluded'.",
-        "A range is written as the top-left cell, a colon, then the bottom-right cell. F2:F11 is a single column of ten cells. A2:F11 is the whole block — six columns by ten rows, sixty cells. A range used inside a function is often called an array or a reference.",
+        "A range is written as the top-left cell, a colon, then the bottom-right cell. F2:F11 is a single column of ten cells. A2:F11 is the whole block - six columns by ten rows, sixty cells. A range used inside a function is often called an array or a reference.",
       ],
     },
     {
@@ -229,8 +229,8 @@ const LESSON_1: XlLesson = {
         rows: [
           ["Definition", "Any expression that starts with = and returns a value.", "A named, built-in operation Excel already knows how to do."],
           ["Examples", "=F2*E2", "SUM, AVERAGE, IF, XLOOKUP"],
-          ["Can contain the other?", "Yes — a formula usually calls one or more functions.", "No — a function on its own is not a formula until you type = and give it arguments."],
-          ["Written as", "=F2*E2", "=SUM(F2:F11) — the function SUM inside a formula"],
+          ["Can contain the other?", "Yes - a formula usually calls one or more functions.", "No - a function on its own is not a formula until you type = and give it arguments."],
+          ["Written as", "=F2*E2", "=SUM(F2:F11) - the function SUM inside a formula"],
         ],
       },
       note: "Every function takes arguments in a fixed order. Getting the order wrong is the single most common cause of a wrong-but-plausible answer, which is why Lesson 2 onwards shows the syntax before the example.",
@@ -242,7 +242,7 @@ const LESSON_1: XlLesson = {
       body: [
         "When you copy a formula, Excel rewrites the references inside it. The $ sign is how you tell it not to.",
         "A relative reference has no $ and moves with the formula. Copy =F2*E2 down one row and it becomes =F3*E3. That is exactly what you want for a calculated column: each row uses its own row's numbers.",
-        "An absolute reference has $ on both parts, like $F$2. It never moves, no matter where you copy the formula. Use it when every row must point at the same cell — a VAT rate, a target, a single exchange rate.",
+        "An absolute reference has $ on both parts, like $F$2. It never moves, no matter where you copy the formula. Use it when every row must point at the same cell - a VAT rate, a target, a single exchange rate.",
         "A mixed reference has $ on one part only. $F2 locks the column but lets the row move; F$2 locks the row but lets the column move. Mixed references are what make a multiplication table or a cross-tab work.",
       ],
     },
@@ -281,9 +281,9 @@ const LESSON_1: XlLesson = {
       heading: "Common mistakes",
       points: [
         "Including the heading row in a numeric range, so SUM silently ignores the text and COUNT is one short.",
-        "Forgetting the $ before copying a formula that points at a single rate cell — every row ends up pointing somewhere different.",
+        "Forgetting the $ before copying a formula that points at a single rate cell - every row ends up pointing somewhere different.",
         "Typing a range with a comma instead of a colon: F2,F11 is two separate cells, not a range.",
-        "Assuming a CSV keeps formulas, colours or extra tabs. It does not — save as .xlsx first if you need them.",
+        "Assuming a CSV keeps formulas, colours or extra tabs. It does not - save as .xlsx first if you need them.",
       ],
     },
     {
@@ -291,7 +291,7 @@ const LESSON_1: XlLesson = {
       id: "practice",
       heading: "Practice exercise",
       task: "Open the practice workbook for this lesson. On the Sales sheet, in cell G2 type a formula that multiplies Units by Unit Price without using the value already in column F. Then copy it down to G11 and confirm every value matches column F. Next, put 0.15 into I1, and in H2 write a formula that returns 15% of the row's Sales using an absolute reference to $I$1. Copy it down and check that no row has drifted onto the wrong rate cell.",
-      answer: "G2: =D2*E2  (copies to =D3*E3 and so on). H2: =F2*$I$1  (copies to =F3*$I$1 — the rate cell stays fixed). If H3 had shown 0 instead of a number, you almost certainly wrote =F2*I1 without the $ signs.",
+      answer: "G2: =D2*E2  (copies to =D3*E3 and so on). H2: =F2*$I$1  (copies to =F3*$I$1 - the rate cell stays fixed). If H3 had shown 0 instead of a number, you almost certainly wrote =F2*I1 without the $ signs.",
     },
   ],
   quiz: [
@@ -305,7 +305,7 @@ const LESSON_1: XlLesson = {
       q: "What does the range F2:F11 refer to?",
       options: ["Two cells, F2 and F11", "Eleven cells in column F", "Ten cells in column F, from row 2 to row 11", "The block from F2 to F11 including column E"],
       answer: 2,
-      explain: "F2:F11 is every cell in column F from row 2 down to row 11 — ten cells. It does not include column E, and it is not just the two endpoints.",
+      explain: "F2:F11 is every cell in column F from row 2 down to row 11 - ten cells. It does not include column E, and it is not just the two endpoints.",
     },
     {
       q: "You copy the formula =$F$2*E2 from row 2 to row 5. What does it become?",
@@ -336,7 +336,7 @@ const LESSON_1: XlLesson = {
     },
     {
       q: "Why does my formula show ### instead of a number?",
-      a: "The column is too narrow to display the result. Widen the column by dragging its border in the header row. The underlying value is correct — only the display is clipped.",
+      a: "The column is too narrow to display the result. Widen the column by dragging its border in the header row. The underlying value is correct - only the display is clipped.",
     },
     {
       q: "Do I need to know the difference between relative and absolute references to use this course?",
@@ -353,7 +353,7 @@ const LESSON_2: XlLesson = {
   metaDescription:
     "SUM, AVERAGE, MIN, MAX, ROUND, COUNT, COUNTA and COUNTBLANK with syntax, worked results and the blank-cell behaviour that changes your totals.",
   summary:
-    "The eight functions behind almost every summary row. The important part is not the syntax — it is how each one treats blank cells, text and errors differently.",
+    "The eight functions behind almost every summary row. The important part is not the syntax - it is how each one treats blank cells, text and errors differently.",
   level: "Beginner",
   minutes: 14,
   objectives: [
@@ -374,7 +374,7 @@ const LESSON_2: XlLesson = {
       kind: "functions",
       id: "aggregation",
       heading: "Adding and summarising",
-      intro: "These four ignore text and blank cells entirely. If a cell holds text in the middle of a numeric column, they skip it without warning — which is convenient and dangerous at the same time.",
+      intro: "These four ignore text and blank cells entirely. If a cell holds text in the middle of a numeric column, they skip it without warning - which is convenient and dangerous at the same time.",
       functions: [
         {
           name: "SUM",
@@ -393,7 +393,7 @@ const LESSON_2: XlLesson = {
           ],
           mistakes: [
             "Numbers stored as text are skipped, so the total is quietly too low. Check with COUNT versus COUNTA.",
-            "Selecting F2:F10 instead of F2:F11 drops the last row — an off-by-one that is easy to miss on a 10,000-row file.",
+            "Selecting F2:F10 instead of F2:F11 drops the last row - an off-by-one that is easy to miss on a 10,000-row file.",
           ],
           version: "All versions of Excel.",
         },
@@ -429,7 +429,7 @@ const LESSON_2: XlLesson = {
           ],
           keyPoints: [
             "Ignores text and blanks, like SUM and AVERAGE.",
-            "A blank cell does not make MIN return 0 — it is skipped.",
+            "A blank cell does not make MIN return 0 - it is skipped.",
           ],
           mistakes: ["Reading a 0 result as 'no data'. Zero is a real value; use COUNT to check whether the range is empty."],
           version: "All versions of Excel.",
@@ -495,7 +495,7 @@ const LESSON_2: XlLesson = {
           ],
           keyPoints: [
             "Text, blanks and logical values are not counted.",
-            "COUNT on a text column returns 0 — a fast way to confirm a numeric column has been imported as text.",
+            "COUNT on a text column returns 0 - a fast way to confirm a numeric column has been imported as text.",
           ],
           mistakes: ["Using COUNT to check whether a column is complete, then concluding the column is empty because the values were imported as text."],
           version: "All versions of Excel.",
@@ -552,7 +552,7 @@ const LESSON_2: XlLesson = {
         ],
         resultColumns: [2],
       },
-      note: "4 minus 2 equals 2. When COUNTA, COUNT and COUNTBLANK agree like that, the column is genuinely two-filled, two-missing — not two-filled, two-text.",
+      note: "4 minus 2 equals 2. When COUNTA, COUNT and COUNTBLANK agree like that, the column is genuinely two-filled, two-missing - not two-filled, two-text.",
     },
     {
       kind: "callout",
@@ -582,7 +582,7 @@ const LESSON_2: XlLesson = {
       id: "practice",
       heading: "Practice exercise",
       task: "On the Payments sheet of the practice workbook, build a small summary block: the number of clients, the number of amounts present, the number missing, the total of the amounts present and their average. Then answer in words what would happen to the average if Beta's blank were replaced with 0.",
-      answer: "=COUNTA(A2:A5) → 4 clients. =COUNT(B2:B5) → 2 amounts. =COUNTBLANK(B2:B5) → 2 missing. =SUM(B2:B5) → 43000. =AVERAGE(B2:B5) → 21500. If Beta's blank became 0, the sum would still be 43000 but COUNT would become 3, so the average would fall to 14333.33 — a 7166.67 drop caused purely by how the missing value is represented.",
+      answer: "=COUNTA(A2:A5) → 4 clients. =COUNT(B2:B5) → 2 amounts. =COUNTBLANK(B2:B5) → 2 missing. =SUM(B2:B5) → 43000. =AVERAGE(B2:B5) → 21500. If Beta's blank became 0, the sum would still be 43000 but COUNT would become 3, so the average would fall to 14333.33 - a 7166.67 drop caused purely by how the missing value is represented.",
     },
   ],
   quiz: [
@@ -602,7 +602,7 @@ const LESSON_2: XlLesson = {
       q: "COUNT on a column returns 0 but COUNTA on the same column returns 500. What is the most likely cause?",
       options: ["The column has 500 blanks", "The values were imported as text, not numbers", "The column contains errors", "COUNT is broken in this version of Excel"],
       answer: 1,
-      explain: "COUNT counts numbers only. A column full of text returns COUNT 0 and COUNTA 500. Fix it with Text to Columns or VALUE — see Lesson 6.",
+      explain: "COUNT counts numbers only. A column full of text returns COUNT 0 and COUNTA 500. Fix it with Text to Columns or VALUE - see Lesson 6.",
     },
     {
       q: "=ROUND(4107.142857;-2) returns what?",
@@ -714,7 +714,7 @@ const LESSON_3: XlLesson = {
             "Ordering conditions loosely. Because evaluation stops at the first TRUE, a broad test placed first swallows the specific ones.",
             "Leaving out the final TRUE pair and getting #N/A on rows that fall outside every band.",
           ],
-          version: "Excel 2019, 2021, 2024 and Microsoft 365. Not in Excel 2016 or earlier — use nested IF there.",
+          version: "Excel 2019, 2021, 2024 and Microsoft 365. Not in Excel 2016 or earlier - use nested IF there.",
         },
       ],
     },
@@ -726,7 +726,7 @@ const LESSON_3: XlLesson = {
         caption: "Formula in G2 is =IFS(F2>4000;\"Tier A\";F2>2500;\"Tier B\";TRUE;\"Tier C\"), copied to G11.",
         headers: ["Row", "F · Sales", "G · Tier", "Which test fired"],
         rows: [
-          ["2", "2500", "Tier C", "Neither — fell through to the TRUE catch-all"],
+          ["2", "2500", "Tier C", "Neither - fell through to the TRUE catch-all"],
           ["3", "2400", "Tier C", "Catch-all"],
           ["4", "3500", "Tier B", "F4>2500"],
           ["5", "3200", "Tier B", "F5>2500"],
@@ -739,7 +739,7 @@ const LESSON_3: XlLesson = {
         ],
         resultColumns: [2],
       },
-      note: "Result: 1 Tier A, 5 Tier B, 4 Tier C — ten rows in total. Note that row 2 at exactly 2500 is Tier C, because 2500>2500 is FALSE. Boundary values are where tiering formulas go wrong.",
+      note: "Result: 1 Tier A, 5 Tier B, 4 Tier C - ten rows in total. Note that row 2 at exactly 2500 is Tier C, because 2500>2500 is FALSE. Boundary values are where tiering formulas go wrong.",
     },
     {
       kind: "functions",
@@ -753,8 +753,8 @@ const LESSON_3: XlLesson = {
           purpose: "TRUE only when every condition is TRUE.",
           syntax: "=AND(logical1;[logical2];...)",
           examples: [
-            { label: "North region selling Widgets", formula: '=IF(AND(A2="North";B2="Widget");"Priority";"")', result: '"Priority" — row 2 is the only match' },
-            { label: "Used on row 5 (North, Gadget)", formula: '=IF(AND(A5="North";B5="Widget");"Priority";"")', result: '"" — product does not match' },
+            { label: "North region selling Widgets", formula: '=IF(AND(A2="North";B2="Widget");"Priority";"")', result: '"Priority" - row 2 is the only match' },
+            { label: "Used on row 5 (North, Gadget)", formula: '=IF(AND(A5="North";B5="Widget");"Priority";"")', result: '"" - product does not match' },
           ],
           keyPoints: ["One FALSE makes the whole thing FALSE.", "Takes up to 255 conditions."],
           mistakes: ["Nesting ANDs when one flat AND would do: =AND(a;b;c) is clearer than =AND(a;AND(b;c))."],
@@ -770,7 +770,7 @@ const LESSON_3: XlLesson = {
             { label: "Count across the column", formula: '=SUMPRODUCT(--(OR(A2:A11="East";A2:A11="West")))', result: "4 rows flagged" },
           ],
           keyPoints: ["One TRUE is enough.", "The direct way to test a value against a short list of alternatives."],
-          mistakes: ["Writing =IF(A2=\"East\" OR A2=\"West\";...) — OR is a function with its own brackets, not an operator between tests."],
+          mistakes: ["Writing =IF(A2=\"East\" OR A2=\"West\";...) - OR is a function with its own brackets, not an operator between tests."],
           version: "All versions of Excel.",
         },
         {
@@ -816,7 +816,7 @@ const LESSON_3: XlLesson = {
       id: "practice",
       heading: "Practice exercise",
       task: "On the Sales sheet, add a column that reads 'Priority' when the region is North or South and the sale is above 2500, 'Watch' when the sale is 1000 or below, and 'Standard' otherwise. Count how many rows fall into each category.",
-      answer: 'H2: =IF(AND(OR(A2="North";A2="South");F2>2500);"Priority";IF(F2<=1000;"Watch";"Standard"))  — or as a flat IFS: =IFS(AND(OR(A2="North";A2="South");F2>2500);"Priority";F2<=1000;"Watch";TRUE;"Standard"). Across the ten rows you should get 3 Priority, 1 Watch and 6 Standard.',
+      answer: 'H2: =IF(AND(OR(A2="North";A2="South");F2>2500);"Priority";IF(F2<=1000;"Watch";"Standard"))  - or as a flat IFS: =IFS(AND(OR(A2="North";A2="South");F2>2500);"Priority";F2<=1000;"Watch";TRUE;"Standard"). Across the ten rows you should get 3 Priority, 1 Watch and 6 Standard.',
     },
   ],
   quiz: [
@@ -896,7 +896,7 @@ const LESSON_4: XlLesson = {
       points: [
         "SUMIF puts the sum range last: =SUMIF(range;criteria;[sum_range]).",
         "SUMIFS puts the sum range first: =SUMIFS(sum_range;criteria_range1;criteria1;...).",
-        "COUNTIF takes only range and criteria. COUNTIFS takes only pairs — there is nothing to sum.",
+        "COUNTIF takes only range and criteria. COUNTIFS takes only pairs - there is nothing to sum.",
         "This inconsistency is not a typo in these notes. It is how the functions are defined.",
       ],
     },
@@ -917,15 +917,15 @@ const LESSON_4: XlLesson = {
             { label: "Total sales above 2500", formula: '=SUMIF(F2:F11;">2500")', result: "21100" },
           ],
           keyPoints: [
-            "When sum_range is omitted, Excel sums the criteria range itself — that is the last example.",
+            "When sum_range is omitted, Excel sums the criteria range itself - that is the last example.",
             "Criteria text and operators go in quotes. Cell references do not: =SUMIF(A2:A11;D1;F2:F11).",
             "Criteria are not case-sensitive: 'north' and 'North' match the same rows.",
             "range and sum_range may be different sizes; Excel aligns them on the top-left cell.",
           ],
           mistakes: [
-            "Writing =SUMIF(F2:F11;\"North\";A2:A11) — the ranges are the wrong way round and the result is 0.",
+            "Writing =SUMIF(F2:F11;\"North\";A2:A11) - the ranges are the wrong way round and the result is 0.",
             "Quoting a cell reference, so =SUMIF(A2:A11;\"D1\";F2:F11) looks for the literal text D1.",
-            "Expecting a subtotal to respect filters. It does not — use SUBTOTAL(109;...) for that.",
+            "Expecting a subtotal to respect filters. It does not - use SUBTOTAL(109;...) for that.",
           ],
           version: "All versions of Excel.",
         },
@@ -941,7 +941,7 @@ const LESSON_4: XlLesson = {
             { label: "Regions ending in 'ast'", formula: '=COUNTIF(A2:A11;"*ast")', result: "2" },
           ],
           keyPoints: [
-            "Takes exactly two arguments — there is no sum range.",
+            "Takes exactly two arguments - there is no sum range.",
             "Works on text, numbers and dates in the same way.",
             "Counting a value against its own column is the standard duplicate check: =COUNTIF(A$2:A$11;A2) returns how many times that value appears.",
           ],
@@ -986,7 +986,7 @@ const LESSON_4: XlLesson = {
           ],
           keyPoints: [
             "All ranges must cover the same number of rows and columns, or Excel returns #VALUE!.",
-            "Conditions are combined with AND. There is no OR inside SUMIFS — sum two SUMIFS results for that.",
+            "Conditions are combined with AND. There is no OR inside SUMIFS - sum two SUMIFS results for that.",
             "Up to 127 range-and-criteria pairs.",
           ],
           mistakes: [
@@ -1005,7 +1005,7 @@ const LESSON_4: XlLesson = {
             { label: "Lerato's rows", formula: '=COUNTIFS(C2:C11;"Lerato")', result: "3" },
             { label: "Widget orders above 10 units", formula: '=COUNTIFS(B2:B11;"Widget";D2:D11;">10")', result: "3" },
           ],
-          keyPoints: ["No sum range at all — only pairs.", "Empty criteria match truly empty cells only, not zeros."],
+          keyPoints: ["No sum range at all - only pairs.", "Empty criteria match truly empty cells only, not zeros."],
           mistakes: ["Passing a sum range out of habit from SUMIFS and shifting every argument one place to the right."],
           version: "Excel 2007 and later.",
         },
@@ -1042,7 +1042,7 @@ const LESSON_4: XlLesson = {
         ],
         resultColumns: [4],
       },
-      note: "The rule to remember: with one condition the value range comes last and is optional. With several it comes first and is required — except for COUNTIFS, which never has one.",
+      note: "The rule to remember: with one condition the value range comes last and is optional. With several it comes first and is required - except for COUNTIFS, which never has one.",
     },
     {
       kind: "prose",
@@ -1090,7 +1090,7 @@ const LESSON_4: XlLesson = {
       id: "mistakes",
       heading: "Common mistakes",
       points: [
-        "Swapping the argument order between the singular and plural forms — the most common error in this family.",
+        "Swapping the argument order between the singular and plural forms - the most common error in this family.",
         "Different-length ranges in SUMIFS, producing #VALUE!.",
         "Putting a cell reference inside the quotes so it is read as literal text.",
         "Expecting OR behaviour from SUMIFS and getting a smaller total than expected.",
@@ -1126,7 +1126,7 @@ const LESSON_4: XlLesson = {
       q: "How do you sum rows matching region North OR region South in one SUMIFS?",
       options: [
         'Use "North;South" as the criterion',
-        "It cannot be done — SUMIFS only ANDs conditions, so add two SUMIF results",
+        "It cannot be done - SUMIFS only ANDs conditions, so add two SUMIF results",
         "Use OR() inside SUMIFS",
         "Put both regions in one cell",
       ],
@@ -1134,7 +1134,7 @@ const LESSON_4: XlLesson = {
       explain: "Conditions inside SUMIFS are always ANDed. For OR, either add two single-condition results together or use an array criterion with SUMPRODUCT.",
     },
     {
-      q: '=COUNTIF(A2:A11;">="&D1) — what is the & doing?',
+      q: '=COUNTIF(A2:A11;">="&D1) - what is the & doing?',
       options: [
         "It is a typo",
         "It joins the operator text to the value in D1",
@@ -1198,7 +1198,7 @@ const LESSON_5: XlLesson = {
       id: "the-table",
       heading: "The reference table",
       table: {
-        caption: "Sheet 'Prices' — occupies A1:C4. Note that Product is in column A, Code in column B and Unit Price in column C.",
+        caption: "Sheet 'Prices' - occupies A1:C4. Note that Product is in column A, Code in column B and Unit Price in column C.",
         headers: ["Row", "A · Product", "B · Code", "C · Unit Price"],
         rows: [
           ["2", "Widget", "W-100", "250"],
@@ -1242,8 +1242,8 @@ const LESSON_5: XlLesson = {
           syntax: "=XLOOKUP(lookup_value;lookup_array;return_array;[if_not_found];[match_mode];[search_mode])",
           examples: [
             { label: "Unit price of Sensor", formula: '=XLOOKUP("Sensor";A2:A4;C2:C4)', result: "150" },
-            { label: "Code for a product — looking left", formula: '=XLOOKUP("Gadget";A2:A4;B2:B4)', result: "G-200" },
-            { label: "Product from a code — also looking left", formula: '=XLOOKUP("G-200";B2:B4;A2:A4)', result: "Gadget" },
+            { label: "Code for a product - looking left", formula: '=XLOOKUP("Gadget";A2:A4;B2:B4)', result: "G-200" },
+            { label: "Product from a code - also looking left", formula: '=XLOOKUP("G-200";B2:B4;A2:A4)', result: "Gadget" },
             { label: "With a friendly not-found message", formula: '=XLOOKUP("Bracket";A2:A4;C2:C4;"Not in price list")', result: '"Not in price list"' },
           ],
           keyPoints: [
@@ -1285,7 +1285,7 @@ const LESSON_5: XlLesson = {
           keyPoints: [
             "match_type 0 means exact match. Always pass it.",
             "1 (the default) assumes ascending order and finds the largest value less than or equal to the target.",
-            "Returns a number — a position — which is exactly what INDEX needs.",
+            "Returns a number - a position - which is exactly what INDEX needs.",
           ],
           mistakes: ["Omitting match_type and inheriting the same approximate-match default that makes VLOOKUP unreliable."],
           version: "All versions of Excel.",
@@ -1297,8 +1297,8 @@ const LESSON_5: XlLesson = {
       id: "index-match",
       heading: "INDEX + MATCH together",
       body: [
-        "MATCH finds the position; INDEX retrieves the value at that position. Together they do what VLOOKUP does without its two big restrictions — they can look to the left, and they do not break when you insert a column.",
-        "Read the formula inside out. =INDEX(C2:C4;MATCH(\"Gadget\";A2:A4;0)) means: find where Gadget sits in A2:A4 — position 2 — then return the value two rows down in C2:C4 — which is 400.",
+        "MATCH finds the position; INDEX retrieves the value at that position. Together they do what VLOOKUP does without its two big restrictions - they can look to the left, and they do not break when you insert a column.",
+        "Read the formula inside out. =INDEX(C2:C4;MATCH(\"Gadget\";A2:A4;0)) means: find where Gadget sits in A2:A4 - position 2 - then return the value two rows down in C2:C4 - which is 400.",
         "Because the two ranges are independent, you can reverse them. =INDEX(B2:B4;MATCH(\"Gadget\";A2:A4;0)) returns G-200. That is a left lookup, and VLOOKUP cannot do it: it would need Code to be the leftmost column of the table.",
       ],
     },
@@ -1307,17 +1307,17 @@ const LESSON_5: XlLesson = {
       id: "left-lookup",
       heading: "Worked example: the left lookup VLOOKUP cannot do",
       table: {
-        caption: "Given a product name in column A, return its code from column B — which sits to the right, so this direction works for VLOOKUP. Now reverse it.",
+        caption: "Given a product name in column A, return its code from column B - which sits to the right, so this direction works for VLOOKUP. Now reverse it.",
         headers: ["Goal", "Formula", "Result", "Why"],
         rows: [
-          ["Code from product (leftmost first)", '=VLOOKUP("Gadget";A2:C4;2;FALSE)', "G-200", "Code is to the right of Product — VLOOKUP is happy."],
+          ["Code from product (leftmost first)", '=VLOOKUP("Gadget";A2:C4;2;FALSE)', "G-200", "Code is to the right of Product - VLOOKUP is happy."],
           ["Product from code (rightmost first)", '=VLOOKUP("G-200";A2:C4;1;FALSE)', "#N/A", "Product sits to the left of Code. VLOOKUP cannot look left."],
           ["Product from code, INDEX+MATCH", '=INDEX(A2:A4;MATCH("G-200";B2:B4;0))', "Gadget", "MATCH searches column B and INDEX returns from column A."],
           ["Product from code, XLOOKUP", '=XLOOKUP("G-200";B2:B4;A2:A4)', "Gadget", "The arrays are named independently, so direction is irrelevant."],
         ],
         resultColumns: [2],
       },
-      note: "The practical fix for VLOOKUP users is to reorder the source columns so the lookup key is leftmost. That works, but it means the formula depends on column order — the thing INDEX+MATCH and XLOOKUP free you from.",
+      note: "The practical fix for VLOOKUP users is to reorder the source columns so the lookup key is leftmost. That works, but it means the formula depends on column order - the thing INDEX+MATCH and XLOOKUP free you from.",
     },
     {
       kind: "diagram",
@@ -1335,9 +1335,9 @@ const LESSON_5: XlLesson = {
         rows: [
           ["Available in", "Every Excel version", "Every Excel version", "Microsoft 365, Excel 2021 and 2024"],
           ["Lookup direction", "Right only", "Any direction", "Any direction"],
-          ["Default match", "Approximate — you must pass FALSE", "Approximate — you must pass 0", "Exact"],
-          ["Breaks when a column is inserted", "Yes — col_index_num is a count", "No — ranges are explicit", "No — ranges are explicit"],
-          ["Built-in not-found value", "No — wrap in IFERROR", "No — wrap in IFERROR", "Yes — fourth argument"],
+          ["Default match", "Approximate - you must pass FALSE", "Approximate - you must pass 0", "Exact"],
+          ["Breaks when a column is inserted", "Yes - col_index_num is a count", "No - ranges are explicit", "No - ranges are explicit"],
+          ["Built-in not-found value", "No - wrap in IFERROR", "No - wrap in IFERROR", "Yes - fourth argument"],
           ["Can return several columns at once", "No", "Not without extra work", "Yes"],
           ["Best for", "Simple right-hand lookups in shared files", "Any direction, any version", "New work on Microsoft 365 or Excel 2021+"],
         ],
@@ -1353,7 +1353,7 @@ const LESSON_5: XlLesson = {
         "Always pass FALSE to VLOOKUP and 0 to MATCH. The approximate-match default causes silent wrong answers.",
         "INDEX retrieves by position, MATCH finds the position. Together they look up in any direction.",
         "XLOOKUP defaults to an exact match and handles not-found values directly.",
-        "XLOOKUP is unavailable in Excel 2019 and earlier — check your audience before using it.",
+        "XLOOKUP is unavailable in Excel 2019 and earlier - check your audience before using it.",
       ],
     },
     {
@@ -1386,7 +1386,7 @@ const LESSON_5: XlLesson = {
         "It returns the first row of the table",
       ],
       answer: 1,
-      explain: "The omitted fourth argument defaults to TRUE — approximate match. On an unsorted table that returns a wrong value with no error, which is why you should always pass FALSE.",
+      explain: "The omitted fourth argument defaults to TRUE - approximate match. On an unsorted table that returns a wrong value with no error, which is why you should always pass FALSE.",
     },
     {
       q: '=INDEX(A2:A4;MATCH("G-200";B2:B4;0)) on the Prices sheet returns what?',
@@ -1434,11 +1434,11 @@ const LESSON_5: XlLesson = {
     },
     {
       q: "Is INDEX+MATCH slower than VLOOKUP?",
-      a: "On typical business-sized tables the difference is not noticeable. Both scan the lookup column. The reasons to prefer INDEX+MATCH are direction, resilience to inserted columns and explicit ranges — not speed.",
+      a: "On typical business-sized tables the difference is not noticeable. Both scan the lookup column. The reasons to prefer INDEX+MATCH are direction, resilience to inserted columns and explicit ranges - not speed.",
     },
     {
       q: "What should I do when the values do not match exactly?",
-      a: "Clean first, then look up. TRIM removes stray spaces and converting text-numbers to real numbers resolves most failures. Where the names genuinely differ — 'Acme Ltd' against 'ACME Limited' — no formula will resolve it reliably. That is what the fuzzy matching tool is for.",
+      a: "Clean first, then look up. TRIM removes stray spaces and converting text-numbers to real numbers resolves most failures. Where the names genuinely differ - 'Acme Ltd' against 'ACME Limited' - no formula will resolve it reliably. That is what the fuzzy matching tool is for.",
     },
   ],
 };
@@ -1498,7 +1498,7 @@ const LESSON_6: XlLesson = {
       id: "the-mess",
       heading: "The dirty export",
       table: {
-        caption: "Sheet 'Dirty' — five rows from a typical CRM export, occupying A1:C6. Note the leading and trailing spaces, the mixed capitalisation and the empty email.",
+        caption: "Sheet 'Dirty' - five rows from a typical CRM export, occupying A1:C6. Note the leading and trailing spaces, the mixed capitalisation and the empty email.",
         headers: ["Row", "A · Client Name", "B · Email", "C · Amount"],
         rows: [
           ["2", "··Alpha Pty Ltd·", "·INFO@ALPHA.CO.ZA·", "12500"],
@@ -1508,7 +1508,7 @@ const LESSON_6: XlLesson = {
           ["6", "alpha pty ltd", "info@alpha.co.za", "12500"],
         ],
       },
-      note: "Each dot represents one space character. Five rows, but only three distinct clients — and Excel sees five different names.",
+      note: "Each dot represents one space character. Five rows, but only three distinct clients - and Excel sees five different names.",
     },
     {
       kind: "functions",
@@ -1521,14 +1521,14 @@ const LESSON_6: XlLesson = {
           purpose: "Deletes repeated rows based on the columns you select. Found on the Data tab.",
           syntax: "Data → Data Tools → Remove Duplicates → select the columns that define a duplicate",
           examples: [
-            { label: "On the raw names", formula: "Remove Duplicates on column A alone", result: "Only 1 duplicate removed — 5 rows become 4. The space-padded variant survives." },
+            { label: "On the raw names", formula: "Remove Duplicates on column A alone", result: "Only 1 duplicate removed - 5 rows become 4. The space-padded variant survives." },
             { label: "On the normalised names", formula: "Add =TRIM(UPPER(A2)) in D2, then remove duplicates on D", result: "3 unique clients, correctly identified" },
           ],
           keyPoints: [
             "It deletes permanently. Work on a copy, or keep the original sheet untouched.",
             "It keeps the first occurrence and removes later ones. Sort first if 'first' matters.",
             "It is case-insensitive on text, but it is not space-insensitive. TRIM before you deduplicate.",
-            "Selecting every column means a row is only a duplicate if all fields match — far stricter than most people expect.",
+            "Selecting every column means a row is only a duplicate if all fields match - far stricter than most people expect.",
           ],
           mistakes: [
             "Deduplicating before trimming spaces, so 'Alpha Pty Ltd' and '·Alpha Pty Ltd·' both survive.",
@@ -1540,7 +1540,7 @@ const LESSON_6: XlLesson = {
         {
           name: "Handling missing values",
           category: "Data-cleaning tools",
-          purpose: "Deciding what a blank means before any function touches it. There is no universal right answer — only an answer you can justify.",
+          purpose: "Deciding what a blank means before any function touches it. There is no universal right answer - only an answer you can justify.",
           syntax: "No single function. The decision is: leave blank, fill with a constant, or impute.",
           examples: [
             { label: "How many are missing", formula: "=COUNTBLANK(B2:B5)", result: "2 on the Payments sheet" },
@@ -1567,7 +1567,7 @@ const LESSON_6: XlLesson = {
           examples: [
             { label: "Clean a client name", formula: '=TRIM("  Alpha Pty Ltd ")', result: '"Alpha Pty Ltd"' },
             { label: "How many stray characters were there", formula: "=LEN(A2)-LEN(TRIM(A2))", result: "3 for row 2" },
-            { label: "Full normalisation", formula: "=TRIM(UPPER(SUBSTITUTE(A2;CHAR(160);\" \")))", result: '"ALPHA PTY LTD" — also handles non-breaking spaces' },
+            { label: "Full normalisation", formula: "=TRIM(UPPER(SUBSTITUTE(A2;CHAR(160);\" \")))", result: '"ALPHA PTY LTD" - also handles non-breaking spaces' },
           ],
           keyPoints: [
             "TRIM does not remove non-breaking spaces, character 160, which arrive from web pages and PDFs. Replace them with a normal space first.",
@@ -1607,7 +1607,7 @@ const LESSON_6: XlLesson = {
           ],
           keyPoints: [
             "Flash Fill writes static values, not formulas. It will not update if the source changes.",
-            "It works on patterns it can infer. With only one example it can guess wrong — give it two or three.",
+            "It works on patterns it can infer. With only one example it can guess wrong - give it two or three.",
             "Always check the last rows. Flash Fill fills quietly and a wrong inference on row 900 looks identical to a right one.",
           ],
           mistakes: ["Trusting Flash Fill on a large column without scrolling to the end and spot-checking."],
@@ -1646,7 +1646,7 @@ const LESSON_6: XlLesson = {
             "Always write an input message. A rejection with no explanation just produces support tickets.",
             "Paste can bypass validation rules, so it is a guard-rail, not a guarantee.",
           ],
-          mistakes: ["Assuming validation retroactively fixed existing bad data. It did not — it only prevents new bad data."],
+          mistakes: ["Assuming validation retroactively fixed existing bad data. It did not - it only prevents new bad data."],
           version: "All versions of Excel.",
         },
       ],
@@ -1674,14 +1674,14 @@ const LESSON_6: XlLesson = {
         headers: ["", "Before", "After"],
         rows: [
           ["Rows", "5", "3"],
-          ["Distinct names Excel can tell apart", "4 — case is ignored, spaces are not", "3"],
+          ["Distinct names Excel can tell apart", "4 - case is ignored, spaces are not", "3"],
           ["Names with leading or trailing spaces", "4 of 5", "0"],
-          ["Blank email addresses", "1", "1 — flagged, not silently dropped"],
+          ["Blank email addresses", "1", "1 - flagged, not silently dropped"],
           ["Safe to use as a lookup key", "No", "Yes"],
         ],
         resultColumns: [2],
       },
-      note: "The blank email in row 5 is still blank. Cleaning does not mean inventing data — it means knowing exactly what is missing and why.",
+      note: "The blank email in row 5 is still blank. Cleaning does not mean inventing data - it means knowing exactly what is missing and why.",
     },
     {
       kind: "callout",
@@ -1713,7 +1713,7 @@ const LESSON_6: XlLesson = {
       id: "practice",
       heading: "Practice exercise",
       task: "On the Dirty sheet, add a column D that holds a normalised client key: trimmed, single-spaced and upper case. Count the distinct clients. Then remove the duplicate rows using that key, confirm you are left with three rows, and report how much total Amount remains.",
-      answer: 'D2: =TRIM(UPPER(SUBSTITUTE(A2;CHAR(160);" "))) → "ALPHA PTY LTD". The distinct count is 3. After removing duplicates on column D you keep rows for ALPHA PTY LTD (12500), BETA HOLDINGS (8200.5) and GAMMA CC (3100), a total of 23800.50. Before cleaning, summing column C gave 48800.50 — the duplicates were inflating the total by 25000, more than half.',
+      answer: 'D2: =TRIM(UPPER(SUBSTITUTE(A2;CHAR(160);" "))) → "ALPHA PTY LTD". The distinct count is 3. After removing duplicates on column D you keep rows for ALPHA PTY LTD (12500), BETA HOLDINGS (8200.5) and GAMMA CC (3100), a total of 23800.50. Before cleaning, summing column C gave 48800.50 - the duplicates were inflating the total by 25000, more than half.',
     },
   ],
   quiz: [
@@ -1732,7 +1732,7 @@ const LESSON_6: XlLesson = {
       q: "On the Payments sheet B2=25000, B3 blank, B4=18000, B5 blank. You fill both blanks with the mean of the existing values. What is the mean you used?",
       options: ["10750", "14333.33", "21500", "43000"],
       answer: 2,
-      explain: "AVERAGE(B2:B5) ignores the blanks: (25000 + 18000) ÷ 2 = 21500. Note this is not 20833 — that figure would only be correct if a third value of 19500 were also present.",
+      explain: "AVERAGE(B2:B5) ignores the blanks: (25000 + 18000) ÷ 2 = 21500. Note this is not 20833 - that figure would only be correct if a third value of 19500 were also present.",
     },
     {
       q: "What does TRIM not remove?",
@@ -1760,7 +1760,7 @@ const LESSON_6: XlLesson = {
         "It cannot fill more than 100 rows",
       ],
       answer: 1,
-      explain: "Flash Fill infers a pattern and writes plain values. If the source changes, the filled column does not follow — and a wrong inference is not flagged.",
+      explain: "Flash Fill infers a pattern and writes plain values. If the source changes, the filled column does not follow - and a wrong inference is not flagged.",
     },
   ],
   workbookSheets: [
@@ -1770,7 +1770,7 @@ const LESSON_6: XlLesson = {
   tool: {
     label: "Clean my file now",
     path: "/",
-    note: "Run the same sequence — trim, standardise, deduplicate, flag blanks — across a whole file, and review every change before you export.",
+    note: "Run the same sequence - trim, standardise, deduplicate, flag blanks - across a whole file, and review every change before you export.",
   },
   faq: [
     {
@@ -1825,7 +1825,7 @@ const LESSON_7: XlLesson = {
           ["Filters", "A field you want to slice the whole report by", "Adds a dropdown above the table that filters everything", "Rep"],
           ["Columns", "A field whose values become column headings", "Splits each row across columns", "Product"],
           ["Rows", "A field whose values become row labels", "Lists the categories down the side", "Region"],
-          ["Values", "The numeric field you are measuring", "Aggregated — summed, counted or averaged", "Sum of Sales"],
+          ["Values", "The numeric field you are measuring", "Aggregated - summed, counted or averaged", "Sum of Sales"],
         ],
       },
       note: "Drag the same field into Rows twice and you get a hierarchy: Region on the outside, Rep nested inside it. That is how multi-level summaries are built.",
@@ -1858,14 +1858,14 @@ const LESSON_7: XlLesson = {
         ],
         resultColumns: [3],
       },
-      note: "The grand total of 28750 matches =SUM(F2:F11) exactly. That check — PivotTable grand total against a plain SUM — is the first thing to do with any new PivotTable. East sold no Gadgets, so that cell is empty by default rather than zero. Set PivotTable Options → 'For empty cells show' to 0 if you want an explicit zero; a blank and a zero read very differently to a finance reviewer.",
+      note: "The grand total of 28750 matches =SUM(F2:F11) exactly. That check - PivotTable grand total against a plain SUM - is the first thing to do with any new PivotTable. East sold no Gadgets, so that cell is empty by default rather than zero. Set PivotTable Options → 'For empty cells show' to 0 if you want an explicit zero; a blank and a zero read very differently to a finance reviewer.",
     },
     {
       kind: "prose",
       id: "aggregation",
       heading: "Changing how values are aggregated",
       body: [
-        "The Values area defaults to Sum for numbers and Count for text. If a numeric column has been imported as text, you will get Count and wonder why your total is 10 instead of 28750 — which is also a useful diagnostic.",
+        "The Values area defaults to Sum for numbers and Count for text. If a numeric column has been imported as text, you will get Count and wonder why your total is 10 instead of 28750 - which is also a useful diagnostic.",
         "Right-click any value in the table, or use Value Field Settings, to switch between Sum, Count, Average, Max, Min, Product and more. The same field can appear in Values twice with different settings, giving you total and average side by side.",
         "Show Values As changes the presentation rather than the calculation: percentage of grand total, percentage of column total, difference from, running total. For a regional share of revenue, use Percentage of Column Total.",
       ],
@@ -1877,7 +1877,7 @@ const LESSON_7: XlLesson = {
       points: [
         "Rows list categories, Columns split them, Values measure, Filters slice the whole report.",
         "Click inside the data rather than selecting it, then verify the source range in the dialog.",
-        "A PivotTable is a cache. Refresh it after changing the source — Ctrl + Alt + F5 refreshes everything.",
+        "A PivotTable is a cache. Refresh it after changing the source - Ctrl + Alt + F5 refreshes everything.",
         "Format the value field, not the cells, so formatting survives a refresh.",
         "Always reconcile the grand total against a plain SUM of the source column.",
       ],
@@ -1918,7 +1918,7 @@ const LESSON_7: XlLesson = {
         "There are duplicate rows",
       ],
       answer: 1,
-      explain: "Excel defaults to Sum for numeric fields and Count for text. Getting Count on a numeric column means the values were imported as text — fix the source with Text to Columns, then refresh.",
+      explain: "Excel defaults to Sum for numeric fields and Count for text. Getting Count on a numeric column means the values were imported as text - fix the source with Text to Columns, then refresh.",
     },
     {
       q: "You add ten rows to the source data but the PivotTable total does not change. Why?",
@@ -1953,7 +1953,7 @@ const LESSON_7: XlLesson = {
     },
     {
       q: "Should I convert my source data to a Table first?",
-      a: "Yes. A Table gives the range a name, expands automatically when rows are added, and makes the source range self-maintaining. It removes the most common PivotTable failure — a fixed range that quietly excludes new data.",
+      a: "Yes. A Table gives the range a name, expands automatically when rows are added, and makes the source range self-maintaining. It removes the most common PivotTable failure - a fixed range that quietly excludes new data.",
     },
     {
       q: "Why does my PivotTable show blank row labels?",
@@ -1970,7 +1970,7 @@ const LESSON_8: XlLesson = {
   metaDescription:
     "When to use a line, bar, histogram or scatter chart in Excel, with worked data, bin calculations and the mistakes that mislead a reader.",
   summary:
-    "Four chart types cover most business reporting. The skill is not building them — it is choosing the one that shows the shape of your data without distorting it.",
+    "Four chart types cover most business reporting. The skill is not building them - it is choosing the one that shows the shape of your data without distorting it.",
   level: "Intermediate",
   minutes: 14,
   objectives: [
@@ -2034,7 +2034,7 @@ const LESSON_8: XlLesson = {
         {
           name: "Histogram",
           category: "Charts",
-          purpose: "Shows how frequently values fall into ranges — the distribution of one numeric column.",
+          purpose: "Shows how frequently values fall into ranges - the distribution of one numeric column.",
           syntax: "Select one numeric column → Insert → Insert Statistic Chart → Histogram",
           examples: [
             { label: "Distribution of order sizes", formula: "Select D1:D11 on the Sales sheet → Histogram with bin width 5", result: "2 / 5 / 2 / 1 / 0 across the bins 0-5, 5-10, 10-15, 15-20 and 20-25" },
@@ -2056,7 +2056,7 @@ const LESSON_8: XlLesson = {
           purpose: "Shows the relationship between two numeric variables, one point per record.",
           syntax: "Select two numeric columns → Insert → Charts → Scatter",
           examples: [
-            { label: "Units against Sales", formula: "Select D1:D11 and F1:F11 → Scatter", result: "Two straight lines — one for Widget at 250 per unit, one for Gadget at 400" },
+            { label: "Units against Sales", formula: "Select D1:D11 and F1:F11 → Scatter", result: "Two straight lines - one for Widget at 250 per unit, one for Gadget at 400" },
           ],
           keyPoints: [
             "Both axes are numeric and both are scaled by value. That is what distinguishes it from a line chart.",
@@ -2076,10 +2076,10 @@ const LESSON_8: XlLesson = {
       id: "monthly",
       heading: "Worked data: the monthly series",
       table: {
-        caption: "Sheet 'Monthly' — the source for the line chart.",
+        caption: "Sheet 'Monthly' - the source for the line chart.",
         headers: ["Month", "Revenue", "Change from previous month"],
         rows: [
-          ["Jan", "18500", "—"],
+          ["Jan", "18500", "-"],
           ["Feb", "21200", "+2700"],
           ["Mar", "24800", "+3600"],
           ["Apr", "22100", "-2700"],
@@ -2088,7 +2088,7 @@ const LESSON_8: XlLesson = {
         ],
         resultColumns: [1, 2],
       },
-      note: "Total 145000, average 24166.67. June is 12500 above January, a rise of 67.6%. Note the dip in April — a line chart makes that visible in a way a table of six numbers does not.",
+      note: "Total 145000, average 24166.67. June is 12500 above January, a rise of 67.6%. Note the dip in April - a line chart makes that visible in a way a table of six numbers does not.",
     },
     {
       kind: "table",
@@ -2106,7 +2106,7 @@ const LESSON_8: XlLesson = {
         ],
         resultColumns: [2],
       },
-      note: "The ten counts sum to the ten source rows — always check that. Because bins are upper-inclusive, the value 20 lands in the 15 to 20 bin and the 20 to 25 bin is empty. That empty final bin is a signal to set the upper bound at 20 instead.",
+      note: "The ten counts sum to the ten source rows - always check that. Because bins are upper-inclusive, the value 20 lands in the 15 to 20 bin and the 20 to 25 bin is empty. That empty final bin is a signal to set the upper bound at 20 instead.",
     },
     {
       kind: "table",
@@ -2154,7 +2154,7 @@ const LESSON_8: XlLesson = {
       id: "practice",
       heading: "Practice exercise",
       task: "From the Monthly sheet build a line chart of revenue and add a second series showing a flat target line at 25000. Then build a histogram of the Units column from the Sales sheet, first with the default bins and then with a bin width of 5. Describe in one sentence what each version shows.",
-      answer: "The line chart shows revenue staying below the 25000 target for four months — March peaks at 24800, just short — dipping in April, then clearing the target in May at 27400 and June at 31000. With default bins the histogram is uninformative; with a bin width of 5 it shows a clear concentration between 5 and 10 units, a thin tail to 14, and one outlier at 20. The single sentence: default bins hid a right-skewed distribution with one outlier.",
+      answer: "The line chart shows revenue staying below the 25000 target for four months - March peaks at 24800, just short - dipping in April, then clearing the target in May at 27400 and June at 31000. With default bins the histogram is uninformative; with a bin width of 5 it shows a clear concentration between 5 and 10 units, a thin tail to 14, and one outlier at 20. The single sentence: default bins hid a right-skewed distribution with one outlier.",
     },
   ],
   quiz: [
@@ -2232,7 +2232,7 @@ const LESSON_9: XlLesson = {
   metaDescription:
     "Power Query's Extract, Transform, Load workflow, and the difference between Merge and Append, with row and column counts you can check.",
   summary:
-    "Record your cleaning once and replay it every month. Power Query's three stages, and the one distinction — Merge adds columns, Append adds rows — that trips up most new users.",
+    "Record your cleaning once and replay it every month. Power Query's three stages, and the one distinction - Merge adds columns, Append adds rows - that trips up most new users.",
   level: "Advanced",
   minutes: 16,
   objectives: [
@@ -2248,7 +2248,7 @@ const LESSON_9: XlLesson = {
       heading: "What Power Query is",
       body: [
         "Power Query is Excel's built-in tool for getting data in from somewhere else, reshaping it, and loading the result into a worksheet. On the Data tab it appears as the Get & Transform group.",
-        "The property that makes it worth learning is that every step is recorded. You do not re-do the cleaning next month — you point the query at the new file and refresh, and the same steps run again in the same order. Your original source file is never modified.",
+        "The property that makes it worth learning is that every step is recorded. You do not re-do the cleaning next month - you point the query at the new file and refresh, and the same steps run again in the same order. Your original source file is never modified.",
         "The steps are written in a language called M, visible in the formula bar of the Power Query Editor. You rarely need to write M by hand; the interface generates it.",
       ],
     },
@@ -2264,9 +2264,9 @@ const LESSON_9: XlLesson = {
       id: "stages",
       heading: "The three stages in detail",
       steps: [
-        { title: "Extract — connect to the source", detail: "Data → Get Data → From File, From Database, From Web or From Table/Range. Power Query reads the source and shows a preview. Nothing is imported yet." },
-        { title: "Transform — reshape in the editor", detail: "The Power Query Editor opens in a separate window. Promote headers, change types, remove columns, split text, filter rows, unpivot. Every action becomes a named, reorderable step on the right." },
-        { title: "Load — put the result somewhere", detail: "Close & Load sends the result to a worksheet table. Close & Load To gives you the choice of a table, a PivotTable, or the Data Model only, which keeps large data out of the visible sheets." },
+        { title: "Extract - connect to the source", detail: "Data → Get Data → From File, From Database, From Web or From Table/Range. Power Query reads the source and shows a preview. Nothing is imported yet." },
+        { title: "Transform - reshape in the editor", detail: "The Power Query Editor opens in a separate window. Promote headers, change types, remove columns, split text, filter rows, unpivot. Every action becomes a named, reorderable step on the right." },
+        { title: "Load - put the result somewhere", detail: "Close & Load sends the result to a worksheet table. Close & Load To gives you the choice of a table, a PivotTable, or the Data Model only, which keeps large data out of the visible sheets." },
       ],
     },
     {
@@ -2276,7 +2276,7 @@ const LESSON_9: XlLesson = {
       body: [
         "The Applied Steps pane on the right is the whole point. Each step has a name, an order and an M expression. You can delete a step, reorder them, or insert one in the middle.",
         "Order is not cosmetic. Changing a column type before splitting it behaves differently from splitting first. If a refresh fails, the error names the step that broke, which is far easier to diagnose than a chain of manual edits.",
-        "Because the steps are recorded, the query is documentation. A colleague can read the list and understand exactly what was done to the data — something no amount of manual copy-paste achieves.",
+        "Because the steps are recorded, the query is documentation. A colleague can read the list and understand exactly what was done to the data - something no amount of manual copy-paste achieves.",
       ],
     },
     {
@@ -2297,8 +2297,8 @@ const LESSON_9: XlLesson = {
           ["What it does", "Stacks one table underneath another", "Joins tables side by side on a key column"],
           ["Analogy", "Piling more pages onto the same report", "Looking up extra detail for each existing row"],
           ["Requirement", "Matching column names and compatible types", "A key column present in both tables"],
-          ["Row count", "Adds up — 10 + 10 = 20", "Stays with the left table — 10 rows"],
-          ["Column count", "Stays the same — 6 columns", "Adds the columns you expand — 6 becomes 7 or more"],
+          ["Row count", "Adds up - 10 + 10 = 20", "Stays with the left table - 10 rows"],
+          ["Column count", "Stays the same - 6 columns", "Adds the columns you expand - 6 becomes 7 or more"],
           ["Typical use", "Twelve monthly files into one year", "Adding a unit price or client name to a transaction list"],
           ["The Excel equivalent", "Copy and paste rows below each other", "VLOOKUP or XLOOKUP, but recorded and repeatable"],
           ["What goes wrong", "Column names differ, so you get null columns", "No match on the key, so the expanded columns are empty"],
@@ -2325,8 +2325,8 @@ const LESSON_9: XlLesson = {
         { title: "Load both tables", detail: "The Sales query and the Prices query." },
         { title: "Home → Merge Queries", detail: "Select Sales as the first table and Prices as the second." },
         { title: "Click the key column in each table", detail: "Product in both. The join kind defaults to Left Outer, which keeps every Sales row whether or not it matches." },
-        { title: "Expand the new column", detail: "Click the expand icon on the merged column header and tick the fields you want — Code and Unit Price. Untick 'Use original column name as prefix' for cleaner headings." },
-        { title: "Check for unmatched rows", detail: "Filter the expanded column for nulls. Every null is a Sales row with no matching product — a data problem worth knowing about before you report the numbers." },
+        { title: "Expand the new column", detail: "Click the expand icon on the merged column header and tick the fields you want - Code and Unit Price. Untick 'Use original column name as prefix' for cleaner headings." },
+        { title: "Check for unmatched rows", detail: "Filter the expanded column for nulls. Every null is a Sales row with no matching product - a data problem worth knowing about before you report the numbers." },
       ],
     },
     {
@@ -2357,8 +2357,8 @@ const LESSON_9: XlLesson = {
       kind: "practice",
       id: "practice",
       heading: "Practice exercise",
-      task: "Load the Sales and Prices sheets as two queries. First, Merge Sales to Prices on Product and expand the Code column — then count the rows and columns and check for nulls. Second, duplicate the Sales query, rename it Sales2, and Append Sales to Sales2 — then count the rows again.",
-      answer: "After the Merge you have 10 rows and 7 columns, with no nulls because every product in Sales exists in Prices. After the Append you have 20 rows and 6 columns. If the Merge produced nulls in the Code column, the Product values differ by spacing or capitalisation between the two sheets — trim both before merging.",
+      task: "Load the Sales and Prices sheets as two queries. First, Merge Sales to Prices on Product and expand the Code column - then count the rows and columns and check for nulls. Second, duplicate the Sales query, rename it Sales2, and Append Sales to Sales2 - then count the rows again.",
+      answer: "After the Merge you have 10 rows and 7 columns, with no nulls because every product in Sales exists in Prices. After the Append you have 20 rows and 6 columns. If the Merge produced nulls in the Code column, the Product values differ by spacing or capitalisation between the two sheets - trim both before merging.",
     },
   ],
   quiz: [
@@ -2424,7 +2424,7 @@ const LESSON_9: XlLesson = {
     },
     {
       q: "Does Power Query change my source file?",
-      a: "No. Power Query reads the source and writes its result to a new location — a worksheet table, a PivotTable or the Data Model. The original file is untouched, which is one of the reasons it is safer than manual editing for repeatable reporting.",
+      a: "No. Power Query reads the source and writes its result to a new location - a worksheet table, a PivotTable or the Data Model. The original file is untouched, which is one of the reasons it is safer than manual editing for repeatable reporting.",
     },
     {
       q: "When should I use Power Query instead of formulas?",
@@ -2466,14 +2466,14 @@ const LESSON_10: XlLesson = {
       table: {
         headers: ["", "VLOOKUP", "XLOOKUP"],
         rows: [
-          ["Direction", "Right only — the lookup value must be in the leftmost column of the range", "Any direction — the lookup and return arrays are independent"],
+          ["Direction", "Right only - the lookup value must be in the leftmost column of the range", "Any direction - the lookup and return arrays are independent"],
           ["Default match", "Approximate. You must pass FALSE for an exact match", "Exact"],
           ["Not-found handling", "Wrap in IFERROR or IFNA", "Built-in fourth argument"],
           ["Inserting a column", "Breaks silently, because col_index_num is a count", "Unaffected, because ranges are named explicitly"],
           ["Availability", "Every version of Excel", "Microsoft 365, Excel 2021 and Excel 2024"],
         ],
       },
-      note: "Model answer: 'XLOOKUP removes the three things that make VLOOKUP fragile — the leftmost-column restriction, the approximate-match default and the positional column index. The one reason to keep using VLOOKUP is compatibility: XLOOKUP shows #NAME? in Excel 2019 and earlier, so for a workbook shared widely I would use INDEX and MATCH, which works everywhere and has none of VLOOKUP's weaknesses.'",
+      note: "Model answer: 'XLOOKUP removes the three things that make VLOOKUP fragile - the leftmost-column restriction, the approximate-match default and the positional column index. The one reason to keep using VLOOKUP is compatibility: XLOOKUP shows #NAME? in Excel 2019 and earlier, so for a workbook shared widely I would use INDEX and MATCH, which works everywhere and has none of VLOOKUP's weaknesses.'",
     },
     {
       kind: "table",
@@ -2484,12 +2484,12 @@ const LESSON_10: XlLesson = {
         rows: [
           ["Conditions", "One", "Many, combined with AND"],
           ["Argument order", "range, criteria, then the optional sum_range last", "sum_range first, then range-and-criteria pairs"],
-          ["Sum range", "Optional — defaults to the criteria range", "Required"],
+          ["Sum range", "Optional - defaults to the criteria range", "Required"],
           ["Maximum conditions", "One", "127 pairs"],
-          ["OR logic", "Add two SUMIF results", "Not supported — sum two SUMIFS results or use SUMPRODUCT"],
+          ["OR logic", "Add two SUMIF results", "Not supported - sum two SUMIFS results or use SUMPRODUCT"],
         ],
       },
-      note: "Model answer: 'SUMIF handles a single condition and puts its sum range last and optional. SUMIFS handles many conditions, requires the sum range, and puts it first. The argument order changes between them, which is the detail people get wrong. Neither supports OR — for that you add two results together.' The follow-up they usually ask is whether the ranges must be the same size in SUMIFS: yes, or you get #VALUE!.",
+      note: "Model answer: 'SUMIF handles a single condition and puts its sum range last and optional. SUMIFS handles many conditions, requires the sum range, and puts it first. The argument order changes between them, which is the detail people get wrong. Neither supports OR - for that you add two results together.' The follow-up they usually ask is whether the ranges must be the same size in SUMIFS: yes, or you get #VALUE!.",
     },
     {
       kind: "table",
@@ -2520,11 +2520,11 @@ const LESSON_10: XlLesson = {
           ["Fill with zero", "Observed as zero", "Sum stays 43000 but COUNT becomes 3, so the average falls to 14333.33", "Only when zero is a true value, such as no transactions that month"],
           ["Fill with the mean", "Imputed", "Both blanks become 21500; the total rises to 86000 and the average stays 21500", "Statistical modelling, disclosed"],
           ["Fill with the median", "Imputed, outlier-resistant", "The median of 25000 and 18000 is also 21500 here", "Skewed data where the mean is pulled by outliers"],
-          ["Delete the rows", "Excluded", "Only Alpha and Gamma remain; the total falls to 43000", "Rarely — it biases the sample towards complete records"],
+          ["Delete the rows", "Excluded", "Only Alpha and Gamma remain; the total falls to 43000", "Rarely - it biases the sample towards complete records"],
         ],
         resultColumns: [2],
       },
-      note: "Model answer: 'It depends on what the blank means, and I would ask before choosing. If it means not observed, I leave it blank, because AVERAGE, SUM and MIN skip blanks while treating them as zero would change every result. On this data the two known values are 25000 and 18000, so their mean is 21500 — not 20833, which is what you would get if a third value of 19500 were also present. Whatever I choose, I record it, because a reviewer needs to know which blanks were real.'",
+      note: "Model answer: 'It depends on what the blank means, and I would ask before choosing. If it means not observed, I leave it blank, because AVERAGE, SUM and MIN skip blanks while treating them as zero would change every result. On this data the two known values are 25000 and 18000, so their mean is 21500 - not 20833, which is what you would get if a third value of 19500 were also present. Whatever I choose, I record it, because a reviewer needs to know which blanks were real.'",
     },
     {
       kind: "table",
@@ -2533,7 +2533,7 @@ const LESSON_10: XlLesson = {
       table: {
         headers: ["", "Append", "Merge"],
         rows: [
-          ["Direction", "Vertical — stacks rows", "Horizontal — joins columns"],
+          ["Direction", "Vertical - stacks rows", "Horizontal - joins columns"],
           ["Needs", "Matching column names", "A shared key column"],
           ["Rows", "Adds up", "Follows the left table"],
           ["Columns", "Unchanged", "Increases with the fields you expand"],
@@ -2555,7 +2555,7 @@ const LESSON_10: XlLesson = {
           ["How do you handle a file too large for Excel?", "Whether you know the limits", "Excel's limit is 1048576 rows per sheet. Power Query with the Data Model handles far more, or process it outside Excel entirely."],
           ["Absolute versus relative references?", "Whether your formulas survive being copied", "$ locks a reference. No $ means it moves when copied. F4 cycles the four forms."],
           ["How would you automate a monthly report?", "Whether you think in repeatable steps", "Power Query for the extraction and reshaping, a Table as the source, PivotTables for the summary, so the whole thing is a refresh rather than a rebuild."],
-          ["How do you check your own work?", "Whether you can be trusted with the numbers", "Reconcile every total against an independent calculation — a PivotTable grand total against a plain SUM, a report total against the source file total."],
+          ["How do you check your own work?", "Whether you can be trusted with the numbers", "Reconcile every total against an independent calculation - a PivotTable grand total against a plain SUM, a report total against the source file total."],
         ],
       },
       note: "The last one is the question that actually decides the interview. Every employer asking Excel questions wants to know whether you would catch your own error before they did.",
@@ -2566,7 +2566,7 @@ const LESSON_10: XlLesson = {
       heading: "Key points",
       points: [
         "Answer with the trade-off and the failure mode, not just the syntax.",
-        "Name the compatibility limits — XLOOKUP in Excel 2019, IFS in Excel 2016, histograms before Excel 2016.",
+        "Name the compatibility limits - XLOOKUP in Excel 2019, IFS in Excel 2016, histograms before Excel 2016.",
         "For missing values, say it depends on what the blank means, and justify the choice.",
         "Always mention how you would verify the answer. That is the part they are scoring.",
       ],
@@ -2576,7 +2576,7 @@ const LESSON_10: XlLesson = {
       id: "practice",
       heading: "Practice exercise",
       task: "Answer all six questions out loud in under ninety seconds each, without looking at the notes. Then take the Payments sheet and work through the missing-values answer with the real numbers, so you can quote 21500 and explain why it is not 20833.",
-      answer: "If you can explain that 20833 is the mean of three values — 25000, 18000 and a third value of 19500 — while 21500 is the mean of the two values actually present, you have demonstrated exactly the attention to detail the question is testing.",
+      answer: "If you can explain that 20833 is the mean of three values - 25000, 18000 and a third value of 19500 - while 21500 is the mean of the two values actually present, you have demonstrated exactly the attention to detail the question is testing.",
     },
   ],
   quiz: [
@@ -2599,7 +2599,7 @@ const LESSON_10: XlLesson = {
     },
     {
       q: "You merge a 10-row table to a 3-row lookup on a Left Outer join and get 10 rows. Is that correct?",
-      options: ["No, it should be 13", "No, it should be 30", "Yes — a Left Outer join keeps every left-table row", "Only if the key is unique"],
+      options: ["No, it should be 13", "No, it should be 30", "Yes - a Left Outer join keeps every left-table row", "Only if the key is unique"],
       answer: 2,
       explain: "A Left Outer join returns one row per left-table row, with matched values filled in. It would only multiply rows if the key were duplicated in the right table.",
     },
@@ -2612,7 +2612,7 @@ const LESSON_10: XlLesson = {
         "Whether you have used a specific tool",
       ],
       answer: 1,
-      explain: "Technical skill is assumed. What is being assessed is whether you independently reconcile your output — a PivotTable grand total against a plain SUM, a report against its source.",
+      explain: "Technical skill is assumed. What is being assessed is whether you independently reconcile your output - a PivotTable grand total against a plain SUM, a report against its source.",
     },
   ],
   workbookSheets: [

@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   MarqClean AI — design foundation
+   MarqClean AI - design foundation
    ----------------------------------------------------------
    One token layer, one type scale, one elevation scale, one
    breakpoint scale. Every surface on the site (.mc-, .ws-,
@@ -1201,7 +1201,7 @@ html { scroll-padding-top: calc(var(--header-height) + 16px); }
 
 /* NOTE: the evergreen "refined service-led visual system" token block that used
    to live here was removed. It redefined every colour token a second time and,
-   appearing later in the file, won the cascade — so it was the palette actually
+   appearing later in the file, won the cascade - so it was the palette actually
    rendering on all 73 pages. Tokens are now defined once, at the top. */
 
 .ws-global-header { background: rgb(var(--canvas) / .94); border-bottom-color: rgb(var(--line)); }
@@ -1314,7 +1314,7 @@ html { scroll-padding-top: calc(var(--header-height) + 16px); }
 [data-theme="dark"] .mc-service-visual__cells .down { color: #f1a28f; }
 
 /* ============================================================
-   Excel for Data Analysis — learning hub
+   Excel for Data Analysis - learning hub
    Scoped under .xl-page so it cannot leak into the workspaces.
    ============================================================ */
 .xl-page{min-width:0;background:rgb(var(--canvas));color:rgb(var(--ink))}
