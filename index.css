@@ -62,8 +62,8 @@
 
   /* Retained names so existing rules keep resolving; these are
      now aliases of the cobalt accent rather than a second hue. */
-  --magenta: 39 104 232;
-  --magenta-hover: 27 84 207;
+  --magenta: 27 84 207;
+  --magenta-hover: 22 75 185;
   --soft-pink: 213 228 255;
   --soft-pink-2: 231 240 255;
 
@@ -165,7 +165,7 @@
   --ink-3: 155 174 204;
   --ink-4: 130 151 184;
 
-  --accent: 99 160 255;         /* 4.61:1 on --accent-tint, 5.56:1 on --surface */
+  --accent: 99 160 255;         /* 5.17:1 on --accent-tint, 6.69:1 on --surface */
   --accent-hover: 127 179 255;
   --accent-pressed: 153 194 255;
   --accent-tint: 23 46 82;
