@@ -417,6 +417,19 @@ export function runReconciliation(
   fields: CompareFieldConfig[],
   keyFieldKey: string
 ): ReconResult {
+  if (!fields.length) {
+    throw new Error("Select at least one mapped field before running reconciliation.");
+  }
+
+  fields.forEach((field) => {
+    if (!Number.isInteger(field.sourceColumn) || field.sourceColumn < 0 || field.sourceColumn >= source.headers.length) {
+      throw new Error(`The source column mapping for "${field.fieldKey}" is invalid.`);
+    }
+    if (!Number.isInteger(field.targetColumn) || field.targetColumn < 0 || field.targetColumn >= target.headers.length) {
+      throw new Error(`The target column mapping for "${field.fieldKey}" is invalid.`);
+    }
+  });
+
   const keyConfig = fields.find((f) => f.fieldKey === keyFieldKey) ?? fields[0];
   const keyField = getPlatformField(keyConfig.fieldKey);
   const keyKind = keyField?.kind ?? "generic";
@@ -440,9 +453,22 @@ export function runReconciliation(
   const quality: DataQualityIssue[] = [];
   const matchedTargetRows = new Set<number>();
 
+  const summary: ReconSummary = {
+    totalRecords: 0, matched: 0, partial: 0, mismatched: 0, missing: 0,
+    duplicates: 0, unmatched: 0, exceptions: 0, matchPercentage: 0,
+  };
+
   target.rows.forEach((targetRow, targetRowIndex) => {
     const key = buildRowKey(targetRow, keyConfig.targetColumn, keyKind);
-    if (!key) return;
+    if (!key) {
+      quality.push({
+        source: target.sourceName,
+        rowRef: `Row ${targetRowIndex + 2}`,
+        field: keyField?.label ?? "Key",
+        issue: "Missing reconciliation key",
+      });
+      return;
+    }
     const seen = targetKeySeen.get(key) ?? 0;
     targetKeySeen.set(key, seen + 1);
     if (seen >= 1) {
@@ -456,10 +482,7 @@ export function runReconciliation(
     }
   });
 
-  const summary: ReconSummary = {
-    totalRecords: 0, matched: 0, partial: 0, mismatched: 0, missing: 0,
-    duplicates: 0, unmatched: 0, exceptions: 0, matchPercentage: 0,
-  };
+
 
   source.rows.forEach((sourceRow, sourceRowIndex) => {
     const key = buildRowKey(sourceRow, keyConfig.sourceColumn, keyKind);
@@ -476,7 +499,7 @@ export function runReconciliation(
     }
 
     const targetMatches = key ? targetIndex.get(key) ?? [] : [];
-    const targetRowIndex = targetMatches.find((i) => !matchedTargetRows.has(i)) ?? targetMatches[0];
+    const targetRowIndex = targetMatches.find((i) => !matchedTargetRows.has(i));
     const hasTarget = targetRowIndex !== undefined;
     if (hasTarget) matchedTargetRows.add(targetRowIndex);
 
@@ -539,9 +562,7 @@ export function runReconciliation(
   // Unmatched target rows
   target.rows.forEach((targetRow, index) => {
     if (matchedTargetRows.has(index)) return;
-    const key = buildRowKey(targetRow, keyConfig.targetColumn, keyKind);
-    if (!key) return;
-    const displayKey = sanitize(targetRow[keyConfig.targetColumn] ?? "") || `Row ${index + 2}`;
+    const displayKey = sanitize(targetRow[keyConfig.targetColumn] ?? "") || `Row ${index + 2} (missing key)`;
     const recordFields: ReconRecordField[] = fields.map((config) => {
       const field = getPlatformField(config.fieldKey);
       return {
