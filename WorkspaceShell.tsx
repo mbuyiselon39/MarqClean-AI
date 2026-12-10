@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode, KeyboardEvent as ReactKeyboardEvent } from "react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import MarqCleanCursor from "./MarqCleanCursor";
 
 function go(path: string) {
   const target = new URL(path, window.location.origin);
@@ -171,6 +172,7 @@ export function GlobalHeader() {
         </div> : null}
       </header>
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <MarqCleanCursor />
     </>
   );
 }
@@ -299,7 +301,7 @@ export function ToolLaunchpad<T extends string>({ tools, active, onSelect }: { t
         <button type="button" className="ws-sidebar__switcher-button" aria-label="Open workspaces" onClick={() => window.dispatchEvent(new CustomEvent("marqclean:open-workspaces"))}><Icon name="down" size={16} /></button>
       </div>
       <div className="ws-sidebar__collapse-row"><button type="button" className="ws-sidebar__collapse" aria-expanded={!collapsed} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed((v) => !v)}><Icon name="chevron" size={18} /></button></div>
-      {groups.map((group) => <section className="ws-sidebar__group" key={group.name}><div className="ws-sidebar__label">{group.name}</div>{group.items.map((tool) => <button type="button" key={tool.key} className={`ws-sidebar__item ${active === tool.key ? "is-active" : ""}`} onClick={() => choose(tool.key as T)} aria-current={active === tool.key ? "page" : undefined} title={collapsed ? tool.label : undefined}><SidebarIcon name={toolIcon(tool.key, tool.icon)} /><span className="ws-sidebar__item-copy"><strong>{tool.label}</strong><small>{tool.blurb}</small></span></button>)}</section>)}
+      <div className="ws-radio-nav" role="radiogroup" aria-label="Workspace tools">{groups.map((group) => <section className="ws-sidebar__group ws-radio-nav__group" key={group.name}><div className="ws-sidebar__label">{group.name}</div>{group.items.map((tool) => <button type="button" role="radio" aria-checked={active === tool.key} tabIndex={active === tool.key ? 0 : -1} key={tool.key} className={`ws-sidebar__item ${active === tool.key ? "is-active" : ""}`} onClick={() => choose(tool.key as T)} onKeyDown={(event) => { if (["ArrowDown","ArrowRight","ArrowUp","ArrowLeft"].includes(event.key)) { event.preventDefault(); const items = Array.from(event.currentTarget.closest(".ws-radio-nav")?.querySelectorAll<HTMLButtonElement>('[role="radio"]') ?? []); const index = items.indexOf(event.currentTarget); const delta = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1; const next = items[(index + delta + items.length) % items.length]; next?.focus(); next?.click(); } }} aria-current={active === tool.key ? "page" : undefined} title={collapsed ? tool.label : undefined}><SidebarIcon name={toolIcon(tool.key, tool.icon)} /><span className="ws-sidebar__item-copy"><strong>{tool.label}</strong><small>{tool.blurb}</small></span></button>)}</section>)}</div>
     </div>
     <div className="ws-sidebar__footer"><div className="ws-sidebar__local"><span className="ws-local-dot" /><span><strong>Runs locally</strong><small>Files never leave your browser</small></span></div><a href="/contact" onClick={(e) => { e.preventDefault(); go("/contact"); setDrawerOpen(false); }}>Help & feedback</a></div>
   </aside>;
