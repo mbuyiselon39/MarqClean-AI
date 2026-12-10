@@ -562,7 +562,6 @@ export function runReconciliation(
   // Unmatched target rows
   target.rows.forEach((targetRow, index) => {
     if (matchedTargetRows.has(index)) return;
-    const key = buildRowKey(targetRow, keyConfig.targetColumn, keyKind);
     const displayKey = sanitize(targetRow[keyConfig.targetColumn] ?? "") || `Row ${index + 2} (missing key)`;
     const recordFields: ReconRecordField[] = fields.map((config) => {
       const field = getPlatformField(config.fieldKey);
