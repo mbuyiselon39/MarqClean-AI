@@ -27,6 +27,8 @@ jobs:
         run: npx tsc -p tsconfig.json --noEmit
       - name: Production build
         run: npm run build
+      - name: Reconciliation regression tests
+        run: node scripts/test-reconciliation.cjs
       - name: Runtime routing and deployment smoke checks
         run: |
           node <<'NODE'
