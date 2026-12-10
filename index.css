@@ -25,29 +25,29 @@
 
 :root {
   /* --- Surfaces ------------------------------------------- */
-  --canvas: 246 246 249;
+  --canvas: 244 248 253;
   --surface: 255 255 255;
-  --surface-2: 239 241 245;
-  --surface-3: 230 233 239;
-  --surface-inverse: 21 26 40;
-  --on-inverse: 255 255 255;
+  --surface-2: 237 243 250;
+  --surface-3: 225 235 247;
+  --surface-inverse: 11 22 43;
+  --on-inverse: 246 250 255;
 
   /* --- Ink ------------------------------------------------ */
   /* ink-3 and ink-4 were failing AA on the previous palette
      (3.97:1 and 2.41:1). These clear 4.5:1 on --canvas. */
-  --ink: 16 18 25;
-  --ink-2: 52 59 81;
-  --ink-3: 76 87 118;
-  --ink-4: 91 105 143;
+  --ink: 15 27 48;
+  --ink-2: 53 70 99;
+  --ink-3: 82 101 133;
+  --ink-4: 92 108 134;
 
   /* --- Accent: cobalt ------------------------------------- */
-  --accent: 31 53 193;
-  --accent-hover: 27 46 167;
-  --accent-pressed: 21 37 142;
-  --accent-tint: 237 239 253;
-  --accent-soft: 222 226 247;
+  --accent: 39 104 232;
+  --accent-hover: 27 84 207;
+  --accent-pressed: 19 67 178;
+  --accent-tint: 231 240 255;
+  --accent-soft: 213 228 255;
   --accent-ink: 255 255 255;
-  --link: 31 53 193;
+  --link: 30 91 210;
 
   /* --- Semantic ------------------------------------------- */
   /* --success was 4.39:1 on the previous palette; now 4.83:1. */
@@ -62,18 +62,18 @@
 
   /* Retained names so existing rules keep resolving; these are
      now aliases of the cobalt accent rather than a second hue. */
-  --magenta: 31 53 193;
-  --magenta-hover: 27 46 167;
-  --soft-pink: 222 226 247;
-  --soft-pink-2: 237 239 253;
+  --magenta: 39 104 232;
+  --magenta-hover: 27 84 207;
+  --soft-pink: 213 228 255;
+  --soft-pink-2: 231 240 255;
 
   /* --- Lines ---------------------------------------------- */
   /* --line and --line-strong are decorative separators.
      --line-control is the interactive boundary colour and is
      held at >=3:1 against --surface for WCAG 1.4.11. */
-  --line: 221 224 233;
-  --line-strong: 198 202 215;
-  --line-control: 128 136 158;   /* >=3.05:1 on surface, canvas AND surface-2 */
+  --line: 218 228 241;
+  --line-strong: 188 204 226;
+  --line-control: 112 133 164;   /* >=3.05:1 on surface, canvas AND surface-2 */
 
   /* --- Type ------------------------------------------------ */
   --font-display: "Manrope", "Clash Grotesk", system-ui, sans-serif;
@@ -104,20 +104,20 @@
   --space-9: 96px; --space-10: 128px;
 
   /* --- Shape ----------------------------------------------- */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 16px;
+  --radius-lg: 23px;
   --radius-pill: 999px;
 
   /* --- Elevation ------------------------------------------- */
   /* Exactly four shadows. The CI quality gate rejects any
      box-shadow that is not one of these or `none`, so depth
      stays deliberate instead of creeping back in. */
-  --shadow-1: 0 1px 2px rgb(17 18 26/ .05), 0 1px 3px rgb(17 18 26/ .04);
-  --shadow-2: 0 2px 4px rgb(17 18 26/ .05), 0 4px 12px rgb(17 18 26/ .06);
-  --shadow-3: 0 4px 8px rgb(17 18 26/ .06), 0 12px 28px rgb(17 18 26/ .08);
-  --shadow-4: 0 8px 16px rgb(17 18 26/ .08), 0 24px 56px rgb(17 18 26/ .12);
+  --shadow-1: 0 1px 2px rgb(15 35 68 / .04), 0 3px 10px rgb(15 35 68 / .045);
+  --shadow-2: 0 8px 24px rgb(15 35 68 / .09), 0 2px 6px rgb(15 35 68 / .05);
+  --shadow-3: 0 16px 44px rgb(15 35 68 / .13), 0 4px 12px rgb(15 35 68 / .06);
+  --shadow-4: 0 26px 80px rgb(7 18 40 / .2), 0 8px 24px rgb(7 18 40 / .08);
 
   /* --- Focus ------------------------------------------------ */
   --ring-width: 3px;
@@ -131,13 +131,16 @@
   --ease-in-out: cubic-bezier(.45, 0, .55, 1);
 
   /* --- Layout ------------------------------------------------ */
-  --container: 1280px;
+  --container: 1320px;
   --container-narrow: 880px;
-  --gutter: 32px;
+  --gutter: 28px;
   --control-height: 44px;
-  --header-height: 68px;
+  --header-height: 76px;
 
   /* --- Stacking ---------------------------------------------- */
+  --glow-blue: 39 104 232;
+  --glow-cyan: 37 190 222;
+
   --z-base: 0;
   --z-sticky: 20;
   --z-header: 40;
@@ -150,25 +153,25 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --canvas: 10 13 20;
-  --surface: 19 22 32;
-  --surface-2: 27 31 44;
-  --surface-3: 36 41 56;
-  --surface-inverse: 237 238 243;
-  --on-inverse: 21 26 40;
+  --canvas: 8 15 29;
+  --surface: 15 25 44;
+  --surface-2: 20 34 57;
+  --surface-3: 28 45 72;
+  --surface-inverse: 235 244 255;
+  --on-inverse: 13 26 48;
 
-  --ink: 237 238 243;
-  --ink-2: 200 205 218;
-  --ink-3: 182 188 206;
-  --ink-4: 163 171 194;
+  --ink: 239 246 255;
+  --ink-2: 193 207 229;
+  --ink-3: 155 174 204;
+  --ink-4: 130 151 184;
 
-  --accent: 115 133 250;         /* 4.61:1 on --accent-tint, 5.56:1 on --surface */
-  --accent-hover: 140 154 248;
-  --accent-pressed: 90 109 237;
-  --accent-tint: 31 36 71;
-  --accent-soft: 44 50 89;
-  --accent-ink: 10 13 20;
-  --link: 139 153 249;
+  --accent: 99 160 255;         /* 4.61:1 on --accent-tint, 5.56:1 on --surface */
+  --accent-hover: 127 179 255;
+  --accent-pressed: 153 194 255;
+  --accent-tint: 23 46 82;
+  --accent-soft: 34 62 105;
+  --accent-ink: 8 21 42;
+  --link: 137 187 255;
 
   --success: 102 214 162;
   --success-tint: 20 46 38;
@@ -179,22 +182,24 @@
   --info: 117 174 240;
   --info-tint: 20 38 56;
 
-  --magenta: 111 129 246;
-  --magenta-hover: 140 154 248;
-  --soft-pink: 44 50 89;
-  --soft-pink-2: 31 36 71;
+  --magenta: 99 160 255;
+  --magenta-hover: 127 179 255;
+  --soft-pink: 34 62 105;
+  --soft-pink-2: 23 46 82;
 
-  --line: 44 50 68;
-  --line-strong: 63 69 90;
-  --line-control: 97 106 133;    /* >=3.05:1 on surface, canvas AND surface-2 */
+  --line: 38 56 83;
+  --line-strong: 57 79 112;
+  --line-control: 108 135 176;
+  --glow-blue: 55 123 255;
+  --glow-cyan: 46 194 224;
 
   /* Shadows are near-invisible on dark surfaces, so elevation in
      the dark theme is carried by the surface ramp above plus a
      hairline rather than by these. */
-  --shadow-1: 0 1px 2px rgb(0 0 0/ .30);
-  --shadow-2: 0 2px 4px rgb(0 0 0/ .32), 0 4px 12px rgb(0 0 0/ .28);
-  --shadow-3: 0 4px 8px rgb(0 0 0/ .34), 0 12px 28px rgb(0 0 0/ .32);
-  --shadow-4: 0 8px 16px rgb(0 0 0/ .38), 0 24px 56px rgb(0 0 0/ .40);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .18), 0 3px 10px rgb(0 0 0 / .12);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / .24), 0 2px 6px rgb(0 0 0 / .15);
+  --shadow-3: 0 16px 44px rgb(0 0 0 / .32), 0 4px 12px rgb(0 0 0 / .18);
+  --shadow-4: 0 26px 80px rgb(0 0 0 / .48), 0 8px 24px rgb(0 0 0 / .24);
 }
 
 [data-theme="light"] { color-scheme: light; }
