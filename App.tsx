@@ -4356,8 +4356,6 @@ export default function App() {
               <h3>Resources</h3>
               <PageLink page="contact">Contact &amp; Support</PageLink>
               <PageLink page="accessibility">Accessibility</PageLink>
-              <PageLink page="about">About MarqClean AI</PageLink>
-              <a href="mailto:support@vertexstreamtechnologies.com">Contact Support</a>
             </div>
             <div className="mc-site-footer__column">
               <h3>Legal</h3>
