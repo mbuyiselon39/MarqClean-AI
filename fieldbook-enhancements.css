@@ -244,3 +244,35 @@ table { border-collapse: collapse; }
 .mc-site-footer__inner { padding-block: 40px; }
 .ws-scope .mc-data-grid th { font-weight: 700; letter-spacing: .02em; }
 .ws-scope .mc-data-grid td { font-variant-numeric: tabular-nums; }
+
+/* Extend the same branded card treatment to homepage/service cards outside workspace shells. */
+.mc-card-interactive,
+.mc-glass {
+  border: 2px solid rgb(var(--ink) / .62);
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 rgb(var(--ink) / .12);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.mc-card-interactive:hover,
+.mc-glass:hover {
+  transform: translate(-1px,-1px);
+  box-shadow: 7px 7px 0 rgb(var(--ink) / .15);
+  border-color: rgb(var(--accent) / .65);
+}
+.ws-upload-card,
+.ws-upload-zone {
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 rgb(var(--ink) / .10);
+}
+.ws-upload-zone button,
+.ws-upload-card button {
+  min-height: 44px;
+  border-radius: 6px;
+  box-shadow: 4px 5px 0 rgb(var(--ink) / .14);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.ws-upload-zone button:hover,
+.ws-upload-card button:hover {
+  transform: translate(-1px,-1px);
+  box-shadow: 6px 7px 0 rgb(var(--ink) / .16);
+}
