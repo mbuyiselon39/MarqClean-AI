@@ -1,0 +1,246 @@
+/* MarqClean AI — Fieldbook dashboard refinement.
+   Retains the existing cobalt/neutral brand palette; adds Fieldbook's
+   spacing, surface, table and control rhythm without replacing tokens. */
+:root {
+  --fb-bg: rgb(var(--canvas));
+  --fb-surface: rgb(var(--surface));
+  --fb-surface-alt: rgb(var(--surface-2));
+  --fb-border: rgb(var(--line));
+  --fb-text: rgb(var(--ink));
+  --fb-muted: rgb(var(--ink-2));
+  --fb-primary: rgb(var(--accent));
+  --fb-primary-hover: rgb(var(--accent-hover));
+  --fb-radius-sm: 6px;
+  --fb-radius-md: 10px;
+  --fb-shadow: 0 1px 3px rgb(20 35 31 / .08);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--fb-bg); color: var(--fb-text); font-family: "Source Sans 3", var(--font-sans), system-ui, sans-serif; }
+:where(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline: 3px solid rgb(var(--accent) / .8);
+  outline-offset: 2px;
+}
+.ws-global-header { min-height: 60px; box-shadow: 0 1px 3px rgb(20 35 31 / .05); }
+.ws-page-frame { width: min(1280px, calc(100% - 48px)); margin-inline: auto; }
+.ws-page-header { border-radius: 10px; }
+.ws-page-body { display: grid; gap: 24px; }
+.ws-scope .rounded-xl.border,
+.ws-scope .rounded-lg.border,
+.ws-scope .ws-surface,
+.ws-scope .smart-dropzone,
+.ws-scope .mc-data-grid,
+.ws-scope [class*="DashCard"] {
+  border-radius: var(--fb-radius-md);
+  box-shadow: var(--fb-shadow);
+}
+.ws-scope .rounded-xl.border.bg-canvas,
+.ws-scope .rounded-lg.border.bg-canvas,
+.ws-scope .rounded-xl.border.bg-surface,
+.ws-scope .rounded-lg.border.bg-surface {
+  border-color: var(--fb-border);
+}
+.ws-command__search input,
+.ws-search-input {
+  min-height: 48px;
+  border: 2px solid rgb(var(--line-control));
+  border-radius: 6px;
+  background: var(--fb-surface);
+  color: var(--fb-text);
+  padding: 10px 14px;
+  box-shadow: 4px 4px 0 rgb(var(--ink) / .12);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.ws-command__search input:hover,
+.ws-search-input:hover { box-shadow: 6px 6px 0 rgb(var(--ink) / .14); }
+.ws-command__search input:focus,
+.ws-search-input:focus {
+  border-color: rgb(var(--accent));
+  background: var(--fb-surface-alt);
+  color: var(--fb-text);
+  outline: 2px solid rgb(var(--accent) / .22);
+}
+.ws-command__search input::placeholder,
+.ws-search-input::placeholder { color: rgb(var(--ink-3)); }
+.ws-radio-nav { display: grid; gap: 12px; }
+.ws-radio-nav__group { display: grid; gap: 6px; }
+.ws-radio-nav__group .ws-sidebar__label { margin-bottom: 4px; }
+.ws-radio-nav .ws-sidebar__item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.ws-radio-nav .ws-sidebar__item:hover { background: var(--fb-surface-alt); border-color: var(--fb-border); }
+.ws-radio-nav .ws-sidebar__item[aria-checked="true"],
+.ws-radio-nav .ws-sidebar__item.is-active {
+  background: rgb(var(--accent-tint));
+  border-color: rgb(var(--accent) / .4);
+  color: var(--fb-text);
+}
+.ws-radio-nav .ws-sidebar__item[aria-checked="true"]::before {
+  content: "";
+  width: 7px; height: 7px; flex: 0 0 7px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  box-shadow: 0 0 0 3px rgb(var(--accent) / .12);
+}
+.ws-radio-nav .ws-sidebar__item[aria-checked="true"] .ws-sidebar-icon { color: rgb(var(--accent)); }
+.ws-radio-nav .ws-sidebar__item:focus-visible { outline-offset: 1px; }
+.smart-dropzone__target .ws-btn-primary,
+.mc-upload-zone .ws-btn-primary,
+.ws-uiverse-file-button {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--accent));
+  border-radius: 6px;
+  padding: 10px 18px;
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-ink));
+  font-weight: 700;
+  box-shadow: 4px 5px 0 rgb(var(--ink) / .12);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.smart-dropzone__target .ws-btn-primary:hover,
+.mc-upload-zone .ws-btn-primary:hover,
+.ws-uiverse-file-button:hover { background: rgb(var(--accent-hover)); transform: translate(-1px,-1px); box-shadow: 6px 7px 0 rgb(var(--ink) / .14); }
+.ws-uiverse-card {
+  border: 2px solid rgb(var(--ink));
+  border-radius: 8px;
+  background: var(--fb-surface);
+  box-shadow: 7px 7px 0 rgb(var(--ink) / .14);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.ws-uiverse-card:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 rgb(var(--ink) / .17); }
+.ws-uiverse-card__head {
+  border-bottom: 2px solid rgb(var(--ink));
+  background: rgb(var(--accent-tint));
+  color: var(--fb-text);
+  font-weight: 800;
+}
+.ws-uiverse-card__action {
+  border: 2px solid rgb(var(--ink));
+  border-radius: 4px;
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-ink));
+  box-shadow: 2px 2px 0 rgb(var(--ink));
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.ws-uiverse-card__action:hover { transform: translate(1px,1px); box-shadow: 1px 1px 0 rgb(var(--ink)); background: rgb(var(--accent-hover)); }
+table { border-collapse: collapse; }
+.ws-scope table th { background: var(--fb-surface-alt); color: var(--fb-muted); font-size: 13px; font-weight: 700; }
+.ws-scope table th, .ws-scope table td { border-bottom: 1px solid var(--fb-border); }
+.ws-status-badge { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 900px) {
+  .ws-page-frame { width: min(100% - 32px, 1280px); }
+}
+@media (max-width: 560px) {
+  .ws-page-frame { width: calc(100% - 24px); }
+  .ws-page-body { gap: 16px; }
+  .ws-radio-nav .ws-sidebar__item { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* From Uiverse.io by vaibhavchandranv - https://uiverse.io/vaibhavchandranv/swift-ladybug-51
+   MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra)
+   Adapted as a reusable visual treatment for existing dashboard cards. */
+.ws-scope [class~="rounded-xl"][class~="border"][class~="bg-canvas"],
+.ws-scope [class~="rounded-lg"][class~="border"][class~="bg-canvas"],
+.ws-scope [class~="rounded-xl"][class~="border"][class~="bg-surface"][class~="p-5"] {
+  border: 2px solid rgb(var(--ink) / .72);
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 rgb(var(--ink) / .13);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.ws-scope [class~="rounded-xl"][class~="border"][class~="bg-canvas"]:hover,
+.ws-scope [class~="rounded-lg"][class~="border"][class~="bg-canvas"]:hover,
+.ws-scope [class~="rounded-xl"][class~="border"][class~="bg-surface"][class~="p-5"]:hover {
+  transform: translate(-1px,-1px);
+  box-shadow: 7px 7px 0 rgb(var(--ink) / .16);
+}
+
+/* From Uiverse.io by 0xnihilism - https://uiverse.io/0xnihilism/silly-quail-9
+   MIT License, Copyright (c) 0xnihilism (0xNihilist )
+   Applied to the live command/search input; keyboard shortcuts and search logic remain unchanged. */
+.ws-command__search input {
+  width: 100%;
+  min-height: 52px;
+  border: 3px solid rgb(var(--ink));
+  border-radius: 0;
+  box-shadow: 6px 6px 0 rgb(var(--ink) / .18);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.ws-command__search input:focus {
+  border-color: rgb(var(--accent));
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  box-shadow: 8px 8px 0 rgb(var(--accent) / .18);
+}
+.ws-command__search input:focus::placeholder { color: rgb(var(--ink-3)); }
+
+/* From Uiverse.io by omar49511 - https://uiverse.io/omar49511/dangerous-newt-42
+   MIT License, Copyright (c) omar49511 (Omar Reyes Zamudio)
+   Keeps the existing hidden file input and click handler intact. */
+.smart-dropzone__target .ws-btn-primary::before,
+.ws-scope .border-dashed button::before {
+  content: "↥";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 1;
+}
+.smart-dropzone__target .ws-btn-primary,
+.ws-scope .border-dashed button {
+  border-radius: 7px;
+  box-shadow: 4px 6px 0 rgb(var(--ink) / .16);
+  transition: background-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+.smart-dropzone__target .ws-btn-primary:hover,
+.ws-scope .border-dashed button:hover {
+  box-shadow: 6px 8px 0 rgb(var(--ink) / .18);
+  transform: translate(-1px,-1px);
+}
+
+/* From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/stupid-seahorse-9
+   MIT License, Copyright (c) andrew-demchenk0 (A)
+   Adapted to the existing workspace tool selector with native button semantics and arrow-key support. */
+.ws-radio-nav .ws-sidebar__item[role="radio"] { cursor: pointer; }
+.ws-radio-nav .ws-sidebar__item[role="radio"]:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 2px; }
+
+/* Fieldbook navigation, footer and record-table polish. */
+.ws-global-header__links > a,
+.ws-nav-dropdown > button {
+  min-height: 36px;
+  border-radius: 6px;
+  padding-inline: 10px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.ws-global-header__links > a:hover,
+.ws-nav-dropdown > button:hover,
+.ws-global-header__links > a[aria-current="page"] {
+  background: rgb(var(--accent-tint));
+  color: rgb(var(--accent));
+}
+.mc-site-footer { border-top: 1px solid rgb(var(--line)); }
+.mc-site-footer__inner { padding-block: 40px; }
+.ws-scope .mc-data-grid th { font-weight: 700; letter-spacing: .02em; }
+.ws-scope .mc-data-grid td { font-variant-numeric: tabular-nums; }
