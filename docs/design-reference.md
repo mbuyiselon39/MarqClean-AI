@@ -1,203 +1,83 @@
-# MarqClean AI — design system
+# MarqClean AI — unified visual system
 
-Updated: 2026-11-13
-Status: the single source of truth for colour, type, space, radius, elevation,
-motion and focus. Tokens are defined **once**, in the `:root` and
-`[data-theme="dark"]` blocks at the top of `index.css`.
+Updated: 10 December 2026  
+Status: current site-wide design reference.
 
-`.github/workflows/quality.yml` asserts this file exists, so the CI gate and the
-design system cannot drift apart silently.
+## Direction
 
-## Product principles
+MarqClean AI uses a precise, futuristic data-operations visual language: deep ink, cool white surfaces, electric cobalt, restrained cyan light, subtle grid geometry and clear data-first hierarchy. The design should feel advanced without sacrificing readability or trust.
 
-MarqClean AI is a browser-first data operations platform. The interface
-communicates precision and trust without suggesting features that are not
-present: core file processing is local, output is reviewable, and the workspaces
-are free to use. The homepage showcases an interactive **illustrative**
-workspace; its sample metrics are labelled rather than represented as live
-customer data.
+The homepage uses a dark, atmospheric hero as the primary brand moment. Inner workspaces, service pages, learning areas, legal content and reporting tools share a consistent component language with calm surfaces and strong contrast. Light and dark themes remain supported.
 
-## Colour
+## Architecture
 
-### Palette
+- `index.css` is the single source of truth for color, typography, spacing, shape, elevation, motion, focus and layout tokens.
+- `futuristic-theme.css` is the single site-wide component skin. It styles existing component families (`.mc-`, `.ws-`, `.xl-`, `.academy-`) without rewriting the processing logic or route structure.
+- `main.tsx` loads the foundation and site-wide skin. The former no-op `brand.css` compatibility file and the superseded Fieldbook override sheet have been removed.
+- Existing component class names remain as compatibility hooks while their implementations are migrated safely. They are not separate design systems.
 
-The rebrand moves the brand hue from evergreen to **cobalt (hue 232)**. The
-reason is functional, not decorative: MarqClean's primary colour sits next to
-green "success" and red "error" states in every workspace. An evergreen brand
-accent competes with the success semantic and makes data-quality feedback
-harder to read at a glance. Cobalt is far from both ends of the semantic axis.
+## Palette
 
-| Token | Light (RGB) | Dark (RGB) | Role |
-| --- | --- | --- | --- |
-| `--canvas` | `246 246 249` | `10 13 20` | page background |
-| `--surface` | `255 255 255` | `19 22 32` | cards, panels, inputs |
-| `--surface-2` | `239 241 245` | `27 31 44` | nested / inset surfaces |
-| `--surface-3` | `230 233 239` | `36 41 56` | pressed / selected fills |
-| `--surface-inverse` | `21 26 40` | `237 238 243` | inverted bands (CI-asserted) |
-| `--on-inverse` | `255 255 255` | `21 26 40` | text on inverted bands (CI-asserted) |
-| `--ink` | `16 18 25` | `237 238 243` | primary text |
-| `--ink-2` | `52 59 81` | `200 205 218` | secondary text |
-| `--ink-3` | `76 87 118` | `182 188 206` | tertiary text, labels |
-| `--ink-4` | `91 105 143` | `163 171 194` | quietest text — still AA |
-| `--accent` | `31 53 193` | `115 133 250` | brand, links, primary actions |
-| `--accent-tint` | `237 239 253` | `31 36 71` | accent fills behind accent text |
-| `--success` | `21 128 78` | `102 214 162` | data-quality pass |
-| `--error` | `217 38 50` | `241 126 134` | data-quality fail |
-| `--warning` | `165 101 29` | `238 187 99` | caution |
-| `--info` | `37 117 208` | `117 174 240` | neutral notice |
-| `--line` | `221 224 233` | `44 50 68` | decorative separators |
-| `--line-strong` | `198 202 215` | `63 69 90` | hover borders, dividers |
-| `--line-control` | `128 136 158` | `97 106 133` | **control** boundaries |
+| Token | Light | Dark | Purpose |
+|---|---|---|---|
+| `--canvas` | 244 248 253 | 8 15 29 | Main page canvas |
+| `--surface` | 255 255 255 | 15 25 44 | Cards and panels |
+| `--surface-2` | 237 243 250 | 20 34 57 | Secondary surfaces |
+| `--surface-3` | 225 235 247 | 28 45 72 | Selected and inset surfaces |
+| `--ink` | 15 27 48 | 239 246 255 | Primary text |
+| `--ink-2` | 53 70 99 | 193 207 229 | Supporting text |
+| `--ink-3` | 82 101 133 | 155 174 204 | Tertiary text |
+| `--ink-4` | 92 108 134 | 130 151 184 | Quiet text |
+| `--accent` | 27 84 207 | 99 160 255 | Primary brand action |
+| `--accent-tint` | 231 240 255 | 23 46 82 | Selected / highlighted surface |
+| `--success` | 21 128 78 | 102 214 162 | Valid / complete |
+| `--error` | 217 38 50 | 241 126 134 | Invalid / failed |
+| `--warning` | 165 101 29 | 238 187 99 | Needs attention |
+| `--line-control` | 112 133 164 | 108 135 176 | Interactive boundaries |
 
-`--magenta`, `--magenta-hover`, `--soft-pink` and `--soft-pink-2` are retained
-as aliases of the cobalt accent so rules written against the old vocabulary keep
-resolving. They are not an independent palette.
+Cyan and blue glow tokens are decorative only; they are not used for small text. Semantic success, warning and error colors remain distinct from the brand accent.
 
-### Contrast (WCAG 2.2)
+## Typography and layout
 
-Every value below is computed with the WCAG relative-luminance formula from the
-token values in `index.css` — not eyeballed.
+- Display: self-hosted Manrope.
+- Interface and body: self-hosted DM Sans.
+- Numeric tables use tabular figures where possible.
+- The established 11px minimum type floor remains in force.
+- Layout uses a 1320px primary container, responsive 28px desktop gutters and a 76px sticky-header baseline.
+- Controls target at least 44px in height; dense tables retain compact but usable row sizing.
 
-- **44 / 44 text pairs pass AA (4.5:1)** across both themes. This includes the
-  quietest pair, `--ink-4` on `--surface-2`.
-- **6 / 6 control-boundary pairs pass 3:1** (`--line-control` against
-  `--surface`, `--canvas` and `--surface-2`, both themes).
+## Component principles
 
-Three pairs failed the first pass and were corrected by solving for the
-threshold rather than adjusting by eye:
+1. One surface, border and elevation language across homepage, workspaces, service pages, learning pages and legal pages.
+2. Cards use restrained elevation and subtle hover lift; avoid hard black outlines, oversized offset shadows and excessive glow.
+3. The primary action uses cobalt; secondary actions remain quiet and outlined.
+4. Data tables prioritise row readability, clear headers, numeric alignment and horizontal scrolling on narrow screens.
+5. Forms use visible control boundaries, clear focus rings and readable placeholder text.
+6. Navigation uses consistent active states, keyboard support and responsive mobile behavior.
+7. The bird cursor is decorative, pointer-transparent, disabled on touch-only devices and disabled when reduced motion is requested.
 
-| Problem | Fix |
-| --- | --- |
-| `--line-control` on `--surface-2` was 2.93:1 light / 2.92:1 dark | light `128 136 158` → 3.13:1; dark `97 106 133` → 3.06:1 |
-| Dark `--accent` on `--accent-tint` was 4.39:1 | dark `--accent` → `115 133 250` = 4.61:1 |
-| Light `--success` on `--canvas` was 4.48:1 | light `--success` → `21 128 78` = 4.60:1 |
+## Accessibility
 
-**Two border tokens deliberately fail 3:1.** `--line` (1.2–1.4:1) and
-`--line-strong` (1.5–2.1:1) are decorative only. WCAG 1.4.11 applies to the
-boundary needed to *identify* a component, so every input, select and button
-uses `--line-control` at rest, and `--line-strong` appears only on hover states
-and dividers. Do not promote either token to a resting control border.
+- Preserve keyboard navigation and visible focus indicators.
+- Maintain sufficient contrast for text and control boundaries.
+- Do not communicate data quality using color alone; labels and status text remain present.
+- Honor `prefers-reduced-motion`.
+- Keep native button, link, input and file-picker semantics.
+- The bird cursor must never intercept clicks or keyboard input.
 
-## Typography
+## Safe cleanup policy
 
-Self-hosted variable **Manrope** (display) and **DM Sans** (body/interface).
-Both are copied from npm into `public/fonts/` by `scripts/fetch-fonts.mjs`,
-which also rewrites the preload block in `index.html`. Combined budget:
-**61.8 KB against the 150 KB CI limit** (DM Sans 36,932 B, Manrope 24,836 B).
-"Clash Grotesk" and "Satoshi" survive only as fallback names in the
-`font-family` stacks, which the CI gate checks for.
-
-Ten type steps, and nothing else. The previous sheet carried **60 distinct
-font-size values**, 39 of them below the 11px readability floor (7, 8, 9, 10 px)
-and 18 at half-pixel sizes that rasterise inconsistently across browsers.
-
-| Token | Size | Line |
-| --- | --- | --- |
-| `--text-2xs` | 11px | 16px |
-| `--text-xs` | 12px | 18px |
-| `--text-sm` | 14px | 21px |
-| `--text-base` | 16px | 25px |
-| `--text-md` | 18px | 27px |
-| `--text-lg` | 20px | 28px |
-| `--text-xl` | 24px | 32px |
-| `--text-2xl` | 30px | 38px |
-| `--text-3xl` | 38px | 44px |
-| `--text-4xl` | `clamp(38px, 2.6rem + 2.4vw, 56px)` | 1.05 |
-| `--text-5xl` | `clamp(48px, 3rem + 4vw, 72px)` | 1.02 |
-
-`--text-floor: 11px` is the minimum. The CI gate rejects any literal
-`font-size` below it, so the floor is enforced rather than aspirational.
-
-Display sizes are fluid. The old sheet set `h1 { font-size: 60px }` with no
-responsive step-down, which overflowed narrow viewports; `--text-4xl` scales
-instead. Body copy is 16px — the previous 15px default is below the comfortable
-reading size for the dense documentation this product publishes.
-
-## Space, radius and breakpoints
-
-- **Space** (`--space-1…--space-10`): `4, 8, 12, 16, 24, 32, 48, 64, 96, 128px`. Prefer the tokens over
-  literals so vertical rhythm stays consistent across the four style families.
-- **Radius** (`--radius-xs` 6 / `-sm` 10 / `-md` 14 / `-lg` 20 / `-pill` 999):
-  the old sheet mixed 4, 6, 8, 10, 12, 14, 16 and 999px across families, so a
-  card looked different on each page.
-- **Breakpoints** (exposed via `@theme`): 480 / 640 / 768 / 1024 / 1280 / 1536.
-  Media queries use the six canonical `max-width` values **479, 639, 767, 899,
-  1023, 1279** (each one below a scale step). The sheet previously used
-  **18 distinct** breakpoints — 420, 520, 535, 600, 620, 639, 640, 700, 740,
-  767, 820, 840, 860, 900, 1023, 1120, 1199, 1200.
-
-## Elevation
-
-Depth is a **closed scale of four**. A shadow may be `none` or one of
-`--shadow-1…4`; the CI gate rejects anything else.
-
-| Token | Use |
-| --- | --- |
-| `--shadow-1` | resting cards, inputs, secondary buttons |
-| `--shadow-2` | card hover, primary button hover |
-| `--shadow-3` | popovers, dropdowns, tooltips |
-| `--shadow-4` | command palette, modals, mobile menu, sidebar |
-
-The gate previously banned every shadow outright. That produced a flat,
-undifferentiated UI where a floating command palette and a resting card were
-indistinguishable — so depth leaked back in as ad-hoc `border` and `background`
-hacks instead. The scale is deliberately small enough that depth stays a
-decision, not a habit: if a surface needs a level that is not on this list, the
-hierarchy is wrong, not the token set.
-
-## Motion
-
-`--dur-fast` 120ms (colour, borders), `--dur-base` 200ms (hover lift, tabs),
-`--dur-slow` 320ms (overlays), with `--ease-out` and `--ease-in-out`. Under
-`prefers-reduced-motion: reduce` all durations collapse to 1ms and the hover
-`translateY` is removed, so motion preference is honoured globally rather than
-per-component.
-
-## Focus
-
-```css
-:where(button, input, select, textarea, a, [tabindex], summary, [role="menuitem"])
-  :focus-visible {
-  outline: var(--ring-width) solid rgb(var(--accent));
-  outline-offset: var(--ring-offset);
-}
-```
-
-Focus is the one affordance that is never softened. It is 3px at ≥3:1 against
-both `--surface` and `--accent-tint`, and a separate `forced-colors` rule
-guarantees a visible ring in Windows High Contrast mode.
-
-## Touch targets
-
-Interactive controls are held to **44 × 44 CSS px** minimum via
-`--control-height`. Dense data grids and table rows are exempt (they are not
-primary navigation) but their tap areas are padded to at least 32px.
-
-## Structure: the four style families
-
-`index.css` currently contains four historically stacked class families:
-`.mc-` (287 rules), `.ws-` (208), `.xl-` (183) and `.academy-` (55), plus 11
-stragglers. This — not the palette — is the main source of visual incoherence.
-
-The "Component language" block at the end of `index.css` neutralises the
-disagreement without a risky rewrite: it re-asserts one radius, one elevation,
-one border and one transition treatment for every card, panel, overlay, button,
-badge, tab and table across all four families, and wins by source order rather
-than `!important` (which the CI gate bans). Collapsing the families into a
-single namespace is the correct end state and is tracked separately; the
-override block is the safe intermediate step that makes the rebrand land
-without touching 743 rules of JSX class vocabulary at once.
+The redesign removes only confirmed obsolete or duplicate assets and duplicate visible navigation entries. Thin route adapters remain because the lazy-loaded routes import them. Processing modules, data engines, route aliases, SEO pages and learning content are retained unless a usage audit proves they are unreachable and their removal is behaviorally safe.
 
 ## Verification
 
+Run:
+
 ```bash
 npm ci
-npx tsc --noEmit
+npx tsc -p tsconfig.json --noEmit
 npm run build
-node scripts/fetch-fonts.mjs   # only if public/fonts/ is missing
+node scripts/test-reconciliation.cjs
 ```
 
-The build self-hosts its fonts and makes no external font requests.
-`npm run build` emits ~152 KB of CSS (~27.6 KB gzipped) covering all 73 routes.
-Contrast figures above are reproducible by running the WCAG formula against the
-token blocks in `index.css`.
+The GitHub Actions quality gate additionally checks routing, SEO metadata, local font budgets, visual-system constraints and Cloudflare Pages asset size. A successful build is not a substitute for browser testing of uploads, exports, navigation, keyboard operation and mobile layouts.
