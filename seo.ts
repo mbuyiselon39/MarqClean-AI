@@ -1,5 +1,5 @@
 const SITE_URL = "https://marqcleanai.vertexsg.co.za";
-const TITLE = "MarqClean AI — Clean data. Clear decisions.";
+const TITLE = "MarqClean AI - Clean data. Clear decisions.";
 const DESCRIPTION =
   "MarqClean AI delivers Excel automation, financial modelling, data cleaning, reconciliation, advanced reporting and browser-based data tools for modern business teams.";
 const OG_IMAGE = `${SITE_URL}/og-card.png`;
