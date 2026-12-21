@@ -47,8 +47,8 @@ const table = (sourceName, rows) => ({ headers: ["Reference", "Email"], rows, so
     fields,
     "clientReference"
   );
-  assert.equal(result.summary.matched, 1, "only one source row may consume the single target row");
-  assert.equal(result.summary.unmatched, 1, "a repeated source key must not reuse an already matched target row");
+  assert.equal(result.summary.matched, 0, "duplicate source keys must never be auto-matched");
+  assert.equal(result.summary.unmatched, 3, "ambiguous source rows and the unconsumed target must remain visible");
   assert.equal(result.summary.duplicates, 1, "the repeated source key must be counted");
   assert.equal(result.records[1].status, "Unmatched Source");
 }
@@ -60,8 +60,8 @@ const table = (sourceName, rows) => ({ headers: ["Reference", "Email"], rows, so
     fields,
     "clientReference"
   );
-  assert.equal(result.summary.matched, 1);
-  assert.equal(result.summary.unmatched, 1, "the extra duplicate target row must remain visible as unmatched");
+  assert.equal(result.summary.matched, 0, "duplicate target keys must never be auto-matched");
+  assert.equal(result.summary.unmatched, 3, "the source and both ambiguous target rows must remain visible");
   assert.equal(result.summary.duplicates, 1, "duplicate target rows must be counted without crashing");
   assert.equal(result.records[1].status, "Unmatched Target");
 }
@@ -82,4 +82,4 @@ assert.throws(
   /at least one mapped field/i
 );
 
-console.log("Reconciliation regression tests passed (duplicate keys, no row reuse, missing keys, and invalid mappings).");
+console.log("Reconciliation regression tests passed (ambiguous duplicate keys, no row reuse, missing keys, and invalid mappings).");
