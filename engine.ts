@@ -482,7 +482,16 @@ export function runReconciliation(
     }
   });
 
-
+  // Determine source-side duplicate keys before processing the first source
+  // row. Any key duplicated on either side is ambiguous and must not auto-match.
+  const sourceKeyCounts = new Map<string, number>();
+  source.rows.forEach((row) => {
+    const key = buildRowKey(row, keyConfig.sourceColumn, keyKind);
+    if (key) sourceKeyCounts.set(key, (sourceKeyCounts.get(key) ?? 0) + 1);
+  });
+  const ambiguousKeys = new Set<string>();
+  for (const [key, count] of sourceKeyCounts) if (count > 1) ambiguousKeys.add(key);
+  for (const [key, count] of targetKeySeen) if (count > 1) ambiguousKeys.add(key);
 
   source.rows.forEach((sourceRow, sourceRowIndex) => {
     const key = buildRowKey(sourceRow, keyConfig.sourceColumn, keyKind);
@@ -498,7 +507,7 @@ export function runReconciliation(
       }
     }
 
-    const targetMatches = key ? targetIndex.get(key) ?? [] : [];
+    const targetMatches = key && !ambiguousKeys.has(key) ? targetIndex.get(key) ?? [] : [];
     const targetRowIndex = targetMatches.find((i) => !matchedTargetRows.has(i));
     const hasTarget = targetRowIndex !== undefined;
     if (hasTarget) matchedTargetRows.add(targetRowIndex);
