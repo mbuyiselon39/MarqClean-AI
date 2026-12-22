@@ -86,14 +86,13 @@ export default function ToolsDirectory() {
           </div>
           <p className="mt-3 text-xs text-ink-3" role="status">{filtered.length} tools</p>
           {filtered.length ? (
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((tool) => (
                 <li key={tool.slug}>
-                  <Link to={`/${tool.slug}`} className="card card-link flex h-full flex-col p-4">
-                    <span className="eyebrow">{tool.category}</span>
-                    <span className="mt-2 text-base font-semibold">{tool.cardTitle}</span>
-                    <span className="mt-1 line-clamp-3 flex-1 text-sm text-ink-3">{tool.description}</span>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-link">View tool<ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+                  <Link to={`/${tool.slug}`} className="card card-link block h-full p-3.5">
+                    <span className="block text-2xs font-bold uppercase tracking-wider text-ink-3">{tool.category}</span>
+                    <span className="mt-1 block font-semibold">{tool.cardTitle}</span>
+                    <span className="mt-0.5 line-clamp-1 text-sm text-ink-3 sm:line-clamp-2">{tool.description}</span>
                   </Link>
                 </li>
               ))}

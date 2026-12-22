@@ -274,6 +274,23 @@ describe("admin, enquiries and sharing", () => {
     workload: "10h/week", desiredOutcome: "Faster", budgetRange: "Not sure yet", timeline: "Within 1 month",
   };
 
+  it("takes plan requests into the same pipeline", async () => {
+    const app = createApp({ ADMIN_SETUP_TOKEN: "a-long-setup-token-123" });
+    const request = { plan: "starter", contactPerson: "Jo Soap", businessName: "Biz", email: "jo@biz.co", message: "" };
+    const visitor = app.client();
+    expect((await visitor.call("POST", "/api/enquiries/plan", request)).status).toBe(201);
+    expect((await visitor.call("POST", "/api/enquiries/plan", { ...request, plan: "free" })).status).toBe(400);
+    expect((await visitor.call("POST", "/api/enquiries/plan", { ...request, contactPerson: "" })).status).toBe(400);
+    expect((await visitor.call("POST", "/api/enquiries/plan", { ...request, website: "spam" })).status).toBe(201);
+    const admin = await app.signUp("boss@example.com");
+    await admin.call("POST", "/api/admin/claim", { token: "a-long-setup-token-123" });
+    const list = (await admin.call("GET", "/api/admin/enquiries")).data.items;
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ automation_type: "Plan request: Starter", budget_range: "R199 a month", stage: "new", email: "jo@biz.co" });
+    const templates = app.d1.raw.prepare("SELECT template FROM email_outbox").all().map((r) => r.template);
+    expect(templates).toEqual(expect.arrayContaining(["plan_request_received", "plan_request_notification"]));
+  });
+
   it("claims admin with the setup token and runs the pipeline", async () => {
     const app = createApp({ ADMIN_SETUP_TOKEN: "a-long-setup-token-123" });
     expect((await app.client().call("POST", "/api/enquiries", enquiry)).status).toBe(201);

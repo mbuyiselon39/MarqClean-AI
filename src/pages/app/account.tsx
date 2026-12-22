@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import { Download, LifeBuoy, Plus, Send } from "lucide-react";
 import { deriveAuthKey, MIN_PASSWORD_LENGTH, passwordProblem } from "../../../shared/kdf";
-import { formatPlanPrice, planByKey, type PlanKey } from "../../../shared/plans";
+import { formatLimit, formatPlanPrice, planByKey, type PlanKey } from "../../../shared/plans";
 import { CURRENCIES } from "../../../shared/records";
 import { api, errorMessage, postToGateway } from "../../lib/api";
-import { cents, date, dateTime } from "../../lib/format";
+import { cents, date, dateTime, plural } from "../../lib/format";
+import { changeVerb, enquiryPath, isPaidPlanKey, type EnquiryPlanKey } from "../../lib/plan-links";
 import { Link, navigate, useLocation } from "../../lib/router";
 import { useSession } from "../../lib/session";
 import PricingCards from "../../site/PricingCards";
@@ -17,10 +18,16 @@ import { back } from "./work";
 export function Subscription() {
   const { me, plan, isAdmin } = useSession();
   const { search } = useLocation();
-  const requested = new URLSearchParams(search).get("plan") as PlanKey | null;
-  const [selected, setSelected] = useState<PlanKey | null>(requested && ["starter", "business", "professional"].includes(requested) ? requested : null);
+  const requested = new URLSearchParams(search).get("plan");
+  const [selected, setSelected] = useState<PlanKey | null>(isPaidPlanKey(requested) ? requested : null);
   const [state, setState] = useState<{ busy?: boolean; error?: string }>({});
   const payments = me?.config?.payments;
+  const cancelled = me?.subscription?.status === "cancelled";
+
+  // Follow the address if a plan is chosen while this page is already open.
+  useEffect(() => {
+    if (isPaidPlanKey(requested)) setSelected(requested);
+  }, [requested]);
 
   const checkout = async (key: PlanKey) => {
     setState({ busy: true });
@@ -31,42 +38,56 @@ export function Subscription() {
     }
   };
 
-  const target = selected ? planByKey(selected) : null;
+  const choose = (key: PlanKey) => {
+    setSelected(key);
+    setState({});
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const target = selected && isPaidPlanKey(selected) ? planByKey(selected) : null;
+  const alreadyOn = target && target.key === plan.key && !cancelled;
+  const verb = target && target.key === plan.key ? "Resubscribe to" : changeVerb(plan.key, target?.key ?? "free");
 
   return (
     <div className="space-y-6">
       <PageHead title="Subscription" subtitle={<>You are on the <strong>{plan.name}</strong> plan.</>} actions={<Link to="/app/billing" className="btn btn-secondary btn-sm">Billing history</Link>} />
       {payments === "sandbox" ? <Notice tone="warning" title="Test mode">Payments are in PayFast sandbox mode. No real money moves.</Notice> : null}
-      {!payments ? <Notice tone="info">Online payments are not set up yet. <Link className="text-link underline" to="/automation#enquiry">Contact us</Link> to activate a paid plan.</Notice> : null}
-      {target && target.key !== plan.key ? (
-        <div className="card card-pad flex flex-wrap items-center justify-between gap-4 border-accent">
-          <div>
-            <p className="font-semibold">Switch to {target.name} for {formatPlanPrice(target.priceCents)} a month</p>
-            <p className="text-sm text-ink-3">You will confirm payment on PayFast. The subscription renews monthly until you cancel.</p>
-          </div>
-          <div className="flex gap-2">
-            <button type="button" className="btn btn-ghost" onClick={() => setSelected(null)}>Not now</button>
-            <button type="button" className="btn btn-primary" disabled={state.busy || !payments || !isAdmin} onClick={() => void checkout(target.key)}>{state.busy ? <Spinner label="Opening PayFast" /> : "Continue to payment"}</button>
-          </div>
-        </div>
+      {!payments && !target ? <Notice tone="info">Online payments are not set up yet. <Link className="text-link underline" to="/contact">Contact us</Link> to activate a paid plan.</Notice> : null}
+      {target ? (
+        <section className="card card-pad !border-accent shadow-2" aria-labelledby="chosen-plan">
+          {alreadyOn ? (
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 id="chosen-plan" className="font-semibold">You are already on the {target.name} plan</h2>
+              <Link to="/app/billing" className="btn btn-secondary">Manage billing</Link>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0 max-w-2xl">
+                <h2 id="chosen-plan" className="text-lg font-semibold">{verb} {target.name} for {formatPlanPrice(target.priceCents)} a month</h2>
+                <p className="mt-1 text-sm text-ink-2">
+                  {formatLimit(target.limits.rowsPerRun)} rows per run · {formatLimit(target.limits.runsPerMonth)} saved runs a month · {plural(target.limits.members, "team member")}
+                </p>
+                <p className="mt-1 text-sm text-ink-3">
+                  {payments
+                    ? `You will confirm payment on PayFast. The subscription renews monthly until you cancel.${plan.priceCents ? " A new monthly period starts when you pay, and unused days on your current plan are not credited." : ""}`
+                    : "Card payments are not set up yet. Send a request and we will activate the plan for you."}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className="btn btn-ghost" onClick={() => setSelected(null)}>Not now</button>
+                {payments ? (
+                  <button type="button" className="btn btn-primary" disabled={state.busy || !isAdmin} onClick={() => void checkout(target.key)}>{state.busy ? <Spinner label="Opening PayFast" /> : "Continue to payment"}</button>
+                ) : (
+                  <Link to={enquiryPath(target.key as EnquiryPlanKey)} className="btn btn-primary">Request activation</Link>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
       ) : null}
       {!isAdmin ? <Notice tone="info">Only a workspace owner or admin can change the plan.</Notice> : null}
       <ErrorNotice error={state.error} />
-      <div
-        onClickCapture={(event) => {
-          // Keep plan choice on this page instead of following the marketing link.
-          const link = (event.target as HTMLElement).closest("a");
-          const match = link?.getAttribute("href")?.match(/plan=(starter|business|professional)/);
-          if (match) {
-            event.preventDefault();
-            event.stopPropagation();
-            setSelected(match[1] as PlanKey);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }
-        }}
-      >
-        <PricingCards current={plan.key} />
-      </div>
+      <PricingCards onSelect={choose} />
     </div>
   );
 }

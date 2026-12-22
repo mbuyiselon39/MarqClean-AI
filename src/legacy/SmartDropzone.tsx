@@ -178,7 +178,7 @@ export default function SmartDropzone({
               <div className="rounded-lg bg-canvas p-4"><p className="text-2xl font-medium text-ink">{diagnostics.nonStandardDates}</p><p className="text-xs text-ink-3">Non-standard date values</p></div>
               <div className="rounded-lg bg-canvas p-4"><p className="text-2xl font-medium text-ink">{diagnostics.rows.toLocaleString()}</p><p className="text-xs text-ink-3">Data rows detected</p></div>
             </div>
-            {largeWarning ? <div className="mt-4 rounded-lg border border-line bg-surface p-4 text-sm font-medium text-ink-2">Large dataset detected. Processing locally may take roughly ~15 seconds depending on your computer and browser capacity.</div> : null}
+            {largeWarning ? <div className="mt-4 rounded-lg border border-line bg-surface p-4 text-sm font-medium text-ink-2">Large dataset detected. Processing happens on this device and may take a while.</div> : null}
             {diagnostics.headers.length ? <p className="mt-4 text-xs leading-5 text-ink-3"><strong>Detected columns:</strong> {diagnostics.headers.slice(0, 12).join(" · ")}{diagnostics.headers.length > 12 ? " · …" : ""}</p> : null}
           </div>
 

@@ -163,23 +163,23 @@ export const SEO_TOOL_PAGES: Record<ToolPageKey, SeoToolPage> = {
     cardTitle: "CSV Duplicate Remover",
     icon: "tool",
     title: `Free Remove Duplicates from CSV Tool | ${PRODUCT_NAME}`,
-    h1: "Free Remove Duplicates from CSV Tool for Lead Lists",
+    h1: "Free Remove Duplicates from CSV Tool",
     description:
-      "Find duplicate email records in CSV and Excel lead lists for free. Clean outreach data and export campaign-ready files.",
+      "Remove duplicate rows from CSV and Excel files for free, in your browser. See how many rows were removed, then download a clean copy.",
     keyword: "remove duplicates from CSV",
-    h2: "Detect duplicate email records while cleaning CSV files",
+    h2: "Remove duplicate rows while you clean a file",
     sections: [
       {
-        h3: "Duplicate detection for marketing records",
-        body: "MarqClean AI checks repeated email addresses and marks duplicate rows in the data quality notes so marketers can review records before outreach.",
+        h3: "How duplicates are matched",
+        body: "Rows are duplicates when every column matches. Capital letters and extra spaces are ignored. Plans with advanced rules can match on chosen columns instead, such as an email address.",
       },
       {
-        h3: "Avoid campaign waste",
-        body: "Cleaner lead lists help reduce repeated sends, messy CRM imports, inaccurate reporting, and poor personalization caused by duplicate contact records.",
+        h3: "Check before you download",
+        body: "The summary shows how many duplicate and empty rows were removed, with previews of both the cleaned and the original data.",
       },
       {
-        h3: "Export after review",
-        body: "Download the cleaned CSV or Excel file after duplicates are flagged, formatted, and prepared for your CRM or marketing automation workflow.",
+        h3: "Export a clean copy",
+        body: "Download the result as CSV or Excel. Your original file is not changed.",
       },
     ],
   },
@@ -508,8 +508,8 @@ export const SEO_TOOL_PAGES: Record<ToolPageKey, SeoToolPage> = {
     h2: "Turn PDF bank statements into import-ready spreadsheets",
     sections: [
       {
-        h3: "Any bank, any layout",
-        body: "Upload a digital PDF statement or paste statement text and the converter detects transaction dates, descriptions, amounts, and balances automatically.",
+        h3: "Digital PDF or pasted text",
+        body: "Upload a digital PDF statement or paste statement text and the converter detects transaction dates, descriptions, amounts, and balances. Check the preview against your statement before you use the output.",
       },
       {
         h3: "Normalized and accounting-ready",
@@ -633,17 +633,17 @@ export const SEO_TOOL_PAGES: Record<ToolPageKey, SeoToolPage> = {
     title: `Free Document Validation Tool | ${PRODUCT_NAME}`,
     h1: "Free Document Validation and Data Quality Tool",
     description:
-      "Validate documents and data for free. Check missing fields, invalid formats, duplicates, and incomplete records across Excel, CSV, PDF, and Word files.",
+      "Validate documents and data for free. Compare a file with your reference data and check missing values, invalid emails and postal codes, and duplicates across Excel, CSV, PDF, and Word files.",
     keyword: "document validation tool",
     h2: "Validate data quality and compliance fields in seconds",
     sections: [
       {
         h3: "Compliance and KYC fields",
-        body: "Validate identity, address, contact, compliance, banking, and account fields such as ID numbers, tax numbers, and postal codes.",
+        body: "Upload your document and a reference file, then compare identity, address, contact, banking, and account fields such as ID numbers, tax numbers, and postal codes.",
       },
       {
         h3: "Data quality checks",
-        body: "Identify missing values, invalid emails, invalid postal codes, duplicate records, and other anomalies in a dedicated report.",
+        body: "Missing values, invalid emails, invalid postal codes, SA ID numbers that are not 13 digits and duplicate keys are listed in a data quality report.",
       },
       {
         h3: "Private and free",
@@ -711,11 +711,11 @@ export const SEO_TOOL_PAGES: Record<ToolPageKey, SeoToolPage> = {
     title: `Free Merge Spreadsheets Tool | ${PRODUCT_NAME}`,
     h1: "Free Merge Spreadsheets and Combine CSV Files",
     description:
-      "Merge and combine multiple CSV and Excel files for free. Append rows with smart column alignment or join files on a key column, then export Excel or CSV.",
+      "Merge and combine two CSV or Excel files for free. Append rows with smart column alignment or join files on a key column, then export Excel or CSV.",
     keyword: "merge spreadsheets",
     h2: "Combine CSV and Excel files with smart column matching",
     sections: [
-      { h3: "Append or join", body: "Stack rows from multiple files, automatically aligning matching columns even if the files have a different number of columns, or join a second file on a shared key column the way a VLOOKUP or database join would." },
+      { h3: "Append or join", body: "Stack rows from two files, automatically aligning matching columns even if the files have a different number of columns, or join a second file on a shared key column the way a VLOOKUP or database join would." },
       { h3: "Smart column matching", body: "Columns are matched by header name rather than position, so files exported in a different column order still combine correctly instead of mixing unrelated fields together." },
       { h3: "Handles mismatched schemas", body: "If one file has a column the others don't, it's kept and filled with blanks for the rows that lack it, rather than the merge failing or silently dropping data." },
     ],
@@ -730,11 +730,11 @@ export const SEO_TOOL_PAGES: Record<ToolPageKey, SeoToolPage> = {
     description:
       "Remove duplicate rows in Excel and CSV files for free. Deduplicate by selected columns and find near-duplicate records with fuzzy matching.",
     keyword: "remove duplicates in excel",
-    h2: "Delete exact and near-duplicate rows in seconds",
+    h2: "Remove exact duplicates and find near-duplicates",
     sections: [
       { h3: "Column-based dedupe", body: "Remove duplicates based on the whole row, or only the key columns you choose, such as email or account number, so records that differ only in an unrelated field still get flagged correctly." },
-      { h3: "Fuzzy duplicate finder", body: "Detect near-duplicate names and records that aren't identical character-for-character, like \"Jon Smith\" and \"John Smith\" at the same address, using similarity scoring instead of an exact match." },
-      { h3: "Review before you delete", body: "Matches are shown with a similarity score before anything is removed, so you can confirm real duplicates and skip coincidental near-matches rather than deleting on blind trust." },
+      { h3: "Fuzzy duplicate finder", body: "Detect near-duplicate names and records that aren't identical character-for-character, like \"Jon Smith\" and \"John Smith\" in the column you choose, using similarity scoring instead of an exact match." },
+      { h3: "Near-duplicates are listed for review", body: "Each likely pair is shown with its similarity score. Nothing is deleted for you, so you can confirm real duplicates and skip coincidental near-matches." },
     ],
   },
   "fuzzy-name-matching": {
@@ -783,9 +783,9 @@ export const SEO_TOOL_PAGES: Record<ToolPageKey, SeoToolPage> = {
     keyword: "timesheet tool",
     h2: "Log hours and export billable time reports",
     sections: [
-      { h3: "Project time tracking", body: "Record date, project, task, hours, and billable status for every entry, building a running log you can add to throughout the week rather than reconstructing hours from memory at invoicing time." },
-      { h3: "Instant summaries", body: "See total, billable, and non-billable hours and a breakdown by project update live as you type, so you can spot an under-logged week before it becomes a billing problem." },
-      { h3: "Client-ready Excel export", body: "Download a formatted Excel timesheet with totals already calculated, ready to attach to an invoice or hand to a client without reformatting it first." },
+      { h3: "Project time tracking", body: "Record date, project, task, hours, and billable status for every entry. Entries are not saved in the browser, so export the workbook before you close the page." },
+      { h3: "Instant summaries", body: "See total, billable, and non-billable hours update live as you type, so you can spot an under-logged week before it becomes a billing problem." },
+      { h3: "Client-ready Excel export", body: "Download the entries as an Excel workbook with date, project, task, hours and billable columns, ready to attach to an invoice." },
     ],
   },
   "advanced-excel-functions": {

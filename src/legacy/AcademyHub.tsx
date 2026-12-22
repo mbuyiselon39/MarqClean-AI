@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { GlobalHeader, PageHeader } from "./WorkspaceShell";
+import { Intro } from "../site/MarketingLayout";
 import { LESSONS, TRACKS, byTrack, bySlug, neighbours, type Lesson } from "./lessons";
 import { FUNCTIONS, FN_CATEGORIES, type FnRef } from "./functions";
 
@@ -48,7 +48,7 @@ function LessonCard({ lesson, done, onOpen }: { lesson: Lesson; done: boolean; o
     <div className="academy-card__top"><LevelBadge level={lesson.level} /><span className={done ? "academy-state is-done" : "academy-state"}>{done ? icon("check") : null}{state}</span></div>
     <h3>{lesson.title}</h3>
     <p>{lesson.summary}</p>
-    <div className="academy-card__bottom"><span>{lesson.steps.length} steps</span><span>{lesson.quiz.length} question{lesson.quiz.length === 1 ? "" : "s"}</span><span>{lesson.syntax ? "Formula" : "Practical"}</span></div>
+    <div className="academy-card__bottom"><span>{lesson.steps.length ? `${lesson.steps.length} steps` : `${lesson.shortcuts?.length ?? 0} shortcuts`}</span><span>{lesson.quiz.length} question{lesson.quiz.length === 1 ? "" : "s"}</span><span>{lesson.syntax ? "Formula" : "Practical"}</span></div>
     <span className="academy-card__cta">{done ? "Review" : "Start"} {icon("arrow")}</span>
   </button>;
 }
@@ -57,7 +57,8 @@ function Curriculum({ completed, onOpenLesson }: { completed: Set<string>; onOpe
   const remaining = LESSONS.find((l) => !completed.has(l.slug));
   const percent = Math.round((completed.size / LESSONS.length) * 100);
   const [track, setTrack] = useState("All");
-  const visibleTracks = track === "All" ? TRACKS : TRACKS.filter((t) => t.id === track);
+  const tracks = TRACKS.filter((t) => byTrack(t.id).length);
+  const visibleTracks = track === "All" ? tracks : tracks.filter((t) => t.id === track);
   return <div className="academy-view">
     <section className="academy-progress-card">
       <div><span className="academy-eyebrow">Your learning progress</span><h2>{completed.size} of {LESSONS.length} lessons complete</h2><p>Your progress is saved on this device.</p></div>
@@ -66,7 +67,7 @@ function Curriculum({ completed, onOpenLesson }: { completed: Set<string>; onOpe
       <button type="button" className="academy-reset" onClick={() => { saveCompleted(new Set()); window.location.reload(); }}>Reset progress</button>
     </section>
     {remaining ? <section className="academy-continue"><div><span className="academy-eyebrow">Continue learning</span><h2>{remaining.title}</h2><p>{remaining.summary}</p></div><button type="button" className="ws-btn-primary" onClick={() => onOpenLesson(remaining.slug)}>Continue {icon("arrow")}</button></section> : <section className="academy-continue"><div><span className="academy-eyebrow">Curriculum complete</span><h2>All {LESSONS.length} lessons are done.</h2><p>Review any lesson or use the function reference for a quick lookup.</p></div></section>}
-    <div className="academy-track-filter" aria-label="Filter curriculum by track"><button type="button" className={track === "All" ? "is-active" : ""} onClick={() => setTrack("All")}>All tracks</button>{TRACKS.map((t) => <button type="button" key={t.id} className={track === t.id ? "is-active" : ""} onClick={() => setTrack(t.id)}>{t.name}</button>)}</div>
+    <div className="academy-track-filter" aria-label="Filter curriculum by track"><button type="button" className={track === "All" ? "is-active" : ""} onClick={() => setTrack("All")}>All tracks</button>{tracks.map((t) => <button type="button" key={t.id} className={track === t.id ? "is-active" : ""} onClick={() => setTrack(t.id)}>{t.name}</button>)}</div>
     <div className="academy-results-count">{LESSONS.filter((l) => track === "All" || l.track === track).length} lessons</div>
     {visibleTracks.map((t) => <section key={t.id} className="academy-track" id={`academy-track-${t.id}`}><div className="academy-track__heading"><div><span className="academy-eyebrow">Track</span><h2>{t.name}</h2><p>{t.blurb}</p></div><span className="ws-format-badge">{plural(byTrack(t.id).length, "lesson")}</span></div><div className="academy-card-grid">{byTrack(t.id).map((lesson) => <LessonCard key={lesson.slug} lesson={lesson} done={completed.has(lesson.slug)} onOpen={onOpenLesson} />)}</div></section>)}
   </div>;
@@ -89,7 +90,7 @@ function LessonView({ lesson, completed, onToggle, onOpenLesson, onBack }: { les
       <div className="academy-lesson__heading"><div><LevelBadge level={lesson.level}/><h1>{lesson.title}</h1><p>{lesson.summary}</p></div><div className="academy-lesson__progress"><span>Lesson {index + 1} of {LESSONS.length}</span><div><span style={{width:`${percent}%`}} /></div></div></div>
       <section className="academy-section"><span className="academy-eyebrow">Objectives</span><ul className="academy-objectives">{lesson.objectives.map((o) => <li key={o}>{icon("check")}<span>{o}</span></li>)}</ul></section>
       {lesson.syntax ? <section className="academy-section"><h2>Syntax</h2><pre>{lesson.syntax}</pre></section> : null}
-      <section className="academy-section"><h2>Steps</h2><ol className="academy-steps">{lesson.steps.map((step, i) => <li key={step.title}><span>{i+1}</span><div><h3>{step.title}</h3>{step.detail ? <p>{step.detail}</p> : null}{step.formula ? <pre>{step.formula}</pre> : null}</div></li>)}</ol></section>
+      {lesson.steps.length ? <section className="academy-section"><h2>Steps</h2><ol className="academy-steps">{lesson.steps.map((step, i) => <li key={step.title}><span>{i+1}</span><div><h3>{step.title}</h3>{step.detail ? <p>{step.detail}</p> : null}{step.formula ? <pre>{step.formula}</pre> : null}</div></li>)}</ol></section> : null}
       {lesson.example ? <section className="academy-section"><h2>Worked example</h2><div className="academy-table-wrap"><table><thead><tr>{lesson.example.headers.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{lesson.example.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody></table></div></section> : null}
       {lesson.formulas?.length ? <section className="academy-section"><h2>Formula patterns</h2><div className="academy-snippet-grid">{lesson.formulas.map((f) => <div key={f.label}><strong>{f.label}</strong><pre>{f.code}</pre></div>)}</div></section> : null}
       {lesson.shortcuts?.length ? <section className="academy-section"><h2>Shortcuts</h2><div className="academy-shortcuts">{lesson.shortcuts.map(([key, value]) => <div key={key}><kbd>{key}</kbd><span>{value}</span></div>)}</div></section> : null}
@@ -117,7 +118,7 @@ function FunctionsView({ selected, onSelect }: { selected: FnRef | null; onSelec
   const [category, setCategory] = useState("All");
   const rows = useMemo(() => { const q = query.trim().toLowerCase(); return FUNCTIONS.filter((f) => (category === "All" || f.category === category) && (!q || `${f.name} ${f.desc} ${f.syntax}`.toLowerCase().includes(q))); }, [query, category]);
 
-  if (selected) return <section className="academy-function-detail"><button type="button" className="academy-text-button" onClick={() => onSelect(null)}>← All functions</button><div className="academy-detail-heading"><span className="ws-format-badge">{selected.category}</span><h1>{selected.name}</h1><p>{selected.desc}</p></div><div className="academy-function-block"><span className="academy-eyebrow">Syntax</span><pre>{selected.syntax}</pre></div><div className="academy-function-block"><span className="academy-eyebrow">Example</span><pre>{selected.example}</pre><p>Result: {selected.result}</p><button type="button" className="academy-copy" onClick={() => navigator.clipboard?.writeText(selected.example)}>Copy example {icon("copy")}</button></div>{selected.note ? <p className="academy-note">{selected.note}</p> : null}{selected.lesson ? <button type="button" className="ws-btn-secondary" onClick={() => { onSelect(null); setAcademyHash(`academy-lesson=${encodeURIComponent(selected.lesson!)}`); }}>Open related lesson {icon("arrow")}</button> : null}</section>;
+  if (selected) return <section className="academy-function-detail"><button type="button" className="academy-text-button" onClick={() => onSelect(null)}>← All functions</button><div className="academy-detail-heading"><span className="ws-format-badge">{selected.category}</span><h2>{selected.name}</h2><p>{selected.desc}</p></div><div className="academy-function-block"><span className="academy-eyebrow">Syntax</span><pre>{selected.syntax}</pre></div><div className="academy-function-block"><span className="academy-eyebrow">Example</span><pre>{selected.example}</pre><p>Result: {selected.result}</p><button type="button" className="academy-copy" onClick={() => navigator.clipboard?.writeText(selected.example)}>Copy example {icon("copy")}</button></div>{selected.note ? <p className="academy-note">{selected.note}</p> : null}{selected.lesson ? <button type="button" className="ws-btn-secondary" onClick={() => { onSelect(null); setAcademyHash(`academy-lesson=${encodeURIComponent(selected.lesson!)}`); }}>Open related lesson {icon("arrow")}</button> : null}</section>;
   return <section className="academy-functions"><div className="academy-search-row"><label><span>Filter functions</span><div><span className="academy-search-icon">{icon("search")}</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by function, syntax or use case" /><button type="button" aria-label="Clear function search" onClick={() => setQuery("")}>×</button></div></label><label><span>Category</span><select value={category} onChange={(e) => setCategory(e.target.value)}><option>All</option>{FN_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label></div><div className="academy-results-count">{rows.length} functions</div><div className="academy-function-grid">{rows.map((f) => <button type="button" key={f.name} className="academy-function-card" onClick={() => { onSelect(f); setAcademyHash(`academy-function=${encodeURIComponent(f.name)}`); }}><div><strong>{f.name}</strong><span>{f.category}</span></div><p>{f.desc}</p><code>{f.example}</code></button>)}</div></section>;
 }
 
@@ -145,11 +146,13 @@ export default function AcademyHub() {
   function toggleComplete(slug: string) { setCompleted((prev) => { const next = new Set(prev); if (next.has(slug)) next.delete(slug); else next.add(slug); saveCompleted(next); return next; }); }
 
   const activeLesson = activeLessonSlug ? bySlug(activeLessonSlug) : null;
-  return <div className="ws-root ws-scope min-h-screen"><GlobalHeader /><main id="main-content" className="academy-page">
+  return <>
+    {activeLesson ? null : <Intro eyebrow="Free resources" title="Excel Academy" text="Short lessons, a function reference and a cheat sheet. Your progress is saved on this device." />}
+    <div className="ws-scope academy-page">
     <div className="ws-page-frame">
-      <PageHeader workspace="Excel Academy" title={activeLesson ? activeLesson.title : "Excel Academy"} description={activeLesson ? "Learn step by step with examples, practice and a knowledge check." : "A structured Excel learning space with lessons, a function reference and a practical cheat sheet."} onBack={activeLesson ? () => { setAcademyHash(""); setActiveLessonSlug(null); } : undefined} />
       {!activeLesson ? <nav className="academy-tabs" aria-label="Academy sections"><button type="button" className={nav === "curriculum" ? "is-active" : ""} aria-current={nav === "curriculum" ? "page" : undefined} onClick={() => openTab("curriculum")}>Curriculum</button><button type="button" className={nav === "functions" ? "is-active" : ""} aria-current={nav === "functions" ? "page" : undefined} onClick={() => openTab("functions")}>Function reference</button><button type="button" className={nav === "cheat-sheet" ? "is-active" : ""} aria-current={nav === "cheat-sheet" ? "page" : undefined} onClick={() => openTab("cheat-sheet")}>Cheat sheet</button></nav> : null}
       {activeLesson ? <LessonView lesson={activeLesson} completed={completed} onToggle={toggleComplete} onOpenLesson={openLesson} onBack={() => { setAcademyHash(""); setActiveLessonSlug(null); }} /> : nav === "curriculum" ? <Curriculum completed={completed} onOpenLesson={openLesson} /> : nav === "functions" ? <FunctionsView selected={selectedFn} onSelect={setSelectedFn} /> : <CheatSheetView />}
     </div>
-  </main></div>;
+    </div>
+  </>;
 }

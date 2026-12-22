@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { navigate } from "../lib/router";
-import { GlobalHeader, PageHeader, ToolLaunchpad } from "./WorkspaceShell";
+import { Intro } from "../site/MarketingLayout";
+import ToolNav from "../site/ToolNav";
 import SmartSheetManager from "./SmartSheetManager";
 import {
   autoDetectMapping,
@@ -78,7 +80,7 @@ type HistoryEntry = {
   matchPct: number;
 };
 
-export default function ReconciliationHub({ onExit: _onExit }: { onExit: () => void }) {
+export default function ReconciliationHub() {
   const [nav, setNavState] = useState<NavKey>(() => { const value = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("recon"); return (NAV_ITEMS.some((item) => item.key === value) ? value : "mailing") as NavKey; });
   useEffect(() => { const sync = () => { const value = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("recon"); if (NAV_ITEMS.some((item) => item.key === value)) setNavState(value as NavKey); }; window.addEventListener("popstate", sync); return () => window.removeEventListener("popstate", sync); }, []);
   const setNav = (next: NavKey) => { window.history.pushState({}, "", `/reconciliation-hub#recon=${next}`); setNavState(next); };
@@ -320,19 +322,12 @@ export default function ReconciliationHub({ onExit: _onExit }: { onExit: () => v
   }
 
   return (
-    <div className="ws-root ws-scope relative min-h-screen">
-      <GlobalHeader />
-      <div className="ws-grid pointer-events-none absolute inset-x-0 top-0 h-[38rem]" aria-hidden="true" />
-
-      <div className="mc-site-container relative pb-16 pt-28">
-        <PageHeader workspace="Reconciliation Hub" title="Reconciliation Hub" description="Rule-based reconciliation, validation and record matching. Runs locally in your browser." />
-        <div className="mb-5 flex items-center gap-3">
-          <h2 className="text-lg font-semibold text-ink">Verification workspace</h2>
-          <span className="ws-format-badge">{NAV_ITEMS.length} modules</span>
-        </div>
-        <ToolLaunchpad tools={NAV_ITEMS} active={nav} onSelect={setNav} />
-
-        <main id="main-content" className="mt-6 min-w-0">
+    <>
+      <Intro eyebrow="Product" title="Reconciliation Hub" text="Match statements and ledgers, check records against master files and list the exceptions. Files are processed in your browser." />
+      <div className="ws-scope">
+        <div className="mc-site-container grid gap-6 py-8 sm:py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+          <ToolNav label="Reconciliation tools" tools={NAV_ITEMS} active={nav} onSelect={setNav} />
+          <div className="min-w-0">
           {error ? <p className="mb-5 rounded-xl bg-surface p-4 text-sm font-medium text-error" role="alert">{error}</p> : null}
 
           <AnimatePresence>
@@ -369,7 +364,7 @@ export default function ReconciliationHub({ onExit: _onExit }: { onExit: () => v
             />
           ) : nav === "dashboard" ? (
             <section>
-              <h1 className="text-3xl font-medium tracking-[-0.03em]">Processing Dashboard</h1>
+              <h2 className="text-2xl font-semibold tracking-[-0.02em]">Processing Dashboard</h2>
               <p className="mt-2 max-w-2xl text-ink-2">Reconciliation statistics, exception summary, data quality metrics, and processing history for this browser session.</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <DashCard label="Runs this session" value={history.length} />
@@ -412,9 +407,9 @@ export default function ReconciliationHub({ onExit: _onExit }: { onExit: () => v
             <SmartSheetManager />
           ) : (
             <section>
-              <h1 className="text-3xl font-medium tracking-[-0.03em]">
+              <h2 className="text-2xl font-semibold tracking-[-0.02em]">
                 {NAV_ITEMS.find((i) => i.key === nav)?.label}
-              </h1>
+              </h2>
               <p className="mt-2 max-w-3xl text-ink-2">
                 Upload a source and target file, auto-detect the structure, choose a macro or select fields, then run a colour-coded reconciliation. Every mode (Excel, CSV, PDF, Word, and multi-file) uses the same engine.
               </p>
@@ -511,9 +506,10 @@ export default function ReconciliationHub({ onExit: _onExit }: { onExit: () => v
           {nav === "reporting" && !result ? (
             <p className="mt-6 rounded-xl border border-line bg-canvas p-6 text-sm text-ink-2">Run a comparison to generate reconciliation, exception, audit, and data quality reports.</p>
           ) : null}
-        </main>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -523,10 +519,10 @@ function BankLedgerView() {
   }
   return (
     <section>
-      <h1 className="text-2xl font-semibold tracking-[-0.02em]">Bank Ledger</h1>
+      <h2 className="text-2xl font-semibold tracking-[-0.02em]">Bank Ledger</h2>
       <p className="mt-2 max-w-3xl text-[rgb(var(--ink-2))]">
         Bank statement and ledger reconciliation module within Reconciliation Hub. Convert PDF bank statements into clean
-        Excel, CSV and QIF, then reconcile transactions against ledger records with AI-powered matching and exception
+        Excel, CSV and QIF, then reconcile transactions against ledger records with rule-based matching and exception
         reporting.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -546,11 +542,11 @@ function BankLedgerView() {
           <h2 className="text-lg font-medium text-ink">Reconcile against ledger</h2>
           <p className="mt-2 text-sm text-[rgb(var(--ink-2))]">Use the reconciliation modules to match statement transactions against ledger and account records, and export exceptions.</p>
           <div className="mt-3 flex flex-wrap gap-2 text-xs text-[rgb(var(--ink-3))]">
-            <span>✓ Client Reconciliation</span>
-            <span>✓ Investor Reconciliation</span>
-            <span>✓ Register Reconciliation</span>
-            <span>✓ Account Matching</span>
-            <span>✓ Exception Reporting</span>
+            <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />Client Reconciliation</span>
+            <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />Investor Reconciliation</span>
+            <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />Register Reconciliation</span>
+            <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />Account Matching</span>
+            <span className="inline-flex items-center gap-1"><Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />Exception Reporting</span>
           </div>
         </div>
       </div>
@@ -604,7 +600,7 @@ function UploadCard({
           <p className="text-xs text-ink-3">{table.rows.length} rows, {table.headers.length} columns</p>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-ink-3">Drop a supported file or choose one. Accepted formats vary by reconciliation mode. Maximum file size: 100 MB. Large files perform best in Chrome or Edge.</p>
+        <p className="mt-2 text-xs text-ink-3">Drop a supported file or choose one. Accepted formats vary by reconciliation mode. Maximum file size: 100 MB. Very large files also depend on your device's memory.</p>
       )}
       <button className="ws-btn-primary" onClick={onPick}>
         {table ? "Replace file" : "Choose file"}
@@ -631,7 +627,7 @@ function ReportView({ result, onDownload }: { result: ReconResult; onDownload: (
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-medium tracking-[-0.03em]">Reporting Centre</h1>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Reporting Centre</h2>
         <button className="rounded-md bg-accent-tint px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-accent-tint" onClick={onDownload}>
           Download Excel report (4 sheets)
         </button>
@@ -719,7 +715,7 @@ function AdministrationView({
 }) {
   return (
     <section>
-      <h1 className="text-3xl font-medium tracking-[-0.03em]">Administration</h1>
+      <h2 className="text-2xl font-semibold tracking-[-0.02em]">Administration</h2>
       <p className="mt-2 max-w-3xl text-ink-2">Field mapping, templates, and configuration. Map each uploaded column to a platform field. Auto Detect Mapping is applied on upload; adjust it here as needed.</p>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <MappingTable title="Source mapping" table={sourceTable} mapping={sourceMapping} setMapping={setSourceMapping} />
@@ -840,16 +836,16 @@ function MailingView(props: {
 
   return (
     <section>
-      <div className="mx-auto max-w-3xl text-center">
-        <h1 className="text-3xl font-medium tracking-[-0.03em]">Data Verification</h1>
-        <p className="mt-2 text-left leading-7 text-ink-2 [hyphens:none]">
+      <div className="max-w-3xl">
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">Data Verification</h2>
+        <p className="mt-2 leading-7 text-ink-2">
           Upload an unstructured PDF client mailing list and a structured Excel master file. The platform extracts and
           structures the PDF into Full Name, Title, Address Lines, and Postal Code, maps them to the Excel columns, then
           verifies each record and produces a colour-coded report.
         </p>
       </div>
 
-      <div className="mx-auto mt-6 grid max-w-3xl gap-4 md:grid-cols-2">
+      <div className="mt-6 grid max-w-3xl gap-4 md:grid-cols-2">
         <MailingUpload
           title="PDF mailing source"
           subtitle="Drop a PDF, CSV, Word, or Excel file to extract from."

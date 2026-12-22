@@ -1,4 +1,6 @@
-type Service = {
+/** Consulting services listed at /services and at one address per service. */
+
+export type Service = {
   slug: string;
   title: string;
   category: string;
@@ -48,52 +50,4 @@ export function getServicePageData(slug: string) {
     description: service.summary,
     keyword: `${service.title}, Excel services, data automation, business analytics`,
   };
-}
-
-function Arrow() {
-  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>;
-}
-
-function ServiceVisual() {
-  return <div className="mc-service-visual" aria-label="Illustration of connected spreadsheet, reporting and analysis workflows">
-    <div className="mc-service-visual__grid" />
-    <div className="mc-service-visual__sheet">
-      <div className="mc-service-visual__sheet-head"><span /><span /><span /></div>
-      <div className="mc-service-visual__sheet-title">MODEL OVERVIEW <i>ILLUSTRATIVE</i></div>
-      <div className="mc-service-visual__cells"><b>Driver</b><b>Base</b><b>Case</b><span>Revenue</span><span>1.24m</span><span className="up">+8.4%</span><span>Operating cost</span><span>0.76m</span><span className="down">−2.1%</span><span>Net cash flow</span><span>0.48m</span><span className="up">+12.6%</span></div>
-      <div className="mc-service-visual__chart"><span style={{height:"34%"}}/><span style={{height:"52%"}}/><span style={{height:"45%"}}/><span style={{height:"69%"}}/><span style={{height:"58%"}}/><span style={{height:"88%"}}/><span style={{height:"76%"}}/></div>
-    </div>
-    <div className="mc-service-visual__note"><span className="mc-service-visual__note-icon">↗</span><span><strong>Decision-ready output</strong><small>Structured · Reviewed · Documented</small></span></div>
-    <div className="mc-service-visual__orbit mc-service-visual__orbit--one" />
-    <div className="mc-service-visual__orbit mc-service-visual__orbit--two" />
-  </div>;
-}
-
-export function ServicesTeaser() {
-  const featured = SERVICES.filter((item) => ["excel-macros-vba", "data-automation", "cash-flow-models", "dashboarding", "advanced-reporting", "database-development"].includes(item.slug));
-  return <section className="mc-services-teaser" aria-labelledby="mc-services-teaser-title">
-    <div className="mc-services-teaser__inner">
-      <div className="mc-services-teaser__intro"><span className="mc-eyebrow">Beyond the tools</span><h2 id="mc-services-teaser-title">Build the systems behind better decisions.</h2><p>From a smarter Excel model to a connected reporting workflow, get practical solutions shaped around the way your organisation works.</p><a href="/services" className="mc-service-link">Explore all services <Arrow /></a></div>
-      <div className="mc-services-teaser__cards">{featured.map((service) => <a className="mc-service-card" href={`/${service.slug}`} key={service.slug}><span className="mc-service-card__category">{service.category}</span><strong>{service.title}</strong><span>{service.summary}</span><i><Arrow /></i></a>)}</div>
-    </div>
-  </section>;
-}
-
-export default function ServicesPage({ slug }: { slug: string }) {
-  const service = SERVICES.find((item) => item.slug === slug);
-  if (slug === "services" || !service) {
-    const groups = [...new Set(SERVICES.map((item) => item.category))];
-    return <main id="main-content" className="mc-services-page">
-      <section className="mc-services-hero"><div className="mc-services-hero__copy"><span className="mc-eyebrow">MarqClean AI · Professional services</span><h1>Practical systems.<br /><em>Clearer decisions.</em></h1><p>Specialist Excel, financial modelling, data automation and reporting services for teams that need more from their data and processes.</p><div className="mc-services-hero__actions"><a href="mailto:support@vertexstreamtechnologies.com?subject=MarqClean%20AI%20services%20enquiry" className="mc-service-button">Discuss a project <Arrow /></a><a href="#service-catalogue" className="mc-service-quiet">Explore capabilities</a></div><div className="mc-services-proof"><span>Excel & VBA</span><span>Financial models</span><span>Data workflows</span><span>Reporting systems</span></div></div><ServiceVisual /></section>
-      <section id="service-catalogue" className="mc-services-catalogue"><div className="mc-services-section-heading"><div><span className="mc-eyebrow">What we can build</span><h2>Services for the work behind the numbers.</h2></div><p>Each engagement starts with your process, source data and intended outcome. Scope, deliverables and technology are agreed before implementation.</p></div>{groups.map((group) => <div className="mc-service-group" key={group}><h3>{group}</h3><div className="mc-service-grid">{SERVICES.filter((item) => item.category === group).map((item) => <a className="mc-service-card" href={`/${item.slug}`} key={item.slug}><span className="mc-service-card__category">{item.category}</span><strong>{item.title}</strong><span>{item.summary}</span><i><Arrow /></i></a>)}</div></div>)}</section>
-      <section className="mc-services-process"><span className="mc-eyebrow">A clear delivery process</span><h2>From problem to practical solution.</h2><div className="mc-services-process__grid"><article><b>01</b><h3>Understand</h3><p>We map the workflow, data sources, users and decision the solution needs to support.</p></article><article><b>02</b><h3>Design</h3><p>We agree the model, automation approach, outputs, controls and acceptance criteria.</p></article><article><b>03</b><h3>Build & validate</h3><p>We develop the agreed solution and test it against representative scenarios and edge cases.</p></article><article><b>04</b><h3>Handover</h3><p>You receive the deliverables, supporting notes and a practical handover for ongoing use.</p></article></div></section>
-      <section className="mc-services-cta"><div><span className="mc-eyebrow">Have a project in mind?</span><h2>Let's make your data work harder.</h2><p>Share the process you want to improve and the outcome you need. We'll help define a sensible next step.</p></div><a href="mailto:support@vertexstreamtechnologies.com?subject=MarqClean%20AI%20project%20enquiry" className="mc-service-button">Start a conversation <Arrow /></a></section>
-    </main>;
-  }
-  return <main id="main-content" className="mc-service-detail">
-    <div className="mc-service-detail__hero"><div><a href="/services" className="mc-service-back">← All services</a><span className="mc-eyebrow">{service.category}</span><h1>{service.title}</h1><p>{service.summary}</p><a href={`mailto:support@vertexstreamtechnologies.com?subject=${encodeURIComponent(`Enquiry: ${service.title}`)}`} className="mc-service-button">Discuss this service <Arrow /></a></div><ServiceVisual /></div>
-    <div className="mc-service-detail__body"><section><span className="mc-eyebrow">How we help</span><h2>A solution shaped around your workflow.</h2><p>{service.detail}</p><div className="mc-service-outcome"><strong>What this delivers</strong><span>{service.outcome}</span></div></section><aside><h2>Typical deliverables</h2><ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></aside></div>
-    <section className="mc-service-usecases"><span className="mc-eyebrow">Where it fits</span><h2>Common applications</h2><div>{service.useCases.map((item) => <span key={item}>{item}</span>)}</div></section>
-    <section className="mc-service-next"><div><span className="mc-eyebrow">Next step</span><h2>Let's scope the right solution.</h2><p>Tell us about your current process, the information involved and what a useful result would look like.</p></div><a href={`mailto:support@vertexstreamtechnologies.com?subject=${encodeURIComponent(`Enquiry: ${service.title}`)}`} className="mc-service-button">Enquire about {service.title} <Arrow /></a></section>
-  </main>;
 }

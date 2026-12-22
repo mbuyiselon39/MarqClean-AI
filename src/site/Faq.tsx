@@ -26,7 +26,7 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
 
 export const HOME_FAQ = [
   { q: "Is MarqClean AI free?", a: "There is a Free plan at R0 with sample data and limited processing. Many browser tools, the Excel for Data Analysis course and the Excel Academy are free to use without an account. Paid plans raise the limits and add dashboards, saved projects and team features." },
-  { q: "Do my files leave my browser?", a: "Files you clean or reconcile are processed on your device and are not uploaded. If you have an account, MarqClean AI saves file names, row counts and result summaries so you can see history and reports. Records you enter in the workspace, such as clients, invoices and tickets, are stored on our servers." },
+  { q: "Do my files leave my browser?", a: "Files you clean or reconcile are processed on your device and are not uploaded. If you save a run to your account, we store file names, row counts and a result summary so you can see history and reports. Records you enter in the workspace, such as clients, invoices and tickets, are stored on our servers." },
   { q: "Which file types are supported?", a: "Cleaning and reconciliation accept CSV and Excel files. Bank statements can be PDF, TXT or CSV. Each tool shows the formats it accepts." },
   { q: "How large a file can I use?", a: "Files up to 100 MB can be opened in the browser, within your plan's row limit. Very large workbooks depend on your device's memory, so split them if processing is slow." },
   { q: "Does this replace Excel, Power Query or Power BI?", a: "No. MarqClean AI automates the repetitive cleaning, matching and reporting that usually happens before or after Excel." },

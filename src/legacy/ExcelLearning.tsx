@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { GlobalHeader, PageHeader } from "./WorkspaceShell";
+import { Intro } from "../site/MarketingLayout";
 import {
   CHEAT_CATEGORIES,
   CHEAT_ENTRIES,
@@ -907,6 +907,17 @@ function Breadcrumbs({ trail }: { trail: { name: string; href: string }[] }) {
   );
 }
 
+function Frame({ trail, eyebrow, title, text, children }: { trail?: { name: string; href: string }[]; eyebrow: string; title: string; text: string; children: React.ReactNode }) {
+  return (
+    <>
+      <Intro crumbs={trail ? <Breadcrumbs trail={trail} /> : undefined} eyebrow={eyebrow} title={title} text={text} />
+      <div className="ws-scope xl-page">
+        <div className="ws-page-frame">{children}</div>
+      </div>
+    </>
+  );
+}
+
 function TrustBar() {
   return (
     <ul className="xl-trust">
@@ -960,13 +971,12 @@ function Landing({ completed, onOpen, separator, onSeparator }: {
   const totalMinutes = XLSX_LESSONS.reduce((sum, lesson) => sum + lesson.minutes, 0);
 
   return (
-    <>
-      <PageHeader
-        workspace="Excel Learning"
-        title="Excel for Data Analysis: From Basics to Advanced"
-        description="Ten lessons that take one messy dataset from a raw export through to a result you can report. Free, with a practice workbook for every lesson."
-      />
-      <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Excel Learning", href: `/${ROUTE}` }]} />
+    <Frame
+      trail={[{ name: "Home", href: "/" }, { name: "Excel Learning", href: `/${ROUTE}` }]}
+      eyebrow="Free course"
+      title="Excel for Data Analysis: From Basics to Advanced"
+      text="Ten lessons that take one messy dataset from a raw export through to a result you can report. Free, with a practice workbook for every lesson."
+    >
 
       <section className="xl-hero" aria-labelledby="xl-outcome-h">
         <div>
@@ -1121,7 +1131,7 @@ function Landing({ completed, onOpen, separator, onSeparator }: {
         </div>
         <Disclaimer />
       </section>
-    </>
+    </Frame>
   );
 }
 
@@ -1157,15 +1167,16 @@ function LessonPage({ lesson, completed, onToggle, onOpen, separator, onSeparato
   }, [completed, lesson.slug, onToggle]);
 
   return (
-    <>
-      <PageHeader workspace={`Lesson ${lesson.n} of ${XLSX_LESSONS.length}`} title={lesson.title} description={lesson.summary} onBack={() => goTo("")} />
-      <Breadcrumbs
-        trail={[
-          { name: "Home", href: "/" },
-          { name: "Excel Learning", href: `/${ROUTE}` },
-          { name: lesson.title, href: `/${ROUTE}/${lesson.slug}` },
-        ]}
-      />
+    <Frame
+      trail={[
+        { name: "Home", href: "/" },
+        { name: "Excel Learning", href: `/${ROUTE}` },
+        { name: lesson.title, href: `/${ROUTE}/${lesson.slug}` },
+      ]}
+      eyebrow={`Lesson ${lesson.n} of ${XLSX_LESSONS.length}`}
+      title={lesson.title}
+      text={lesson.summary}
+    >
 
       <div className="xl-lesson-grid">
         <div className="xl-lesson-sidebar" ref={tocRef}>
@@ -1324,7 +1335,7 @@ function LessonPage({ lesson, completed, onToggle, onOpen, separator, onSeparato
           <Disclaimer />
         </article>
       </div>
-    </>
+    </Frame>
   );
 }
 
@@ -1346,20 +1357,16 @@ function CheatSheet({ separator, onSeparator, onOpenLesson }: {
   }, [query, category]);
 
   return (
-    <>
-      <PageHeader
-        workspace="Excel Learning"
-        title="Excel Formula Cheat Sheet"
-        description="Every function from Excel for Data Analysis, searchable by name, category or the problem you are trying to solve."
-        onBack={() => goTo("")}
-      />
-      <Breadcrumbs
-        trail={[
-          { name: "Home", href: "/" },
-          { name: "Excel Learning", href: `/${ROUTE}` },
-          { name: "Formula Cheat Sheet", href: `/${ROUTE}/${CHEAT_SLUG}` },
-        ]}
-      />
+    <Frame
+      trail={[
+        { name: "Home", href: "/" },
+        { name: "Excel Learning", href: `/${ROUTE}` },
+        { name: "Formula Cheat Sheet", href: `/${ROUTE}/${CHEAT_SLUG}` },
+      ]}
+      eyebrow="Excel Learning"
+      title="Excel Formula Cheat Sheet"
+      text="Every function from Excel for Data Analysis, searchable by name, category or the problem you are trying to solve."
+    >
 
       <div className="xl-cheat-controls">
         <div className="xl-search">
@@ -1453,14 +1460,13 @@ function CheatSheet({ separator, onSeparator, onOpenLesson }: {
 
       <ServiceCta />
       <Disclaimer />
-    </>
+    </Frame>
   );
 }
 
 function NotFound() {
   return (
-    <>
-      <PageHeader workspace="Excel Learning" title="That lesson does not exist" description="The page you asked for is not part of this course." onBack={() => goTo("")} />
+    <Frame eyebrow="Excel Learning" title="That lesson does not exist" text="The page you asked for is not part of this course.">
       <section className="xl-section">
         <h2>All ten lessons</h2>
         <ul className="xl-related">
@@ -1476,7 +1482,7 @@ function NotFound() {
           Back to the course overview
         </button>
       </section>
-    </>
+    </Frame>
   );
 }
 
@@ -1541,29 +1547,19 @@ export default function ExcelLearning() {
 
   const open = (slug: string) => goTo(slug);
 
-  return (
-    <div className="ws-root ws-scope min-h-screen">
-      <GlobalHeader />
-      <main id="main-content" className="xl-page">
-        <div className="ws-page-frame">
-          {page.kind === "lesson" && lessonBySlug(page.slug) ? (
-            <LessonPage
-              lesson={lessonBySlug(page.slug)!}
-              completed={completed}
-              onToggle={toggle}
-              onOpen={open}
-              separator={separator}
-              onSeparator={changeSeparator}
-            />
-          ) : page.kind === "cheat" ? (
-            <CheatSheet separator={separator} onSeparator={changeSeparator} onOpenLesson={open} />
-          ) : page.kind === "missing" ? (
-            <NotFound />
-          ) : (
-            <Landing completed={completed} onOpen={open} separator={separator} onSeparator={changeSeparator} />
-          )}
-        </div>
-      </main>
-    </div>
-  );
+  if (page.kind === "lesson" && lessonBySlug(page.slug)) {
+    return (
+      <LessonPage
+        lesson={lessonBySlug(page.slug)!}
+        completed={completed}
+        onToggle={toggle}
+        onOpen={open}
+        separator={separator}
+        onSeparator={changeSeparator}
+      />
+    );
+  }
+  if (page.kind === "cheat") return <CheatSheet separator={separator} onSeparator={changeSeparator} onOpenLesson={open} />;
+  if (page.kind === "missing") return <NotFound />;
+  return <Landing completed={completed} onOpen={open} separator={separator} onSeparator={changeSeparator} />;
 }

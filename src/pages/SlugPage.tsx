@@ -3,8 +3,9 @@ import { useEffect } from "react";
 import { setPageMeta } from "../../seo";
 import { SEO_TOOL_PAGES, type ToolPageKey } from "../content/seo-tools";
 import { solutionBySlug } from "../content/solutions";
-import ServicesPage, { getServicePageData, SERVICE_SLUGS } from "../legacy/Services";
+import { getServicePageData, SERVICE_SLUGS } from "../content/services";
 import { NotFoundPage } from "./Misc";
+import ServicesPage from "./Services";
 import SolutionPage from "./SolutionPage";
 import { ToolPage } from "./Tools";
 

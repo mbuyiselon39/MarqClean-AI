@@ -3,7 +3,8 @@ import { extractToTable, downloadBlob, type DataTable } from "./engine";
 import { runQueryPipeline, buildTransformationSummary, type QueryStep, type QueryStepType, type DataTypeTarget } from "./query-engine";
 import { validateRelationship, computeMeasure, type Relationship, type Cardinality, type Measure, type MeasureAggFn, type RelationshipConflict } from "./data-model";
 import { DAX_PATTERNS, DAX_CATEGORIES, checkDaxSyntaxShape, type DaxCategory } from "./dax-patterns";
-import { GlobalHeader, PageHeader, ToolLaunchpad } from "./WorkspaceShell";
+import { Intro } from "../site/MarketingLayout";
+import ToolNav from "../site/ToolNav";
 import {
   EXCEL_FUNCTIONS,
   aggregateColumn,
@@ -124,25 +125,18 @@ const TOOLS: Array<{ key: ToolKey; label: string; blurb: string; icon: string }>
   { key: "timesheet", label: "Timesheet Builder", blurb: "Track hours and generate billable time reports.", icon: "tool" },
 ];
 
-export default function DataToolbox({ onExit: _onExit }: { onExit: () => void }) {
+export default function DataToolbox() {
   const [tool, setToolState] = useState<ToolKey>(() => { const value = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("toolbox"); return (TOOLS.some((item) => item.key === value) ? value : "functions") as ToolKey; });
   useEffect(() => { const sync = () => { const value = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("toolbox"); if (TOOLS.some((item) => item.key === value)) setToolState(value as ToolKey); }; window.addEventListener("popstate", sync); return () => window.removeEventListener("popstate", sync); }, []);
   const setTool = (next: ToolKey) => { window.history.pushState({}, "", `/data-toolbox#toolbox=${next}`); setToolState(next); };
 
   return (
-    <div className="ws-root ws-scope relative min-h-screen">
-      <GlobalHeader />
-      <div className="ws-grid pointer-events-none absolute inset-x-0 top-0 h-[38rem]" aria-hidden="true" />
-
-      <div className="mc-site-container relative pb-16 pt-28">
-        <PageHeader workspace="Data Toolbox" title="Data Toolbox" description="Advanced Excel functions, cleansing, matching and transformation. All tools run in your browser. Supported formats vary by tool and are shown before processing. Large files perform best in Chrome or Edge." />
-        <div className="mb-5 flex items-center gap-3">
-          <h2 className="text-lg font-semibold text-ink">Available tools</h2>
-          <span className="ws-format-badge">33+ free data & Excel tools</span>
-        </div>
-        <ToolLaunchpad tools={TOOLS} active={tool} onSelect={setTool} />
-
-        <main id="main-content" className="mt-6 min-w-0">
+    <>
+      <Intro eyebrow="Free tools" title="Data Toolbox" text="Excel functions, merging, matching and data checks that run in your browser. Supported file types are shown before processing." />
+      <div className="ws-scope">
+        <div className="mc-site-container grid gap-6 py-8 sm:py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+          <ToolNav label="Data tools" tools={TOOLS} active={tool} onSelect={setTool} />
+          <div className="min-w-0">
           {tool === "functions" ? <FunctionsTool /> : null}
           {tool === "power-query" ? <PowerQueryTool /> : null}
           {tool === "data-model" ? <DataModelTool /> : null}
@@ -155,18 +149,19 @@ export default function DataToolbox({ onExit: _onExit }: { onExit: () => void })
           {tool === "predict" ? <PredictTool /> : null}
           {tool === "extract" ? <ExtractTool /> : null}
           {tool === "timesheet" ? <TimesheetTool /> : null}
-        </main>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
-function Panel({ title, description, children, centered }: { title: string; description: string; children: React.ReactNode; centered?: boolean }) {
+function Panel({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
   return (
     <section>
-      <div className={centered ? "mx-auto max-w-3xl text-center" : undefined}>
+      <div>
         <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
-        <p className={centered ? "mt-2 text-left leading-7 text-ink-2 [hyphens:none]" : "mt-2 max-w-3xl text-ink-2"}>{description}</p>
+        <p className="mt-2 max-w-3xl text-ink-2">{description}</p>
       </div>
       <div className="mt-6">{children}</div>
     </section>
@@ -201,7 +196,7 @@ function UploadBox({ label, table, refEl, onFile }: { label: string; table: Data
     >
       <input ref={refEl} className="sr-only" type="file" accept=".pdf,.xlsx,.xls,.csv,.txt,.docx,.doc" onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); if (refEl.current) refEl.current.value = ""; }} />
       <h3 className="text-sm font-medium text-ink">{label}</h3>
-      <p className="mt-1 text-xs text-ink-3">{table ? `${table.sourceName} - ${table.rows.length} rows` : "Drop or choose a CSV, Excel, PDF, or Word file."}</p><p className="mt-2 text-[11px] text-ink-3">Maximum file size: 100 MB. Large files perform best in Chrome or Edge.</p>
+      <p className="mt-1 text-xs text-ink-3">{table ? `${table.sourceName} - ${table.rows.length} rows` : "Drop or choose a CSV, Excel, PDF, or Word file."}</p><p className="mt-2 text-[11px] text-ink-3">Maximum file size: 100 MB. Very large files also depend on your device's memory.</p>
       <button className="mt-3 rounded-md bg-inverse px-4 py-2 text-xs font-medium text-on-inverse transition hover:bg-accent-tint" onClick={() => refEl.current?.click()}>
         {table ? "Replace" : "Choose file"}
       </button>
@@ -1403,7 +1398,7 @@ function FunctionsTool() {
   );
 
   return (
-    <Panel centered title="Advanced Excel Functions" description="Transform a spreadsheet into a data analysis engine. Upload a file, then pick from 50+ Excel functions across lookup, conditional maths, statistics, text, date, logical, dynamic arrays, and finance, or type what you want in plain English. Results appear in seconds and each shows the equivalent Excel formula.">
+    <Panel title="Advanced Excel Functions" description="Transform a spreadsheet into a data analysis engine. Upload a file, then pick from 50+ Excel functions across lookup, conditional maths, statistics, text, date, logical, dynamic arrays, and finance, or type what you want in plain English. Results appear in seconds and each shows the equivalent Excel formula.">
       <UploadBox label="Upload file" table={up.table} refEl={up.ref} onFile={up.onFile} />
       {up.error ? <p className="mt-3 text-sm text-error">{up.error}</p> : null}
 

@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
-import { money, number } from "../lib/format";
+import { formatRand } from "../../shared/plans";
+import { number } from "../lib/format";
 import { Link } from "../lib/router";
 
 const WEEKS_PER_YEAR = 48;
@@ -37,11 +38,11 @@ export default function SavingsCalculator() {
       <div className="flex flex-col justify-center gap-4 bg-navy p-6 text-slate-300 sm:p-8" aria-live="polite">
         <div>
           <p className="text-sm">Estimated monthly saving</p>
-          <p className="text-4xl font-bold text-white tabular-nums">{money(yearly / 12, "ZAR", 0)}</p>
+          <p className="text-4xl font-bold text-white tabular-nums">{formatRand(yearly / 12)}</p>
         </div>
         <div>
           <p className="text-sm">Estimated annual saving</p>
-          <p className="text-2xl font-bold text-emerald tabular-nums">{money(yearly, "ZAR", 0)}</p>
+          <p className="text-2xl font-bold text-emerald tabular-nums">{formatRand(yearly)}</p>
           <p className="mt-1 text-sm">About {number(hoursYear)} hours a year.</p>
         </div>
         <p className="text-xs text-slate-400">An estimate from your own inputs, using {WEEKS_PER_YEAR} working weeks a year. Actual savings depend on your process.</p>

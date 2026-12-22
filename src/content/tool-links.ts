@@ -18,12 +18,12 @@ const toolbox = (key: string) => `/data-toolbox#toolbox=${key}`;
 const recon = (key: string) => `/reconciliation-hub#recon=${key}`;
 
 export const TOOL_TARGETS: Partial<Record<ToolPageKey, string>> = {
-  "clean-csv-file-online": clean,
-  "csv-to-excel-cleaner": "/data-cleaner#tool=converter",
+  "clean-csv-file-online": leads,
+  "csv-to-excel-cleaner": leads,
   "excel-data-cleaner-for-marketers": leads,
   "lead-list-cleaner": leads,
   "remove-duplicates-from-csv": clean,
-  "fix-csv-capitalization": clean,
+  "fix-csv-capitalization": leads,
   "categorize-company-industries-csv": leads,
   "crm-data-cleanup-tool": leads,
   "email-list-data-cleaner": leads,

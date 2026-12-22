@@ -173,6 +173,22 @@ await step("enquiry form stores a sales lead", async () => {
   await see(visitor, "Your enquiry has been received");
 }, visitor);
 
+await step("pricing buttons lead to sign-up or the plan request form", async () => {
+  await go(visitor, "/pricing");
+  await click(visitor, "Choose Business", "link");
+  await visitor.waitForURL(/\/signup\?next=/);
+  await see(visitor, "Business plan, R599 a month");
+  await go(visitor, "/pricing");
+  await click(visitor, "Contact sales", "link");
+  await visitor.waitForURL(/\/contact\?plan=enterprise$/);
+  const form = visitor.locator("main form");
+  await fill(form, "Your name", "Naledi Dube");
+  await fill(form, "Business name", "Ubuntu Freight");
+  await fill(form, "Email address", "naledi@example.com");
+  await click(visitor, "Send plan request");
+  await see(visitor, "We received your request for the Enterprise plan.");
+}, visitor);
+
 /* ------------------------------------------------------------------ Account */
 
 await step("sign up, then verify the email address", async () => {
@@ -323,11 +339,17 @@ await step("forms are blocked on the Free plan", async () => {
   await click(dialog(owner), "Cancel");
 }, owner);
 
-await step("subscription page explains that payments are not set up", async () => {
+await step("subscription page offers a plan request while payments are off", async () => {
   await go(owner, "/app/subscription?plan=starter");
-  await see(owner, "Online payments are not set up yet.");
-  await see(owner, /Switch to Starter for R199/);
-  assert(await owner.getByRole("button", { name: "Continue to payment" }).isDisabled(), "checkout button should be disabled");
+  await heading(owner, /Upgrade to Starter for R199/);
+  await see(owner, "Card payments are not set up yet.");
+  await click(owner, "Request activation", "link");
+  await owner.waitForURL(/\/contact\?plan=starter$/);
+  await heading(owner, "Get the Starter plan");
+  // Signed-in customers find their details already filled in.
+  assert((await owner.getByLabel("Email address").inputValue()) === OWNER.email, "email is not filled in");
+  await click(owner, "Send plan request");
+  await see(owner, "We received your request for the Starter plan.");
 }, owner);
 
 await step("support ticket is opened", async () => {
@@ -540,7 +562,7 @@ await step("small screens fit without sideways scrolling or clipped controls", a
     });
     if (size.scroll > size.width + 1 || size.offScreen.length) wide.push(`${path ?? phone.url()} ${size.scroll}/${size.width} ${size.offScreen.join(", ")}`);
   };
-  for (const path of ["/", "/pricing", "/templates", "/tools", "/data-cleaner", "/health-check", "/savings-calculator", "/automation", "/solutions/retail", "/reconciliation-hub", "/data-toolbox", "/excel-automation", "/excel-academy", "/excel-learning", "/services", "/login", "/signup", "/privacy"]) await check(path);
+  for (const path of ["/", "/pricing", "/templates", "/tools", "/data-cleaner", "/health-check", "/savings-calculator", "/automation", "/solutions/retail", "/reconciliation-hub", "/data-toolbox", "/excel-automation", "/excel-academy", "/excel-learning", "/excel-learning/pivot-tables", "/services", "/cash-flow-models", "/contact?plan=business", "/login", "/signup?next=%2Fapp%2Fsubscription%3Fplan%3Dstarter", "/privacy"]) await check(path);
   await go(phone, "/");
   await click(phone, "Open menu");
   await phone.screenshot({ path: `${SHOTS}/phone-menu.png` });
@@ -572,4 +594,10 @@ console.log(results.join("\n"));
 const failures = results.filter((r) => r.startsWith("FAIL")).length;
 if (problems.length) console.log(`\nProblems seen in the browser:\n${[...new Set(problems)].slice(0, 60).join("\n")}`);
 console.log(`\n${results.length - failures}/${results.length} journeys passed, ${problems.length} browser problems.`);
+// On GitHub, also report failures as annotations so they show on the run page.
+if (process.env.GITHUB_ACTIONS) {
+  for (const line of [...results.filter((r) => r.startsWith("FAIL")), ...new Set(problems)].slice(0, 10)) {
+    console.log(`::error title=Browser journey::${line.replace(/\s*\r?\n\s*/g, " ")}`);
+  }
+}
 process.exit(failures || problems.length ? 1 : 0);

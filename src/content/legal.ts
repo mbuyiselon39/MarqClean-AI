@@ -1,4 +1,4 @@
-/** About, legal, contact and accessibility pages. Legal text should be reviewed by an adviser. */
+/** About, legal and accessibility pages. Legal text should be reviewed by an adviser. */
 export const SUPPORT_EMAIL = "support@vertexstreamtechnologies.com";
 export const LEGAL_UPDATED = "22 December 2026";
 
@@ -52,7 +52,7 @@ export const CONTENT_PAGES = {
         body: [
           "We store your name, email address, workspace name and settings, team memberships, and a password verifier. Your password is processed in your browser first and we never receive or store the password itself.",
           "We store what you enter in the workspace, such as projects, tasks, time entries, service tickets, contacts, deals, invoices, forms, form responses and trackers.",
-          "If you send a support request or an automation enquiry, we store its contents and your contact details so we can reply.",
+          "If you send a support request, a plan request or an automation enquiry, we store its contents and your contact details so we can reply.",
         ],
       },
       {
@@ -153,28 +153,11 @@ export const CONTENT_PAGES = {
       },
       {
         heading: "Browser storage",
-        body: ["Your browser's local storage keeps preferences such as light or dark theme, sidebar state and some tool settings on your device."],
+        body: ["Your browser's local storage keeps your light or dark theme choice, lesson progress and the formula separator you picked, on your device only."],
       },
       {
         heading: "Advertising and tracking",
         body: ["We do not use advertising or cross-site tracking cookies. Our hosting provider may process technical information to deliver and protect the site."],
-      },
-    ],
-  },
-  contact: {
-    title: "Contact and support",
-    description: "Get help with MarqClean AI, ask about plans, or request custom automation.",
-    sections: [
-      {
-        heading: "Support",
-        body: [
-          `Email ${SUPPORT_EMAIL}. Signed-in customers can also open a ticket from Support in the dashboard and follow replies there.`,
-          "For file problems, include the file type, rough row count, browser and what you were doing. Do not send sensitive statements or customer lists unless we agree a secure way to share them.",
-        ],
-      },
-      {
-        heading: "Sales and custom automation",
-        body: ["Use the automation enquiry form to describe a process you want improved, or to ask about an Enterprise plan."],
       },
     ],
   },

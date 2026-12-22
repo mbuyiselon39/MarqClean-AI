@@ -95,9 +95,10 @@ Start in the sandbox:
 4. Cancel the subscription and check that access continues to the end of the period.
 5. Buy a priced template, if you sell any.
 
-The notification URL (`/api/billing/payfast/itn`) is sent with each checkout, so
-nothing has to be configured for it in PayFast. When the sandbox run is clean,
-switch to live credentials, set `PAYFAST_MODE=live` and repeat with a real card.
+The notification URL (`/api/billing/payfast/itn`) is sent with each checkout, so nothing
+has to be configured for it in PayFast. Changing plans starts a new monthly period at
+the new price; unused days on the old plan are not credited. When the sandbox run is
+clean, switch to live credentials, set `PAYFAST_MODE=live` and repeat with a real card.
 
 ## 6. Routine work
 
@@ -107,6 +108,10 @@ switch to live credentials, set `PAYFAST_MODE=live` and repeat with a real card.
 - **EFT and offline payments.** Set a plan by hand under **Admin → Workspaces**.
   This is blocked while a PayFast subscription is active.
 - **Enquiries and support.** Work them from the admin portal.
+- **Plan requests.** While card payments are off, and for Enterprise, people ask for
+  a plan at `/contact`. Each one appears in the sales pipeline as
+  `Plan request: <plan>`. Reply, agree payment, ask them to create an account, then
+  set the plan under **Admin → Workspaces**.
 - **Legal pages.** `src/content/legal.ts`. Have an adviser review them, and update
   them whenever you add a processor, an analytics tool or advertising.
 - **Prices and limits.** `shared/plans.ts` drives the pricing page, the dashboard

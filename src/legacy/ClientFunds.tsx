@@ -15,9 +15,10 @@ import {
   type WorkbookData,
   type WorkbookValidation,
 } from "./client-funds";
-import { GlobalHeader, PageHeader } from "./WorkspaceShell";
+import { Check } from "lucide-react";
+import { Intro } from "../site/MarketingLayout";
 
-export default function ClientFunds({ onExit: _onExit }: { onExit: () => void }) {
+export default function ClientFunds() {
   const [workbook, setWorkbook] = useState<WorkbookData | null>(null);
   const [sheetName, setSheetName] = useState("");
   const [headerRow, setHeaderRow] = useState(1);
@@ -141,19 +142,15 @@ export default function ClientFunds({ onExit: _onExit }: { onExit: () => void })
   const colLabel = (i: number) => String.fromCharCode(65 + i);
 
   return (
-    <div className="ws-root ws-scope relative min-h-screen">
-      <GlobalHeader />
-      <div className="ws-grid pointer-events-none absolute inset-x-0 top-0 h-[38rem]" aria-hidden="true" />
-
-      <main id="main-content" className="relative mx-auto max-w-7xl px-5 pb-20 pt-24 lg:px-8">
-        <PageHeader workspace="Excel Automation" title="Excel Automation" description="Automate Excel sorting, subtotals, formulas and workbook generation. Everything runs in your browser." />
-        <div className="mb-5 flex flex-wrap items-center gap-2"><span className="ws-format-badge">XLSX</span><span className="ws-format-badge">XLS</span><span className="ws-format-badge">100 MB max</span><span className="text-xs text-ink-3">Large files perform best in Chrome or Edge.</span></div>
-        <div className="ws-workspace-layout mt-5"><div className="ws-workspace-main"><p className="max-w-3xl text-ink-2">
-          Upload an Excel workbook, preview the detected data, then click Execute Sorting. The tool groups related
-          records by the root SRN or reference before the first slash, subtotals each group, inserts a blank spacer row,
-          and produces a new workbook with a Sorted_Output sheet, a Formula_Guide, and an Error_Report when needed.
-          Amounts are stored as real numbers and formatted as #,##0.00, and European-style values such as 182,06 or
-          1.000,00 are converted automatically. The original worksheet is preserved. Everything runs in your browser.
+    <>
+      <Intro eyebrow="Product" title="Excel Automation" text="Sort a workbook by reference, subtotal each group and download a new workbook with a formula guide. Files are processed in your browser." />
+      <div className="ws-scope">
+        <div className="mc-site-container py-8 sm:py-10">
+        <div className="ws-workspace-layout"><div className="ws-workspace-main"><p className="max-w-3xl text-ink-2">
+          Related records are grouped by the root SRN, or the reference before the first slash. Each group gets a
+          subtotal and a blank spacer row, and the new workbook has a Sorted_Output sheet, a Formula_Guide and an
+          Error_Report when needed. Amounts are stored as real numbers formatted as #,##0.00, and values such as
+          182,06 or 1.000,00 are converted. Your original worksheet is not changed.
         </p>
 
         {error ? <p className="mt-5 rounded-xl bg-surface p-4 text-sm font-medium text-error" role="alert">{error}</p> : null}
@@ -329,7 +326,7 @@ export default function ClientFunds({ onExit: _onExit }: { onExit: () => void })
           </section>
         ) : null}
           </div>
-          <aside className="ws-side-widget ws-surface rounded-lg" aria-label="Excel Automation guidance">
+          <aside className="ws-side-widget ws-surface rounded-lg max-md:mt-6" aria-label="Excel Automation guidance">
             <div className="ws-side-widget__eyebrow">Excel Automation</div>
             <h3>Four simple steps</h3>
             <p className="ws-side-widget__description">Upload a workbook, preview the detected structure, run the automation, then download the validated result.</p>
@@ -345,13 +342,14 @@ export default function ClientFunds({ onExit: _onExit }: { onExit: () => void })
             <div className="ws-side-widget__section">
               <div className="ws-side-widget__section-title">Supported files</div>
               <div className="flex flex-wrap gap-2"><span className="ws-format-badge">XLSX</span><span className="ws-format-badge">XLS</span></div>
-              <p className="mt-2 text-xs leading-5 text-ink-3">Maximum file size: 100 MB. Practical capacity also depends on available device memory.</p>
+              <p className="mt-2 text-xs leading-5 text-ink-3">Maximum file size: 100 MB. Very large files also depend on your device's memory.</p>
             </div>
-            <div className="ws-side-widget__privacy"><span aria-hidden="true">✓</span><div><strong>Private by design</strong><small>Core processing stays in your browser. Files are not uploaded to a server.</small></div></div>
+            <div className="ws-side-widget__privacy"><span><Check className="h-4 w-4" aria-hidden="true" /></span><div><strong>Private by design</strong><small>Core processing stays in your browser. Files are not uploaded to a server.</small></div></div>
           </aside>
         </div>
-      </main>
-    </div>
+        </div>
+      </div>
+    </>
   );
 }
 

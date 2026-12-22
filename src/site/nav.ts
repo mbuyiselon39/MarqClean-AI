@@ -31,5 +31,5 @@ export const RESOURCE_LINKS: NavItem[] = [
   { label: "Free tools", path: "/tools", description: "Every free spreadsheet tool.", icon: Wrench },
   { label: "Excel for Data Analysis", path: "/excel-learning", description: "A 10-lesson course with workbooks.", icon: BookOpen },
   { label: "Excel Academy", path: "/excel-academy", description: "Lessons, functions and cheat sheet.", icon: GraduationCap },
-  { label: "Professional services", path: "/services", description: "Excel, modelling and reporting work.", icon: Users },
+  { label: "Consulting services", path: "/services", description: "Excel, modelling and reporting work.", icon: Users },
 ];
