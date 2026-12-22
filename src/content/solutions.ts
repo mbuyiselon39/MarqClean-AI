@@ -39,7 +39,7 @@ export const SOLUTIONS: Solution[] = [
     helps: [
       ["Statements to spreadsheets", "Convert digital PDF statements to Excel, CSV or QIF."],
       ["Rules you can defend", "Match on reference, amount tolerance and date window, and export the report with every difference."],
-      ["A record per client", "Save each run and its report in the client's workspace history."],
+      ["A record of every run", "Save each run and its report in your workspace history."],
     ],
     templates: ["reconciliation", "payment-tracking", "management-reporting"],
     plan: "business",
@@ -87,7 +87,7 @@ export const SOLUTIONS: Solution[] = [
     helps: [
       ["Settlement matching", "Compare till exports with bank deposits, allowing for small fees."],
       ["Tidy product lists", "Remove duplicate codes and standardise prices and dates."],
-      ["A simple dashboard", "Sales, expenses, cash and debtors on one page."],
+      ["A dashboard workbook", "An Excel template with sales, expenses, cash and debtors on one page."],
     ],
     templates: ["small-business-dashboard", "reconciliation", "business-expense-tracker"],
     plan: "business",
@@ -101,7 +101,7 @@ export const SOLUTIONS: Solution[] = [
     lead: "Turn work done into invoices and keep clients informed.",
     pains: ["Unbilled time", "Projects drifting past their dates", "Proposals nobody follows up", "Reporting assembled the night before"],
     helps: [
-      ["Projects and time", "Tasks, milestones and billable hours in one place."],
+      ["Projects and time", "Tasks, due dates and billable hours in one place."],
       ["Pipeline", "Track deals from enquiry to won, with next steps."],
       ["Invoicing", "Invoice from time entries and record what has been paid."],
     ],

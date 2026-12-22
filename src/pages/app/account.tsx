@@ -42,7 +42,7 @@ export function Subscription() {
         <div className="card card-pad flex flex-wrap items-center justify-between gap-4 border-accent">
           <div>
             <p className="font-semibold">Switch to {target.name} for {formatPlanPrice(target.priceCents)} a month</p>
-            <p className="text-sm text-ink-3">You will confirm payment on PayFast. The subscription renews monthly until you cancel.</p>
+            <p className="text-sm text-ink-3">You will confirm payment on PayFast. The subscription renews monthly until you cancel.{plan.priceCents ? " A new monthly period starts when you pay, and unused days on your current plan are not credited." : ""}</p>
           </div>
           <div className="flex gap-2">
             <button type="button" className="btn btn-ghost" onClick={() => setSelected(null)}>Not now</button>

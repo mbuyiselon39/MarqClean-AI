@@ -95,9 +95,10 @@ Start in the sandbox:
 4. Cancel the subscription and check that access continues to the end of the period.
 5. Buy a priced template, if you sell any.
 
-The notification URL (`/api/billing/payfast/itn`) is sent with each checkout, so
-nothing has to be configured for it in PayFast. When the sandbox run is clean,
-switch to live credentials, set `PAYFAST_MODE=live` and repeat with a real card.
+The notification URL (`/api/billing/payfast/itn`) is sent with each checkout, so nothing
+has to be configured for it in PayFast. Changing plans starts a new monthly period at
+the new price; unused days on the old plan are not credited. When the sandbox run is
+clean, switch to live credentials, set `PAYFAST_MODE=live` and repeat with a real card.
 
 ## 6. Routine work
 

@@ -27,15 +27,15 @@ const PROBLEMS: [LucideIcon, string, string][] = [
 const STEPS: [LucideIcon, string, string][] = [
   [Upload, "Upload your data", "CSV, Excel or PDF statements from your bank, accounting system or CRM."],
   [ListChecks, "Select a tool", "Health check, cleaning, reconciliation, automation or a report template."],
-  [Sparkles, "Process and review", "See every change and exception before you accept it."],
+  [Sparkles, "Process and review", "Compare before and after, and check the exceptions before you export."],
   [BadgeCheck, "Download the results", "Export a clean file or report, and save the run to your history."],
 ];
 
 const MODULES: [LucideIcon, string, string, string][] = [
   [Sparkles, "Data cleaning", "Trim, standardise, validate and remove duplicates with a before and after preview.", "/data-cleaner"],
   [GitCompareArrows, "Reconciliation", "Match bank statements to ledgers, with differences and missing items listed.", "/reconciliation-hub"],
-  [FileBarChart, "Reports and dashboards", "Save run summaries, see trends and print management reports.", "/signup"],
-  [LayoutTemplate, "Excel templates", "Cashflow, debtors, sales, inventory, supplier and expense trackers.", "/templates"],
+  [FileBarChart, "Reports and dashboards", "Save run summaries, view your dashboard and print reports.", "/signup"],
+  [LayoutTemplate, "Excel templates", "Payment, invoice, expense, task and reporting workbooks.", "/templates"],
 ];
 
 const WORKSPACE: [LucideIcon, string, string][] = [
@@ -242,7 +242,7 @@ export default function Home() {
           <Link to="/templates" className="card card-pad block hover:border-accent">
             <LayoutTemplate className="h-5 w-5 text-accent" aria-hidden="true" />
             <h3 className="mt-3 font-semibold">{TEMPLATES.length} Excel templates</h3>
-            <p className="mt-1 text-sm text-ink-3">Working formulas for cashflow, debtors, sales, inventory, suppliers, expenses and tasks.</p>
+            <p className="mt-1 text-sm text-ink-3">Working formulas for payments, invoices, reconciliation, expenses, tasks and reporting.</p>
           </Link>
           <Link to="/excel-learning" className="card card-pad block hover:border-accent">
             <BookOpen className="h-5 w-5 text-accent" aria-hidden="true" />

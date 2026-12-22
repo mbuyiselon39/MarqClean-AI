@@ -22,7 +22,7 @@ const value = (n: number) => (n >= 1_000_000_000 ? "Contract" : n.toLocaleString
 const COMPARE_FEATURES = (Object.keys(FEATURE_LABELS) as Feature[]).filter((f) => f !== "savedProjects" && f !== "team");
 
 const PRICING_FAQ = [
-  { q: "Can I change plans?", a: "Yes. Upgrade or downgrade from Subscription in your dashboard. An upgrade starts a new monthly period at the new price." },
+  { q: "Can I change plans?", a: "Yes. Upgrade or downgrade from Subscription in your dashboard. Changing between paid plans starts a new monthly period at the new price, and unused days on the old plan are not credited. To move to Free, cancel from Billing." },
   { q: "How do I cancel?", a: "Cancel from Billing at any time. You keep your plan until the end of the period you have paid for, then move to Free. Your data stays available." },
   { q: "How do I pay?", a: "Monthly in rand through PayFast, which accepts South African cards and other methods it offers. We never see your card number." },
   { q: "What is included in Enterprise?", a: "Integrations, contract limits, advanced permissions, implementation support and service level agreements, agreed after a discovery call." },

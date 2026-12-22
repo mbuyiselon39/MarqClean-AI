@@ -64,7 +64,7 @@ export const PLANS: Plan[] = [
     name: "Professional",
     priceCents: 149900,
     summary: "For operations teams with higher volumes and workflows.",
-    highlights: ["Team accounts (15 members)", "Advanced reporting", "Higher limits: 500,000 rows", "Priority support", "Advanced workflows and forms"],
+    highlights: ["Team accounts (15 members)", "Higher limits: 500,000 rows", "Priority support", "Advanced workflows and forms"],
     limits: { rowsPerRun: 500_000, runsPerMonth: 10_000, savedReports: 5_000, trackers: 100, members: 15, recordsPerType: 50_000, projects: 500 },
     features: ["advancedTools", "savedProjects", "dashboards", "clientPortal", "team", "advancedWorkflows", "prioritySupport"],
   },

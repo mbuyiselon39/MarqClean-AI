@@ -19,7 +19,7 @@ const recon = (key: string) => `/reconciliation-hub#recon=${key}`;
 
 export const TOOL_TARGETS: Partial<Record<ToolPageKey, string>> = {
   "clean-csv-file-online": clean,
-  "csv-to-excel-cleaner": "/data-cleaner#tool=converter",
+  "csv-to-excel-cleaner": leads,
   "excel-data-cleaner-for-marketers": leads,
   "lead-list-cleaner": leads,
   "remove-duplicates-from-csv": clean,
