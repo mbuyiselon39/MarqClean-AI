@@ -81,4 +81,10 @@ console.log(results.join("\n"));
 if (problems.length) console.log(`\nProblems seen in the browser:\n${[...new Set(problems)].slice(0, 30).join("\n")}`);
 const failures = results.filter((r) => r.startsWith("FAIL")).length;
 console.log(`\n${results.length - failures}/${results.length} database-free journeys passed, ${problems.length} browser problems.`);
+// On GitHub, also report failures as annotations so they show on the run page.
+if (process.env.GITHUB_ACTIONS) {
+  for (const line of [...results.filter((r) => r.startsWith("FAIL")), ...new Set(problems)].slice(0, 10)) {
+    console.log(`::error title=Browser journey::${line.replace(/\s*\r?\n\s*/g, " ")}`);
+  }
+}
 process.exit(failures || problems.length ? 1 : 0);
