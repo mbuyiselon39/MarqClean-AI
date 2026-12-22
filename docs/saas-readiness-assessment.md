@@ -5,6 +5,27 @@
 **Assessment date:** 21 December 2026  
 **Scope:** Source-level review of the repository and a public-page availability check. This is not a full interactive browser, penetration, legal, or payment-provider audit.
 
+## Status update: 22 December 2026
+
+The assessment below describes the application as it was on 21 December. The gaps it
+lists have since been worked through in a rebuild. [Operations](operations.md)
+covers what the owner still has to configure.
+
+| Area | Now in the code | Still open |
+|---|---|---|
+| Public site | New design system, plans, solutions, templates, health check, savings calculator | Production walkthrough after deployment |
+| Accounts and tenancy | Sign-up, sign-in, verification, reset, teams and roles, server-enforced organisation isolation (D1) | MFA; a D1 database must be bound in production |
+| Payments | PayFast subscriptions and one-off purchases, verified notifications, renewal, cancellation and grace handling, manual activation | Sandbox and live testing with real credentials; no Yoco integration |
+| Plan limits | Saved runs, reports, trackers, records, projects and members checked by the API | Row limits and advanced rules in the free screens are browser-only |
+| Cleaning | Column rules, duplicate keys, preview, summary sheet | Reads the first worksheet only; no per-cell approve or revert log |
+| Reconciliation | Tolerance and date window in cents; repeated references are never matched automatically | Composite keys and one-to-many allocation |
+| Reporting and trackers | Saved reports with Excel export and print to PDF, trackers, client portal, forms | Reminders and scheduling |
+| Work and sales | Projects, tasks, time, clients, deals, tickets, invoices, enquiry pipeline, admin portal | |
+| Templates | Eight generated workbooks with formulas; optional paid templates | No templates are priced yet |
+| Email | Transactional email through Resend, with an outbox log | Sending domain and key |
+| Security and legal | Same-origin checks, rate limits, hashed sessions, audit log, updated legal pages | Independent security test, legal and POPIA review, monitoring |
+| AI and integrations | None | Not built |
+
 ## Executive assessment
 
 MarqClean AI is an established browser-first data operations application, not a blank website. The correct approach is to extend the existing React 19, TypeScript, Vite and Tailwind application. Its existing CSV/Excel/PDF ingestion, data-quality checks, reconciliation, workbook exports, specialised finance and mailing workflows, and Excel learning content are valuable assets and should be preserved.
@@ -84,6 +105,6 @@ A duplicated reconciliation key is ambiguous, even if one side contains only one
 
 ## Current delivery record
 
-- **Implemented in this delivery:** duplicate-key ambiguity guard in the reconciliation engine; regression coverage for duplicate source keys, duplicate target keys, missing keys and normal unique-key matching.
-- **Verified by CI:** TypeScript check, production Vite build, reconciliation regression tests, routing/SEO smoke checks and Cloudflare Pages asset-size guard.
-- **Not claimed as complete:** customer authentication, multi-tenant persistence, payment integration, subscription enforcement, admin portal, template commerce, full browser QA, security certification or production deployment verification.
+- **Verified locally:** typecheck of the site and API, 37 unit and API tests, the reconciliation regression script, the release checks, 30 browser journeys against Pages Functions with a local D1 database, and 5 journeys with no database. All browser testing used headless Chromium.
+- **Not verified:** real PayFast transactions, real email delivery, large-file performance, other browsers and physical devices, and the production site with a database bound.
+- **Not claimed:** security certification, legal compliance, AI features or third-party integrations.

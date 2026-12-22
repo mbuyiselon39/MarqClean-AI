@@ -1,50 +1,41 @@
 /** @type {import('tailwindcss').Config} */
+const rgb = (token) => `rgb(var(${token}) / <alpha-value>)`;
+
 export default {
   darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        canvas: "rgb(var(--canvas) / <alpha-value>)",
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        "surface-2": "rgb(var(--surface-2) / <alpha-value>)",
-        line: "rgb(var(--line) / <alpha-value>)",
-        ink: {
-          DEFAULT: "rgb(var(--ink) / <alpha-value>)",
-          2: "rgb(var(--ink-2) / <alpha-value>)",
-          3: "rgb(var(--ink-3) / <alpha-value>)",
-          4: "rgb(var(--ink-4) / <alpha-value>)",
-        },
-        inverse: "rgb(var(--surface-inverse) / <alpha-value>)",
-        "on-inverse": "rgb(var(--on-inverse) / <alpha-value>)",
+        canvas: rgb("--canvas"),
+        surface: rgb("--surface"),
+        "surface-2": rgb("--surface-2"),
+        "surface-3": rgb("--surface-3"),
+        line: rgb("--line"),
+        "line-strong": rgb("--line-strong"),
+        ink: { DEFAULT: rgb("--ink"), 2: rgb("--ink-2"), 3: rgb("--ink-3"), 4: rgb("--ink-4") },
+        inverse: rgb("--surface-inverse"),
+        "on-inverse": rgb("--on-inverse"),
+        navy: rgb("--navy"),
         accent: {
-          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
-          hover: "rgb(var(--accent-hover) / <alpha-value>)",
-          pressed: "rgb(var(--accent-pressed) / <alpha-value>)",
-          tint: "rgb(var(--accent-tint) / <alpha-value>)",
-          ink: "rgb(var(--accent-ink) / <alpha-value>)",
+          DEFAULT: rgb("--accent"),
+          hover: rgb("--accent-hover"),
+          pressed: rgb("--accent-pressed"),
+          tint: rgb("--accent-tint"),
+          ink: rgb("--accent-ink"),
         },
-        magenta: "rgb(var(--magenta) / <alpha-value>)",
-        success: "rgb(var(--success) / <alpha-value>)",
-        error: "rgb(var(--error) / <alpha-value>)",
+        link: rgb("--link"),
+        emerald: rgb("--emerald"),
+        success: { DEFAULT: rgb("--success"), tint: rgb("--success-tint") },
+        error: { DEFAULT: rgb("--error"), tint: rgb("--error-tint") },
+        warning: { DEFAULT: rgb("--warning"), tint: rgb("--warning-tint") },
+        info: { DEFAULT: rgb("--info"), tint: rgb("--info-tint") },
+        magenta: rgb("--accent"),
       },
       fontFamily: {
-        sans: ["DM Sans", "Satoshi", "system-ui", "Arial", "sans-serif"],
-        display: ["Manrope", "Clash Grotesk", "system-ui", "Arial", "sans-serif"],
+        sans: ["Inter Variable", "Inter", "system-ui", "-apple-system", "Segoe UI", "Arial", "sans-serif"],
+        display: ["Inter Variable", "Inter", "system-ui", "-apple-system", "Segoe UI", "Arial", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
-      fontWeight: {
-        normal: "400",
-        medium: "500",
-        semibold: "600",
-        bold: "700",
-      },
-      // Type, radius and easing are defined ONCE, in the :root token block of
-      // index.css. These entries point at those custom properties instead of
-      // hardcoding values, so a Tailwind utility class in the JSX and a rule in
-      // the stylesheet can never disagree. Previously this config pinned
-      // lg/xl to 12px while the stylesheet used 20px, and Tailwind's own
-      // --text-*--line-height values overrode the design system's line
-      // heights for 691 utility usages.
       fontSize: {
         "2xs": ["var(--text-2xs)", { lineHeight: "var(--leading-2xs)" }],
         xs: ["var(--text-xs)", { lineHeight: "var(--leading-xs)" }],
@@ -64,23 +55,15 @@ export default {
         md: "var(--radius-md)",
         lg: "var(--radius-lg)",
         xl: "var(--radius-lg)",
-        "2xl": "var(--radius-lg)",
-        "3xl": "var(--radius-lg)",
+        "2xl": "20px",
         full: "var(--radius-pill)",
         pill: "var(--radius-pill)",
       },
-      transitionTimingFunction: {
-        out: "var(--ease-out)",
-        "in-out": "var(--ease-in-out)",
-      },
       boxShadow: {
-        none: "none",
         1: "var(--shadow-1)",
         2: "var(--shadow-2)",
         3: "var(--shadow-3)",
         4: "var(--shadow-4)",
-        hairline: "var(--shadow-1)",
-        popover: "var(--shadow-3)",
       },
     },
   },

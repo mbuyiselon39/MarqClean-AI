@@ -4,7 +4,7 @@ const path = require("node:path");
 const Module = require("node:module");
 const ts = require("typescript");
 
-const source = fs.readFileSync(path.join(process.cwd(), "engine.ts"), "utf8");
+const source = fs.readFileSync(path.join(process.cwd(), "src", "legacy", "engine.ts"), "utf8");
 const compiled = ts.transpileModule(source, {
   compilerOptions: {
     module: ts.ModuleKind.CommonJS,

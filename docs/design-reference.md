@@ -1,83 +1,81 @@
-# MarqClean AI — unified visual system
+# MarqClean AI design system
 
-Updated: 10 December 2026  
-Status: current site-wide design reference.
+Updated: 22 December 2026. This is the current reference for the whole site.
 
 ## Direction
 
-MarqClean AI uses a precise, futuristic data-operations visual language: deep ink, cool white surfaces, electric cobalt, restrained cyan light, subtle grid geometry and clear data-first hierarchy. The design should feel advanced without sacrificing readability or trust.
+Calm, data-first product interface: cool white surfaces, deep ink, one cobalt
+accent, emerald for "done", and generous spacing on marketing pages. Tables and
+numbers are the hero inside the workspace. Light and dark themes are both first
+class. The theme follows the system until the visitor chooses.
 
-The homepage uses a dark, atmospheric hero as the primary brand moment. Inner workspaces, service pages, learning areas, legal content and reporting tools share a consistent component language with calm surfaces and strong contrast. Light and dark themes remain supported.
+## Where it lives
 
-## Architecture
+| File | Contents |
+|---|---|
+| `src/styles/app.css` | Tokens (light and dark), base styles, component classes |
+| `tailwind.config.js` | Maps the tokens to Tailwind utilities |
+| `src/styles/legacy.css` | Styles for the preserved tools in `src/legacy`, on the same tokens |
+| `src/ui/` | React building blocks: `kit.tsx`, `Logo.tsx`, `ThemeButton.tsx` |
+| `src/site/` | Marketing header, footer, search palette and page layout |
 
-- `index.css` is the single source of truth for color, typography, spacing, shape, elevation, motion, focus and layout tokens.
-- `futuristic-theme.css` is the single site-wide component skin. It styles existing component families (`.mc-`, `.ws-`, `.xl-`, `.academy-`) without rewriting the processing logic or route structure.
-- `main.tsx` loads the foundation and site-wide skin. The former no-op `brand.css` compatibility file and the superseded Fieldbook override sheet have been removed.
-- Existing component class names remain as compatibility hooks while their implementations are migrated safely. They are not separate design systems.
+New screens use Tailwind utilities with the component classes below. Do not add
+new classes to `legacy.css`.
 
-## Palette
+## Colour tokens
 
-| Token | Light | Dark | Purpose |
+Values are RGB triplets used as `rgb(var(--token))`.
+
+| Token | Light | Dark | Use |
 |---|---|---|---|
-| `--canvas` | 244 248 253 | 8 15 29 | Main page canvas |
-| `--surface` | 255 255 255 | 15 25 44 | Cards and panels |
-| `--surface-2` | 237 243 250 | 20 34 57 | Secondary surfaces |
-| `--surface-3` | 225 235 247 | 28 45 72 | Selected and inset surfaces |
-| `--ink` | 15 27 48 | 239 246 255 | Primary text |
-| `--ink-2` | 53 70 99 | 193 207 229 | Supporting text |
-| `--ink-3` | 82 101 133 | 155 174 204 | Tertiary text |
-| `--ink-4` | 92 108 134 | 130 151 184 | Quiet text |
-| `--accent` | 27 84 207 | 99 160 255 | Primary brand action |
-| `--accent-tint` | 231 240 255 | 23 46 82 | Selected / highlighted surface |
-| `--success` | 21 128 78 | 102 214 162 | Valid / complete |
-| `--error` | 217 38 50 | 241 126 134 | Invalid / failed |
-| `--warning` | 165 101 29 | 238 187 99 | Needs attention |
-| `--line-control` | 112 133 164 | 108 135 176 | Interactive boundaries |
+| `--canvas` | 248 250 252 | 11 18 32 | Page background |
+| `--surface` | 255 255 255 | 17 26 46 | Cards and panels |
+| `--surface-2`, `--surface-3` | 241 245 249, 226 232 240 | 23 34 58, 32 46 76 | Insets and selection |
+| `--ink`, `--ink-2`, `--ink-3` | 15 23 42, 51 65 85, 91 107 130 | 241 245 249, 203 213 225, 148 163 184 | Text, strongest to quietest |
+| `--accent` | 37 99 235 | 96 165 250 | Primary action |
+| `--link` | 29 78 216 | 147 197 253 | Text links and eyebrows |
+| `--success` | 4 120 87 | 52 211 153 | Valid, complete |
+| `--warning` | 161 72 9 | 251 191 36 | Needs attention |
+| `--error` | 200 30 30 | 252 129 129 | Invalid, failed |
+| `--line`, `--line-strong` | 226 232 240, 203 213 225 | 36 50 78, 53 70 104 | Borders |
+| `--line-control` | 100 116 139 | 126 143 170 | Form control boundaries |
 
-Cyan and blue glow tokens are decorative only; they are not used for small text. Semantic success, warning and error colors remain distinct from the brand accent.
+Never signal data quality with colour alone; keep a label or status word with it.
 
-## Typography and layout
+## Type and layout
 
-- Display: self-hosted Manrope.
-- Interface and body: self-hosted DM Sans.
-- Numeric tables use tabular figures where possible.
-- The established 11px minimum type floor remains in force.
-- Layout uses a 1320px primary container, responsive 28px desktop gutters and a 76px sticky-header baseline.
-- Controls target at least 44px in height; dense tables retain compact but usable row sizing.
+- Inter Variable, self-hosted (latin and latin-ext), for headings and text.
+- Sizes use the `--text-*` scale, from 11px to a fluid 66px. 11px is the floor.
+- Text is left-aligned. No justification or automatic hyphenation.
+- Numeric columns use tabular figures.
+- Container 1200px with 24px gutters (`.container-page`); sticky header 64px.
+- Controls are 42px high, 34px for `.btn-sm` in dense tables, 50px for `.btn-lg`.
 
-## Component principles
+## Shape and elevation
 
-1. One surface, border and elevation language across homepage, workspaces, service pages, learning pages and legal pages.
-2. Cards use restrained elevation and subtle hover lift; avoid hard black outlines, oversized offset shadows and excessive glow.
-3. The primary action uses cobalt; secondary actions remain quiet and outlined.
-4. Data tables prioritise row readability, clear headers, numeric alignment and horizontal scrolling on narrow screens.
-5. Forms use visible control boundaries, clear focus rings and readable placeholder text.
-6. Navigation uses consistent active states, keyboard support and responsive mobile behavior.
-7. The bird cursor is decorative, pointer-transparent, disabled on touch-only devices and disabled when reduced motion is requested.
+- Radii: 6, 8, 10 and 14px, plus pill.
+- Shadows: only `--shadow-1` to `--shadow-4`. Zero-offset rings are allowed.
 
-## Accessibility
+## Components
 
-- Preserve keyboard navigation and visible focus indicators.
-- Maintain sufficient contrast for text and control boundaries.
-- Do not communicate data quality using color alone; labels and status text remain present.
-- Honor `prefers-reduced-motion`.
-- Keep native button, link, input and file-picker semantics.
-- The bird cursor must never intercept clicks or keyboard input.
+- `.btn` with `.btn-primary` (one per view where possible), `.btn-secondary`,
+  `.btn-ghost`, `.btn-danger`.
+- `.card`, `.card-pad`, `.card-link`.
+- `.field-label`, `.input`, or the `TextField` and `SelectField` components.
+- `.badge` with `-blue`, `-green`, `-amber`, `-red`.
+- `.table` inside `.table-wrap`, which scrolls sideways on narrow screens.
+- `Notice`, `EmptyState`, `PageHead`, `Stat`, `Modal`, `Tabs`, `Dropzone` and
+  `DataPreview` from `src/ui/kit.tsx`.
 
-## Safe cleanup policy
+## Accessibility and responsiveness
 
-The redesign removes only confirmed obsolete or duplicate assets and duplicate visible navigation entries. Thin route adapters remain because the lazy-loaded routes import them. Processing modules, data engines, route aliases, SEO pages and learning content are retained unless a usage audit proves they are unreachable and their removal is behaviorally safe.
+- Keep native buttons, links, inputs and file pickers, with visible focus rings.
+- Honour `prefers-reduced-motion`.
+- Pages must not scroll sideways down to 320px; wide content scrolls inside its
+  own container.
 
-## Verification
+## Enforced automatically
 
-Run:
-
-```bash
-npm ci
-npx tsc -p tsconfig.json --noEmit
-npm run build
-node scripts/test-reconciliation.cjs
-```
-
-The GitHub Actions quality gate additionally checks routing, SEO metadata, local font budgets, visual-system constraints and Cloudflare Pages asset size. A successful build is not a substitute for browser testing of uploads, exports, navigation, keyboard operation and mobile layouts.
+`scripts/check-site.mjs` fails the build gate on justified text, text under 11px,
+shadows outside the scale, fonts from a third party and files too large for
+Cloudflare Pages. The browser journeys in `tests/e2e` check small screens.

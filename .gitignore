@@ -19,3 +19,10 @@ Thumbs.db
 # local logs
 *.log
 npm-debug.log*
+
+# wrangler local state and secrets
+.wrangler/
+.dev.vars
+
+# test output
+test-results/
