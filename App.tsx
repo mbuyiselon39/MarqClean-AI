@@ -11,6 +11,7 @@ import { PageLoading, ToastProvider } from "./src/ui/kit";
 const Pricing = lazy(() => import("./src/pages/Pricing"));
 const Automation = lazy(() => import("./src/pages/Automation"));
 const Templates = lazy(() => import("./src/pages/Templates"));
+const Contact = lazy(() => import("./src/pages/Contact"));
 const Tools = lazy(() => import("./src/pages/Tools"));
 const SlugPage = lazy(() => import("./src/pages/SlugPage"));
 const SolutionRoute = lazy(() => import("./src/pages/SlugPage").then((m) => ({ default: m.SolutionRoute })));
@@ -47,6 +48,7 @@ const META: Record<string, { title: string; description: string; noindex?: boole
   pricing: { title: `Pricing in Rand | ${PRODUCT}`, description: "Free, Starter, Business, Professional and Enterprise plans for data cleaning, reconciliation, reporting and business records, priced in South African rand." },
   templates: { title: `Excel Templates with Working Formulas | ${PRODUCT}`, description: "Download Excel templates for payment tracking, invoices, reconciliation, expenses, tasks and management reporting." },
   automation: { title: `Custom Business Automation in South Africa | ${PRODUCT}`, description: "Tell us about a repetitive spreadsheet or admin process. Vertex Stream Technologies scopes and builds the automation." },
+  contact: { title: `Contact and support | ${PRODUCT}`, description: "Get help with MarqClean AI, ask for a paid plan, or request custom automation." },
   tools: { title: `Free Data and Excel Tools | ${PRODUCT}`, description: "Browser-based tools for cleaning CSV and Excel files, removing duplicates, converting PDF statements and reconciling records." },
   "data-cleaner": { title: `Online Data Cleaner for CSV and Excel | ${PRODUCT}`, description: "Clean lead lists and spreadsheets, remove duplicates, fix formats and convert files. Processing happens in your browser." },
   "health-check": { title: `Free Spreadsheet Data Health Check | ${PRODUCT}`, description: "Upload a CSV or Excel file to find duplicates, missing values and inconsistent formats, with a data quality summary." },
@@ -92,6 +94,7 @@ function viewFor(segments: string[]): View {
     case "pricing": return { element: <Pricing />, marketing: true };
     case "automation": return { element: <Automation />, marketing: true };
     case "templates": return { element: <Templates />, marketing: true };
+    case "contact": return { element: <Contact />, marketing: true };
     case "tools": return { element: <Tools />, marketing: true };
     case "data-cleaner": return { element: <DataCleanerPage />, marketing: true };
     case "health-check": return { element: <HealthCheckPage />, marketing: true };
@@ -107,11 +110,11 @@ function viewFor(segments: string[]): View {
     case "forms": return { element: <PublicForm id={second ?? ""} /> };
     case "app": return { element: <Shell /> };
     case "admin": return { element: <Admin /> };
-    case "reconciliation-hub": return { element: <ReconciliationHub onExit={() => navigate("/")} /> };
-    case "data-toolbox": return { element: <DataToolbox onExit={() => navigate("/")} /> };
-    case "excel-automation": return { element: <ClientFunds onExit={() => navigate("/")} /> };
-    case "excel-academy": return { element: <AcademyHub /> };
-    case "excel-learning": return { element: <ExcelLearning /> };
+    case "reconciliation-hub": return { element: <ReconciliationHub />, marketing: true };
+    case "data-toolbox": return { element: <DataToolbox />, marketing: true };
+    case "excel-automation": return { element: <ClientFunds />, marketing: true };
+    case "excel-academy": return { element: <AcademyHub />, marketing: true };
+    case "excel-learning": return { element: <ExcelLearning />, marketing: true };
     default:
       if ((CONTENT_ROUTES as readonly string[]).includes(route) && !second) return { element: <ContentPage key={route} page={route as (typeof CONTENT_ROUTES)[number]} />, marketing: true };
       if (!second) return { element: <SlugPage key={route} slug={route} />, marketing: true };

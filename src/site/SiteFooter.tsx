@@ -24,7 +24,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ["Excel for Data Analysis", "/excel-learning"],
       ["Formula cheat sheet", "/excel-learning/formula-cheat-sheet"],
       ["Excel Academy", "/excel-academy"],
-      ["Professional services", "/services"],
+      ["Consulting services", "/services"],
     ],
   },
   {
@@ -45,8 +45,8 @@ export default function SiteFooter() {
     <footer className="no-print border-t border-line bg-navy text-slate-300" aria-labelledby="footer-heading">
       <div className="container-page py-12">
         <h2 id="footer-heading" className="sr-only">Site links</h2>
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div className="col-span-2 lg:col-span-1">
             <Logo className="!text-white" />
             <p className="mt-4 text-sm font-semibold text-white">Your Business Operations, Simplified.</p>
             <p className="mt-2 text-sm text-slate-400">Clean Data. Smarter Workflows. Better Decisions.</p>

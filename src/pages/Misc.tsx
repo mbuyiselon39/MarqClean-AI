@@ -1,11 +1,10 @@
 /** Simple public pages: free tools with an intro, company and legal pages, and 404. */
 import { useEffect } from "react";
-import { Mail } from "lucide-react";
 import { setPageMeta } from "../../seo";
 import CleaningWorkbench from "../features/CleaningWorkbench";
 import HealthCheck from "../features/HealthCheck";
 import SavingsCalculator from "../features/SavingsCalculator";
-import { CONTENT_PAGES, LEGAL_UPDATED, SUPPORT_EMAIL, type ContentPage as Content, type ContentPageKey } from "../content/legal";
+import { CONTENT_PAGES, LEGAL_UPDATED, type ContentPage as Content, type ContentPageKey } from "../content/legal";
 import { Link } from "../lib/router";
 import { Intro } from "../site/MarketingLayout";
 
@@ -24,8 +23,10 @@ export function HealthCheckPage() {
   return (
     <>
       <Intro eyebrow="Free data health check" title="How healthy is your spreadsheet?" text="Count duplicates, missing values and inconsistent formats in a CSV or Excel file, and get a quality summary. The file stays on your device." />
-      <div className="container-page max-w-4xl py-10">
-        <HealthCheck />
+      <div className="container-page py-10">
+        <div className="max-w-4xl">
+          <HealthCheck />
+        </div>
       </div>
     </>
   );
@@ -54,24 +55,19 @@ export function ContentPage({ page }: { page: ContentPageKey }) {
   }, [page, content]);
   return (
     <>
-      <Intro title={content.title} text={content.description}>
-        {page === "contact" ? (
-          <>
-            <a className="btn btn-primary" href={`mailto:${SUPPORT_EMAIL}`}><Mail className="h-4 w-4" aria-hidden="true" />Email support</a>
-            <Link className="btn btn-secondary" to="/automation#enquiry">Automation enquiry</Link>
-          </>
-        ) : null}
-      </Intro>
-      <article className="container-page max-w-3xl space-y-8 py-12">
-        {LEGAL.has(page) ? <p className="text-sm text-ink-3">Last updated {LEGAL_UPDATED}</p> : null}
-        {content.sections.map((section) => (
-          <section key={section.heading}>
-            <h2 className="text-xl font-bold">{section.heading}</h2>
-            <div className="mt-3 space-y-3 text-ink-2">
-              {section.body.map((paragraph) => <p key={paragraph} className="leading-relaxed">{paragraph}</p>)}
-            </div>
-          </section>
-        ))}
+      <Intro title={content.title} text={content.description} />
+      <article className="container-page py-12">
+        <div className="max-w-3xl space-y-8">
+          {LEGAL.has(page) ? <p className="text-sm text-ink-3">Last updated {LEGAL_UPDATED}</p> : null}
+          {content.sections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="text-xl font-bold">{section.heading}</h2>
+              <div className="mt-3 space-y-3 text-ink-2">
+                {section.body.map((paragraph) => <p key={paragraph} className="leading-relaxed">{paragraph}</p>)}
+              </div>
+            </section>
+          ))}
+        </div>
       </article>
     </>
   );

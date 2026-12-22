@@ -242,7 +242,7 @@ export default function SmartSheetManager() {
 
   return (
     <section key={nonce}>
-      <h1 className="text-3xl font-medium tracking-[-0.03em]">Smart Sheet Manager</h1>
+      <h2 className="text-2xl font-semibold tracking-[-0.02em]">Smart Sheet Manager</h2>
       <p className="mt-2 max-w-3xl text-ink-2">
         Upload an Excel workbook with any number of worksheets. Smart Sheet Manager analyses every sheet — visibility,
         formulas, cross-sheet references, empty sheets, and duplicates — then lets you keep exactly the sheets you need

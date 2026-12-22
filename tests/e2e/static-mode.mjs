@@ -42,6 +42,13 @@ await step("calls to action lead to the free tools, not to sign-up", async () =>
   assert((await page.locator('main a[href^="/signup"]').count()) === 0, "pricing links to sign-up");
 });
 
+await step("plan buttons fall back to an email request", async () => {
+  await go("/pricing");
+  await link("Ask about this plan").click();
+  await page.waitForURL(/\/contact\?plan=starter$/);
+  await see("Sending opens your email app with the details filled in.");
+});
+
 await step("account pages explain that accounts are off", async () => {
   for (const path of ["/login", "/signup"]) {
     await go(path);

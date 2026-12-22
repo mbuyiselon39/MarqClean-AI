@@ -72,8 +72,8 @@ export const PLANS: Plan[] = [
     key: "enterprise",
     name: "Enterprise",
     priceCents: null,
-    summary: "Integrations, contract limits and implementation support.",
-    highlights: ["Integrations", "Contract limits", "Advanced permissions", "Implementation support", "Service level agreements"],
+    summary: "Larger or unusual needs, agreed in a contract with you.",
+    highlights: ["Limits set by contract", "Implementation support", "Custom integrations, scoped with you", "Custom permissions, scoped with you", "Service level agreement"],
     limits: { rowsPerRun: UNLIMITED, runsPerMonth: UNLIMITED, savedReports: UNLIMITED, trackers: UNLIMITED, members: UNLIMITED, recordsPerType: UNLIMITED, projects: UNLIMITED },
     features: ["advancedTools", "savedProjects", "dashboards", "clientPortal", "team", "advancedWorkflows", "prioritySupport"],
   },
@@ -83,8 +83,16 @@ export const planByKey = (key: string): Plan => PLANS.find((p) => p.key === key)
 
 export const PAID_PLAN_KEYS: PlanKey[] = ["starter", "business", "professional"];
 
-export const formatPlanPrice = (cents: number | null) =>
-  cents === null ? "Custom" : `R${(cents / 100).toLocaleString("en-ZA", { maximumFractionDigits: 0 }).replace(/\u00a0/g, ",")}`;
+/** Plans a visitor can ask for through the plan request form. */
+export const ENQUIRY_PLAN_KEYS: PlanKey[] = [...PAID_PLAN_KEYS, "enterprise"];
+
+/** Whole rand in the style used for prices and estimates, for example R1,499. */
+export const formatRand = (rand: number) => `R${rand.toLocaleString("en-ZA", { maximumFractionDigits: 0 }).replace(/\s/g, ",")}`;
+
+export const formatPlanPrice = (cents: number | null) => (cents === null ? "Custom" : formatRand(cents / 100));
+
+/** Plan limits written the way the plan highlights write them, for example 100,000. */
+export const formatLimit = (n: number) => n.toLocaleString("en-US");
 
 export const FEATURE_LABELS: Record<Feature, string> = {
   advancedTools: "Advanced cleaning and reconciliation rules",

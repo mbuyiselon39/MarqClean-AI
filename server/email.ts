@@ -3,7 +3,7 @@ import type { Ctx } from "./http";
 
 export type EmailTemplate =
   | "welcome" | "verification" | "password_reset" | "payment_confirmation" | "renewal"
-  | "payment_failed" | "cancellation" | "support_ticket" | "support_reply" | "enquiry_received" | "enquiry_notification" | "invitation";
+  | "payment_failed" | "cancellation" | "support_ticket" | "support_reply" | "enquiry_received" | "enquiry_notification" | "plan_request_received" | "plan_request_notification" | "invitation";
 
 type Data = Record<string, string>;
 
@@ -35,6 +35,10 @@ export function emailContent(template: EmailTemplate, d: Data): Content {
       return { subject: "We received your automation enquiry", heading: `Thanks, ${d.name}`, lines: [`We received your enquiry for ${d.business}.`, "We will contact you to discuss your process and next steps."] };
     case "enquiry_notification":
       return { subject: `New enquiry: ${d.business}`, heading: "New sales enquiry", lines: [`${d.name} (${d.email}) from ${d.business}.`, `Type: ${d.type}. Budget: ${d.budget}. Timeline: ${d.timeline}.`, d.problem], action: { label: "Open pipeline", url: d.url } };
+    case "plan_request_received":
+      return { subject: `We received your ${d.plan} plan request`, heading: `Thanks, ${d.name}`, lines: [`We received your request for the ${d.plan} plan for ${d.business}.`, "We will reply by email about activating it. Nothing has been charged."] };
+    case "plan_request_notification":
+      return { subject: `Plan request: ${d.plan} for ${d.business}`, heading: "New plan request", lines: [`${d.name} (${d.email}) from ${d.business} asked for the ${d.plan} plan (${d.price}).`, ...(d.message ? [d.message] : [])], action: { label: "Open pipeline", url: d.url } };
     case "invitation":
       return { subject: `${d.inviter} invited you to ${d.org}`, heading: "You are invited", lines: [`Join ${d.org} on MarqClean AI as ${d.role}.`, "The link expires in 7 days."], action: { label: "Accept invitation", url: d.url } };
   }

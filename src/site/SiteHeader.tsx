@@ -44,18 +44,11 @@ export default function SiteHeader() {
     const onPointer = (event: PointerEvent) => {
       if (!nav.current?.contains(event.target as Node)) setMenu(null);
     };
-    // The preserved tools raise these events from their sidebars.
-    const openSearch = () => setSearch(true);
-    const openTools = () => setMenu("product");
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
-    window.addEventListener("marqclean:open-command-palette", openSearch);
-    window.addEventListener("marqclean:open-workspaces", openTools);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
-      window.removeEventListener("marqclean:open-command-palette", openSearch);
-      window.removeEventListener("marqclean:open-workspaces", openTools);
       window.clearTimeout(closeTimer.current);
     };
   }, []);

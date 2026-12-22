@@ -163,23 +163,23 @@ export const SEO_TOOL_PAGES: Record<ToolPageKey, SeoToolPage> = {
     cardTitle: "CSV Duplicate Remover",
     icon: "tool",
     title: `Free Remove Duplicates from CSV Tool | ${PRODUCT_NAME}`,
-    h1: "Free Remove Duplicates from CSV Tool for Lead Lists",
+    h1: "Free Remove Duplicates from CSV Tool",
     description:
-      "Find duplicate email records in CSV and Excel lead lists for free. Clean outreach data and export campaign-ready files.",
+      "Remove duplicate rows from CSV and Excel files for free, in your browser. See how many rows were removed, then download a clean copy.",
     keyword: "remove duplicates from CSV",
-    h2: "Detect duplicate email records while cleaning CSV files",
+    h2: "Remove duplicate rows while you clean a file",
     sections: [
       {
-        h3: "Duplicate detection for marketing records",
-        body: "MarqClean AI checks repeated email addresses and marks duplicate rows in the data quality notes so marketers can review records before outreach.",
+        h3: "How duplicates are matched",
+        body: "Rows are duplicates when every column matches. Capital letters and extra spaces are ignored. Plans with advanced rules can match on chosen columns instead, such as an email address.",
       },
       {
-        h3: "Avoid campaign waste",
-        body: "Cleaner lead lists help reduce repeated sends, messy CRM imports, inaccurate reporting, and poor personalization caused by duplicate contact records.",
+        h3: "Check before you download",
+        body: "The summary shows how many duplicate and empty rows were removed, with previews of both the cleaned and the original data.",
       },
       {
-        h3: "Export after review",
-        body: "Download the cleaned CSV or Excel file after duplicates are flagged, formatted, and prepared for your CRM or marketing automation workflow.",
+        h3: "Export a clean copy",
+        body: "Download the result as CSV or Excel. Your original file is not changed.",
       },
     ],
   },

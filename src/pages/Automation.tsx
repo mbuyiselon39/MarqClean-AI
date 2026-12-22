@@ -1,9 +1,11 @@
 /** Custom automation services and the enquiry form that feeds the sales pipeline. */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BarChart3, ClipboardList, FileSpreadsheet, GitCompareArrows, LayoutDashboard, Workflow, Wrench, CircleCheck, type LucideIcon } from "lucide-react";
 import { AUTOMATION_TYPES, BUDGETS, TIMELINES } from "../../shared/enquiry";
 import { SUPPORT_EMAIL } from "../content/legal";
+import { SERVICES as CONSULTING } from "../content/services";
 import { api, ApiError, errorMessage } from "../lib/api";
+import { useLocation } from "../lib/router";
 import { useSession } from "../lib/session";
 import { Intro } from "../site/MarketingLayout";
 import { Notice, SelectField, TextField } from "../ui/kit";
@@ -31,6 +33,13 @@ export default function Automation() {
   const [state, setState] = useState<{ busy?: boolean; sent?: boolean; error?: string }>({});
   const set = (key: keyof typeof blank) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  // Service pages link here with ?service=<slug>, so the enquiry says which one.
+  const { search } = useLocation();
+  const service = CONSULTING.find((item) => item.slug === new URLSearchParams(search).get("service"));
+  useEffect(() => {
+    if (service) setForm((f) => (f.desiredOutcome ? f : { ...f, desiredOutcome: `Help with ${service.title}. ` }));
+  }, [service]);
 
   const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Automation enquiry: ${form.businessName || "my business"}`)}&body=${encodeURIComponent(
     [
@@ -88,6 +97,7 @@ export default function Automation() {
         <section id="enquiry" className="mx-auto max-w-3xl" aria-labelledby="enquiry-heading">
           <h2 id="enquiry-heading" className="text-2xl font-bold">Tell us about your process</h2>
           <p className="mt-2 text-sm text-ink-3">All fields are required. We use your details only to respond to this enquiry.</p>
+          {service ? <div className="mt-4"><Notice tone="info">You are enquiring about {service.title}.</Notice></div> : null}
           {!loading && !backend ? <div className="mt-4"><Notice tone="info">Submitting opens your email app with the details filled in.</Notice></div> : null}
           {state.sent ? (
             <div className="card card-pad mt-6 flex items-start gap-3">

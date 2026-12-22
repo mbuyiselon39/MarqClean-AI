@@ -1,7 +1,7 @@
 /** Templates, support tickets, sales enquiries, team management and health. */
 import { AUTOMATION_TYPES, BUDGETS, TIMELINES } from "../../shared/enquiry";
 import { TEMPLATES, templateBySlug } from "../../shared/templates";
-import { planByKey } from "../../shared/plans";
+import { ENQUIRY_PLAN_KEYS, formatPlanPrice, planByKey } from "../../shared/plans";
 import { all, email, first, HttpError, json, newId, oneOf, randomToken, run, sha256, stmt, text } from "../core";
 import { appOrigin, audit, body, findAuth, rateLimit, requireAuth, Router, type Ctx } from "../http";
 import { emailConfigured, queueEmail, supportAddress } from "../email";
@@ -116,6 +116,33 @@ export function publicRoutes(router: Router) {
     const status = oneOf((await body(ctx)).status, ["open", "closed"] as const, "status");
     await run(ctx.db, "UPDATE support_tickets SET status = ?, updated_at = ? WHERE id = ?", status, Date.now(), ticket.id);
     return json({ ok: true });
+  });
+
+  // Plan requests from the pricing and contact pages. They join the same sales pipeline.
+  router.post("/api/enquiries/plan", async (ctx) => {
+    const input = await body(ctx);
+    if (input.website) return json({ ok: true }, 201); // honeypot
+    await rateLimit(ctx, `enquiry:${ctx.ip}`, 5, 3600_000);
+    const plan = planByKey(oneOf(input.plan, ENQUIRY_PLAN_KEYS, "plan"));
+    const data = {
+      business: text(input.businessName, "Business name", { max: 160 }),
+      person: text(input.contactPerson, "Your name", { max: 120 }),
+      email: email(input.email),
+      message: text(input.message, "Message", { max: 2000, optional: true }),
+    };
+    const price = plan.priceCents ? `${formatPlanPrice(plan.priceCents)} a month` : "Custom pricing";
+    const id = newId("enq");
+    const now = Date.now();
+    await run(ctx.db,
+      "INSERT INTO sales_enquiries (id, business_name, industry, contact_person, email, automation_type, current_process, business_problem, workload, desired_outcome, budget_range, timeline, created_at, updated_at) VALUES (?, ?, '', ?, ?, ?, '', ?, '', ?, ?, '', ?, ?)",
+      id, data.business, data.person, data.email, `Plan request: ${plan.name}`, data.message, `Activate the ${plan.name} plan`, price, now, now);
+    await audit(ctx, "enquiry.plan_requested", { entity: "enquiry", entityId: id, detail: plan.key });
+    queueEmail(ctx, data.email, "plan_request_received", { name: data.person.split(" ")[0], business: data.business, plan: plan.name });
+    queueEmail(ctx, supportAddress(ctx), "plan_request_notification", {
+      business: data.business, name: data.person, email: data.email, plan: plan.name, price,
+      message: data.message.slice(0, 500), url: `${appOrigin(ctx)}/admin/enquiries`,
+    }, data.email);
+    return json({ ok: true }, 201);
   });
 
   // Sales enquiries

@@ -14,7 +14,7 @@ const ALIASES: Record<string, string> = {
 };
 
 /** Legal and company pages rendered from content/legal.ts. */
-export const CONTENT_ROUTES = ["about", "privacy", "terms", "cookies", "contact", "accessibility"] as const;
+export const CONTENT_ROUTES = ["about", "privacy", "terms", "cookies", "accessibility"] as const;
 
 export function decodePath(value: string) {
   try {

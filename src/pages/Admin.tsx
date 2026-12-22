@@ -145,7 +145,7 @@ function Enquiries() {
   if (!data) return <ErrorNotice error={error} retry={reload} />;
   return (
     <>
-      {!data.items.length ? <EmptyState title="No enquiries yet" text="Automation enquiries from the website appear here." /> : (
+      {!data.items.length ? <EmptyState title="No enquiries yet" text="Automation enquiries and plan requests from the website appear here." /> : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ENQUIRY_STAGES.map((stage) => {
             const items = data.items.filter((e) => e.stage === stage);
@@ -184,11 +184,12 @@ function EnquiryModal({ enquiry, onClose, onSaved }: { enquiry: Enquiry; onClose
       await api(`/admin/enquiries/${enquiry.id}`, { method: "PATCH", body: { stage, notes, valueCents: value.trim() ? Math.round(Number(value) * 100) : null } });
       onSaved();
     }, "Enquiry updated");
-  const facts: [string, string][] = [
-    ["Contact", `${enquiry.contact_person} (${enquiry.email})`], ["Industry", enquiry.industry], ["Automation", enquiry.automation_type],
-    ["Current process", enquiry.current_process], ["Problem", enquiry.business_problem], ["Workload", enquiry.workload],
-    ["Desired outcome", enquiry.desired_outcome], ["Budget", enquiry.budget_range], ["Timeline", enquiry.timeline],
-  ];
+  const planRequest = enquiry.automation_type.startsWith("Plan request");
+  const facts = ([
+    ["Contact", `${enquiry.contact_person} (${enquiry.email})`], ["Industry", enquiry.industry], ["Type", enquiry.automation_type],
+    ["Current process", enquiry.current_process], [planRequest ? "Message" : "Problem", enquiry.business_problem], ["Workload", enquiry.workload],
+    ["Desired outcome", enquiry.desired_outcome], [planRequest ? "Price" : "Budget", enquiry.budget_range], ["Timeline", enquiry.timeline],
+  ] as [string, string][]).filter(([, v]) => v); // plan requests leave the process questions blank
   return (
     <Modal
       wide
@@ -197,7 +198,7 @@ function EnquiryModal({ enquiry, onClose, onSaved }: { enquiry: Enquiry; onClose
       onClose={onClose}
       footer={
         <>
-          <a className="btn btn-secondary" href={`mailto:${enquiry.email}?subject=${encodeURIComponent("Your automation enquiry")}`}>Email</a>
+          <a className="btn btn-secondary" href={`mailto:${enquiry.email}?subject=${encodeURIComponent(planRequest ? "Your MarqClean AI plan request" : "Your automation enquiry")}`}>Email</a>
           <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void save()}>Save</button>
         </>
       }

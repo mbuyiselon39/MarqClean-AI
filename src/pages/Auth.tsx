@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CircleCheck } from "lucide-react";
 import { deriveAuthKey, MIN_PASSWORD_LENGTH, passwordProblem } from "../../shared/kdf";
+import { formatPlanPrice, type Plan } from "../../shared/plans";
 import { api, errorMessage } from "../lib/api";
+import { enquiryPath, isPaidPlanKey, planFromNext } from "../lib/plan-links";
 import { Link, navigate, useLocation } from "../lib/router";
 import { useSession, type Me } from "../lib/session";
 import Logo from "../ui/Logo";
@@ -33,11 +35,33 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
   );
 }
 
-function Unavailable() {
+function Unavailable({ plan }: { plan?: Plan | null }) {
   return (
     <Notice tone="info" title="Accounts are not switched on yet">
-      You can still use the <Link className="font-semibold text-link underline" to="/tools">free tools</Link>. To ask about a plan, send an <Link className="font-semibold text-link underline" to="/automation#enquiry">enquiry</Link>.
+      You can still use the <Link className="font-semibold text-link underline" to="/tools">free tools</Link>.{" "}
+      {plan && isPaidPlanKey(plan.key) ? (
+        <>To get the {plan.name} plan, <Link className="font-semibold text-link underline" to={enquiryPath(plan.key)}>send a plan request</Link>.</>
+      ) : (
+        <>To ask about a paid plan, see <Link className="font-semibold text-link underline" to="/pricing">pricing</Link>.</>
+      )}
     </Notice>
+  );
+}
+
+/** Reminds the visitor which plan they picked before creating or using an account. */
+function ChosenPlan({ plan, payments }: { plan: Plan; payments: boolean }) {
+  return (
+    <div className="mb-5 rounded-md border border-accent/40 bg-accent-tint p-4 text-sm">
+      <p className="flex flex-wrap items-baseline justify-between gap-2">
+        <span className="font-semibold">{plan.name} plan, {formatPlanPrice(plan.priceCents)} a month</span>
+        <Link className="text-link underline" to="/pricing">Change plan</Link>
+      </p>
+      <p className="mt-1 text-ink-2">
+        {payments
+          ? "Nothing is charged now. After this step you confirm payment on PayFast."
+          : "Nothing is charged now. Card payments are being set up, so you can request activation after this step."}
+      </p>
+    </div>
   );
 }
 
@@ -56,7 +80,8 @@ function GuestOnly({ next, children }: { next: string; children: ReactNode }) {
 export function LoginPage() {
   const { search } = useLocation();
   const next = safeNext(new URLSearchParams(search).get("next"));
-  const { setMe, backend } = useSession();
+  const plan = planFromNext(next);
+  const { setMe, backend, me } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [state, setState] = useState<{ busy?: boolean; error?: string }>({});
@@ -77,11 +102,12 @@ export function LoginPage() {
     <GuestOnly next={next}>
       <AuthShell
         title="Sign in"
-        subtitle="Welcome back. Your dashboard is one step away."
+        subtitle={plan ? `Sign in to continue with the ${plan.name} plan.` : "Welcome back. Your dashboard is one step away."}
         footer={<>New to MarqClean AI? <Link className="font-semibold text-link" to={`/signup${search}`}>Create a free account</Link></>}
       >
-        {!backend ? <Unavailable /> : (
+        {!backend ? <Unavailable plan={plan} /> : (
           <form className="space-y-4" onSubmit={submit}>
+            {plan ? <ChosenPlan plan={plan} payments={Boolean(me?.config?.payments)} /> : null}
             <TextField label="Email address" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
             <div>
               <TextField label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -100,7 +126,8 @@ export function SignupPage() {
   const { search } = useLocation();
   const params = new URLSearchParams(search);
   const next = safeNext(params.get("next"));
-  const { setMe, backend } = useSession();
+  const plan = planFromNext(next);
+  const { setMe, backend, me } = useSession();
   const [form, setForm] = useState({ name: "", businessName: "", email: "", password: "" });
   const [agreed, setAgreed] = useState(false);
   const [state, setState] = useState<{ busy?: boolean; error?: string; devLink?: string }>({});
@@ -135,12 +162,13 @@ export function SignupPage() {
   return (
     <GuestOnly next={next}>
       <AuthShell
-        title="Create your free account"
-        subtitle="No card needed. Upgrade only when you need more."
+        title={plan ? "Create your account" : "Create your free account"}
+        subtitle={plan ? "You start on Free and move to your plan once payment is confirmed." : "No card needed. Upgrade only when you need more."}
         footer={<>Already have an account? <Link className="font-semibold text-link" to={`/login${search}`}>Sign in</Link></>}
       >
-        {!backend ? <Unavailable /> : (
+        {!backend ? <Unavailable plan={plan} /> : (
           <form className="space-y-4" onSubmit={submit}>
+            {plan ? <ChosenPlan plan={plan} payments={Boolean(me?.config?.payments)} /> : null}
             <TextField label="Your name" autoComplete="name" required maxLength={80} value={form.name} onChange={set("name")} />
             <TextField label="Business name" autoComplete="organization" maxLength={120} help="Optional. You can change it later." value={form.businessName} onChange={set("businessName")} />
             <TextField label="Work email" type="email" autoComplete="username" required value={form.email} onChange={set("email")} />
@@ -150,7 +178,7 @@ export function SignupPage() {
               <span>I agree to the <a className="text-link underline" href="/terms" target="_blank" rel="noreferrer">Terms</a> and have read the <a className="text-link underline" href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span>
             </label>
             {state.error ? <Notice tone="error">{state.error}</Notice> : null}
-            <button type="submit" className="btn btn-primary w-full" disabled={state.busy}>{state.busy ? <Spinner label="Creating your account" /> : "Create free account"}</button>
+            <button type="submit" className="btn btn-primary w-full" disabled={state.busy}>{state.busy ? <Spinner label="Creating your account" /> : plan ? "Create account and continue" : "Create free account"}</button>
           </form>
         )}
       </AuthShell>

@@ -2,13 +2,15 @@ import { ArrowRight, CircleAlert } from "lucide-react";
 import { formatPlanPrice, planByKey } from "../../shared/plans";
 import { TEMPLATES } from "../../shared/templates";
 import type { Solution } from "../content/solutions";
+import { planAction } from "../lib/plan-links";
 import { Link } from "../lib/router";
 import { useSession } from "../lib/session";
 import { Intro } from "../site/MarketingLayout";
 
 export default function SolutionPage({ solution }: { solution: Solution }) {
-  const { user, backend } = useSession();
+  const { user, backend, me } = useSession();
   const plan = planByKey(solution.plan);
+  const action = planAction(plan, { signedIn: Boolean(user), backend, current: user ? me?.plan : undefined, cancelled: me?.subscription?.status === "cancelled" });
   const start = user ? "/app" : backend ? "/signup" : "/data-cleaner";
   return (
     <>
@@ -61,8 +63,9 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
           <h2 className="text-2xl font-bold text-white">Suggested plan: {plan.name}, {formatPlanPrice(plan.priceCents)} a month</h2>
           <p className="mt-2 max-w-2xl">{solution.planReason}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/pricing" className="btn btn-primary">Compare plans</Link>
-            <Link to="/automation" className="btn border border-white/25 text-white hover:bg-white/10">Request custom automation</Link>
+            <Link to={action.path} className="btn btn-primary">{action.label}</Link>
+            <Link to="/pricing" className="btn border border-white/25 text-white hover:bg-white/10">Compare plans</Link>
+            <Link to="/automation" className="btn btn-ghost text-slate-300 hover:!bg-white/10 hover:!text-white">Request custom automation</Link>
           </div>
         </section>
       </div>
