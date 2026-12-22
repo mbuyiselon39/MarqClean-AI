@@ -44,6 +44,11 @@ redeploy. The binding only takes effect on a new deployment.
 Run the `migrations apply` command again whenever a new file appears in
 `migrations/`. Do it before the code that needs it is deployed.
 
+Cloudflare keeps separate bindings and variables for **Production** and **Preview**.
+To try accounts on a pull request preview before it goes live, create a second
+database (for example `marqclean-preview`), apply the migrations to it and bind it
+as `DB` for Preview only. Do not point previews at the production database.
+
 ## 2. Variables and secrets
 
 Set these under **Settings → Variables and secrets** (encrypt the secrets), then redeploy.
