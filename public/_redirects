@@ -1,6 +1,12 @@
-/cleaner                    /data-cleaner        301
-/commabot-studio            /csv-studio           301
+/cleaner                    /data-cleaner#tool=leads  301
+/commabot-studio            /data-cleaner#tool=leads  301
 /sort-subtotal-automation   /excel-automation    301
 /client-funds               /excel-automation    301
-/data-engine                /                  301
+/data-engine                /                    301
+/ai-csv-editor-assistant    /tools               301
+/gpt-for-spreadsheets       /tools               301
+/ai-document-generator      /tools               301
+/ai-business-analyst        /tools               301
+/csv-to-json-converter      /tools               301
+/csv-to-xml-converter       /tools               301
 /*                          /index.html           200

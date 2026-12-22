@@ -1,0 +1,11 @@
+# Local development only. Cloudflare Pages reads wrangler.toml from the repository
+# root, so this file has no effect on deployments. Production bindings are set in
+# the Cloudflare dashboard (see docs/operations.md).
+name = "marqclean-local"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "marqclean-local"
+database_id = "marqclean-local"
+migrations_dir = "../migrations"

@@ -1,13 +1,13 @@
 {
   "name": "MarqClean AI",
   "short_name": "MarqClean",
-  "description": "Free Excel automation, financial modelling, data automation, reconciliation and reporting platform by Vertex Stream Group.",
+  "description": "Clean data, reconcile transactions, automate repetitive work and report from one place. By Vertex Stream Technologies.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F4F8FD",
-  "theme_color": "#10284B",
-  "lang": "en",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B1220",
+  "lang": "en-ZA",
   "icons": [
     { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
     { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }

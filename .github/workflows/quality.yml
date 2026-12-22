@@ -12,7 +12,7 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -23,111 +23,24 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-      - name: Typecheck
-        run: npx tsc -p tsconfig.json --noEmit
+      - name: Typecheck (site and API)
+        run: npm run typecheck
+      - name: Unit, API and reconciliation tests
+        run: npm test
       - name: Production build
         run: npm run build
-      - name: Reconciliation regression tests
-        run: node scripts/test-reconciliation.cjs
-      - name: Runtime routing and deployment smoke checks
-        run: |
-          node <<'NODE'
-          const fs = require("node:fs");
-          const app = fs.readFileSync("App.tsx", "utf8");
-          const index = fs.readFileSync("index.html", "utf8");
-          const seo = fs.readFileSync("seo.ts", "utf8");
-          const redirects = fs.readFileSync("public/_redirects", "utf8");
-          const sitemap = fs.readFileSync("public/sitemap.xml", "utf8");
-          const robots = fs.readFileSync("public/robots.txt", "utf8");
-          const css = fs.readFileSync("index.css", "utf8");
-          const clientFunds = fs.readFileSync("ClientFunds.tsx", "utf8");
-          const hero = fs.readFileSync("HeroCarousel.tsx", "utf8");
-          const faqApp = fs.readFileSync("App.tsx", "utf8");
-          const og = fs.readFileSync("public/og-card.png");
-          const docs = fs.existsSync("docs/design-reference.md");
-          const distFonts = fs.existsSync("dist/fonts") ? fs.readdirSync("dist/fonts").filter((name) => name.endsWith(".woff2")) : [];
-          const fontBytes = distFonts.reduce((sum, name) => sum + fs.statSync(`dist/fonts/${name}`).size, 0);
-
-
-          const ogWidth = og.readUInt32BE(16);
-          const ogHeight = og.readUInt32BE(20);
-
-          const checks = [
-            [app.includes('if (!route) return "home";'), "root route guard"],
-            [app.includes("const route = hashRoute || (pathRoute !== \"index.html\" ? pathRoute : \"\");"), "index.html route normalization"],
-            [index.includes("https://marqcleanai.vertexsg.co.za/"), "index production hostname"],
-            [seo.includes('const SITE_URL = "https://marqcleanai.vertexsg.co.za";'), "runtime SEO hostname"],
-            [redirects.includes("/*                          /index.html           200"), "SPA fallback rewrite"],
-            [sitemap.includes("https://marqcleanai.vertexsg.co.za/"), "sitemap hostname"],
-            [robots.includes("https://marqcleanai.vertexsg.co.za/sitemap.xml"), "robots sitemap"],
-            [css.includes("--surface-inverse") && css.includes("--on-inverse"), "inverse surface tokens"],
-            [css.includes(".mc-faq-trigger") && faqApp.includes('aria-expanded={isOpen}'), "accessible FAQ disclosures"],
-            [!clientFunds.includes(">Diagnostics<") && !clientFunds.includes("Diagnostics: Test Workbook"), "customer diagnostics removed"],
-            [hero.includes('href: "/excel-automation"') && hero.includes('href: "/data-toolbox"'), "hero navigation links"],
-            [og.slice(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) && ogWidth === 1200 && ogHeight === 630, "1200x630 PNG OG image"],
-            [!css.includes("text-align: justify") && !css.includes("hyphens: auto") && !css.includes("!important"), "no legacy text/important overrides"],
-            [css.includes("Clash Grotesk") && css.includes("Satoshi"), "brand font families"],
-            [docs, "design reference documentation"],
-            [distFonts.length >= 1 && fontBytes < 150000, "self-hosted font budget"],
-            [index.includes("/fonts/") && !index.includes("fonts.googleapis.com"), "local font preloads"],
-          ];
-
-          const failures = checks.filter(([ok]) => !ok).map(([, name]) => name);
-          if (failures.length) {
-            console.error("Smoke checks failed:", failures.join(", "));
-            process.exit(1);
-          }
-          const allSource = [app, css, clientFunds, hero].join("\n");
-          if (/bg-ink[^\n]*text-ink/.test(allSource)) {
-            console.error("Matching bg-ink/text-ink colour tokens remain.");
-            process.exit(1);
-          }
-          if (app.includes("text-justify") || clientFunds.includes("text-justify") || hero.includes("text-justify")) {
-            console.error("Justified body copy utility remains.");
-            process.exit(1);
-          }
-
-          if (app.includes("https://www.marqcleanai.vertexsg.co.za") ||
-              index.includes("https://www.marqcleanai.vertexsg.co.za") ||
-              seo.includes("https://www.marqcleanai.vertexsg.co.za") ||
-              sitemap.includes("https://www.marqcleanai.vertexsg.co.za") ||
-              robots.includes("https://www.marqcleanai.vertexsg.co.za")) {
-            console.error("Mixed www/non-www production hostnames detected.");
-            process.exit(1);
-          }
-          // Elevation is a closed scale. A shadow may be `none` or one of the
-          // four --shadow-* tokens defined in index.css; anything hand-written
-          // (raw px/blur/colour) reintroduces the ad-hoc depth this gate exists
-          // to prevent. See docs/design-reference.md#elevation.
-          const shadowScale = ["var(--shadow-1)", "var(--shadow-2)", "var(--shadow-3)", "var(--shadow-4)"];
-          const shadows = [...css.matchAll(/box-shadow:\s*([^;}]*)/g)]
-            .map((match) => match[1].trim())
-            .filter((value) => value && value !== "none" && !shadowScale.includes(value));
-          if (shadows.length) {
-            console.error("Shadows outside the --shadow-1..4 scale: " + JSON.stringify(shadows.slice(0, 8)));
-            process.exit(1);
-          }
-          const missingShadowTokens = shadowScale.filter((token) => !css.includes(`  ${token.slice(4, -1)}:`));
-          if (missingShadowTokens.length) {
-            console.error("Shadow tokens referenced but not defined: " + JSON.stringify(missingShadowTokens));
-            process.exit(1);
-          }
-          // Typography floor: nothing may be set below --text-floor (11px).
-          const subFloor = [...css.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)]
-            .map((match) => Number.parseFloat(match[1]))
-            .filter((size) => size < 11);
-          if (subFloor.length) {
-            console.error("Font sizes below the 11px floor: " + JSON.stringify(subFloor.slice(0, 12)));
-            process.exit(1);
-          }
-          console.log("Routing, visual-system, font, and production hostname checks passed.");
-          NODE
-      - name: Cloudflare Pages asset-size guard
-        run: |
-          oversized="$(find dist -type f -size +24M -print)"
-          if [ -n "$oversized" ]; then
-            echo "Assets above the 24 MiB safety threshold were found:"
-            echo "$oversized"
-            exit 1
-          fi
-          echo "Cloudflare Pages asset-size guard passed."
+      - name: Release checks (host, deployment files, design rules, size limits)
+        run: node scripts/check-site.mjs
+      - name: Install Chromium for browser journeys
+        run: npx playwright-core install --with-deps chromium
+      - name: Browser journeys, with and without a database
+        run: npm run test:e2e
+        env:
+          SKIP_BUILD: "1"
+      - name: Keep screenshots of failed journeys
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-screenshots
+          path: test-results/
+          if-no-files-found: ignore
